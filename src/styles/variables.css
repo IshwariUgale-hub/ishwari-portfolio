@@ -1,0 +1,93 @@
+/* ==========================================================================
+   variables.css — the design tokens (colors, type, spacing, motion)
+   Change a value here and the whole site updates.
+   ========================================================================== */
+
+:root {
+    /* ----- Fonts ----- */
+    --font-display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    /* ----- Type scale (fluid: grows smoothly with the screen width) ----- */
+    --fs-display: clamp(3.5rem, 11.5vw, 12.5rem);  /* hero lines */
+    --fs-title: clamp(2.5rem, 8vw, 8rem);          /* section titles */
+    --fs-heading: clamp(1.5rem, 3vw, 2.5rem);      /* sub-headings */
+    --fs-lead: clamp(1.25rem, 2vw, 1.75rem);       /* intro paragraphs */
+    --fs-body: clamp(1.0625rem, 1.1vw, 1.1875rem); /* normal text */
+    --fs-small: 0.9375rem;
+    --fs-label: 0.75rem;                           /* mono labels */
+
+    --lh-display: 0.9;
+    --lh-heading: 1.1;
+    --lh-body: 1.6;
+
+    --tracking-display: -0.02em;
+    --tracking-label: 0.12em;
+
+    --fw-light: 300;
+    --fw-regular: 400;
+    --fw-medium: 500;
+
+    /* ----- Spacing (8px base) ----- */
+    --space-1: 0.25rem;  /*  4 */
+    --space-2: 0.5rem;   /*  8 */
+    --space-3: 1rem;     /* 16 */
+    --space-4: 1.5rem;   /* 24 */
+    --space-5: 2rem;     /* 32 */
+    --space-6: 3rem;     /* 48 */
+    --space-7: 4rem;     /* 64 */
+    --space-8: 6rem;     /* 96 */
+    --space-section: clamp(6rem, 14vw, 12.5rem); /* vertical space between sections */
+
+    /* ----- Layout grid ----- */
+    --page-margin: clamp(1.25rem, 3vw, 2rem);
+    --gutter: clamp(1rem, 2vw, 1.5rem);
+    --content-max: 120rem;
+    --measure: 60ch; /* comfortable line length for paragraphs */
+
+    /* ----- Shape ----- */
+    --radius-media: 12px;
+    --radius-pill: 999px;
+    --hairline: 1px;
+
+    /* ----- Motion ----- */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 200ms;
+    --dur-base: 450ms;
+    --dur-slow: 700ms;
+
+    /* ----- Layers ----- */
+    --z-canvas: 0;
+    --z-content: 1;
+    --z-nav: 100;
+    --z-overlay: 200;
+
+    /* ----- Accent (same in both themes) ----- */
+    --color-accent: #e4572e; /* vermilion: graphics, cursor, focus, large text only */
+
+    color-scheme: light;
+}
+
+/* ----- Light theme (default) ----- */
+:root,
+:root[data-theme='light'] {
+    --color-surface: #ebe9e4;       /* paper */
+    --color-ink: #121214;           /* 15.4:1 on surface */
+    --color-muted: #5f5e5a;         /* 5.4:1 on surface */
+    --color-accent-text: #b93a14;   /* 4.7:1 — safe for small text */
+    --color-hairline: rgb(18 18 20 / 0.18);
+    --color-ink-soft: rgb(18 18 20 / 0.06);
+    color-scheme: light;
+}
+
+/* ----- Dark theme ----- */
+:root[data-theme='dark'] {
+    --color-surface: #111317;       /* graphite */
+    --color-ink: #edebe6;           /* 15.6:1 on surface */
+    --color-muted: #a3a29c;         /* 7.3:1 on surface */
+    --color-accent-text: #f0714b;   /* 6.4:1 on surface */
+    --color-hairline: rgb(237 235 230 / 0.18);
+    --color-ink-soft: rgb(237 235 230 / 0.06);
+    color-scheme: dark;
+}

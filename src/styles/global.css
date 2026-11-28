@@ -1,0 +1,149 @@
+/* ==========================================================================
+   global.css — base styles for the page and reusable text/utility classes
+   Uses tokens from variables.css. Section layout lives in layout.css.
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--space-8); /* anchor links don't hide under the nav */
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    transition: background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+/* ----- Text styles ----- */
+
+.display {
+    font-family: var(--font-display);
+    font-size: var(--fs-display);
+    font-weight: var(--fw-light);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-light);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+}
+
+.heading {
+    font-size: var(--fs-heading);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-heading);
+    letter-spacing: -0.01em;
+}
+
+.lead {
+    font-size: var(--fs-lead);
+    font-weight: var(--fw-light);
+    line-height: 1.4;
+    max-width: var(--measure);
+}
+
+.label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-regular);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+p {
+    max-width: var(--measure);
+}
+
+/* ----- Links ----- */
+
+a {
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* ----- Accessibility ----- */
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+::selection {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+/* Hidden visually, still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* "Skip to content" link — appears when focused with the keyboard */
+.skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: var(--z-overlay);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    transform: translateY(-200%);
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* ----- Reduced motion -----
+   Applies when the visitor's system asks for it OR they switch Motion off
+   with our toggle (which sets data-motion="reduced" on <html>). */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+:root[data-motion='reduced'] {
+    scroll-behavior: auto;
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
