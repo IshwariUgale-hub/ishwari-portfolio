@@ -8,24 +8,11 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/responsive.css';
 
-// 2) TEMPORARY Phase 2 test: lets you flip theme and motion by hand.
-//    Phase 3 replaces this with the real navigation.js.
-const root = document.documentElement;
+// 2) Behaviour
+import { initNavigation } from './js/navigation.js';
+import { initProjects } from './js/projects.js';
+import { initContact } from './js/contact.js';
 
-function flip(attribute, a, b, storageKey) {
-    const next = root.getAttribute(attribute) === a ? b : a;
-    root.setAttribute(attribute, next);
-    try {
-        localStorage.setItem(storageKey, next);
-    } catch (e) {
-        /* storage can be blocked; the toggle still works for this visit */
-    }
-}
-
-document.getElementById('theme-test')?.addEventListener('click', () => {
-    flip('data-theme', 'light', 'dark', 'theme');
-});
-
-document.getElementById('motion-test')?.addEventListener('click', () => {
-    flip('data-motion', 'full', 'reduced', 'motion');
-});
+initNavigation();
+initProjects();
+initContact();

@@ -1,0 +1,512 @@
+/* ==========================================================================
+   layout.css — page structure: header, hero and every section's layout.
+   Mobile-first: the base styles are for small screens, and the @media
+   (min-width) blocks add the wider layouts.
+   Breakpoints:  48em = 768px (tablet)   56.25em = 900px   64em = 1024px (desktop)
+   ========================================================================== */
+
+/* ----- Shared wrappers ----- */
+
+.wrap {
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+}
+
+.section {
+    padding-block: var(--space-section);
+}
+
+/* A 12-column grid helper used by several sections on wider screens */
+.section-head {
+    margin-bottom: var(--space-7);
+}
+
+.section-head__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.section-head__line {
+    width: 2.5rem;
+    height: var(--hairline);
+    background: currentColor;
+}
+
+.section-head--right .section-head__title {
+    text-align: right;
+}
+
+/* ==========================================================================
+   Header + navigation
+   ========================================================================== */
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-nav);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: var(--space-4) var(--page-margin);
+    pointer-events: none; /* the empty bar never blocks clicks on the page */
+}
+
+.site-header > * {
+    pointer-events: auto;
+}
+
+.wordmark {
+    position: relative;
+    z-index: 2;
+    font-size: 0.9375rem;
+    font-weight: var(--fw-regular);
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.site-nav {
+    display: none; /* small screens use the menu button instead */
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out),
+    visibility var(--dur-base);
+}
+
+.site-nav__list {
+    display: flex;
+    gap: var(--space-5);
+    list-style: none;
+}
+
+.site-nav__link {
+    display: inline-block;
+    padding-block: var(--space-1);
+    border-bottom: var(--hairline) solid transparent;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current='true'] {
+    border-bottom-color: currentColor;
+}
+
+/* After scrolling, the wordmark and links tuck away and only the MENU pill remains */
+.site-header.is-condensed .wordmark,
+.site-header.is-condensed .site-nav {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+}
+
+.site-header.is-menu-open .wordmark {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+@media (min-width: 56.25em) {
+    .site-nav {
+        display: block;
+    }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: clip;
+}
+
+/* Phase 4 places the Three.js canvas here. Until then it shows a faint
+   dot grid, the "data points" idea in its simplest form. */
+.hero__visual {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-canvas);
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--color-hairline) 1px, transparent 1.6px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 75%);
+}
+
+.hero__inner {
+    position: relative;
+    z-index: var(--z-content);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: calc(var(--space-8) + var(--space-3)) var(--page-margin) var(--space-6);
+}
+
+.hero__title {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero__line--right {
+    align-self: flex-end;
+    text-align: right;
+}
+
+.hero__foot {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.hero__intro p {
+    max-width: 38ch;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.hero__cue {
+    justify-self: start;
+}
+
+@media (min-width: 48em) {
+    .hero__foot {
+        grid-template-columns: 1fr auto 1fr; /* intro left, cue centre, right side left free */
+        align-items: end;
+    }
+    .hero__cue {
+        justify-self: center;
+    }
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about__statement {
+    max-width: 22em;
+    margin-bottom: var(--space-7);
+    font-size: clamp(1.75rem, 4.2vw, 3.75rem);
+    font-weight: var(--fw-light);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.about__columns {
+    display: grid;
+    gap: var(--space-7);
+}
+
+.about__text p + p {
+    margin-top: 1.25em;
+}
+
+.facts__row {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.facts__row:last-child {
+    border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+@media (min-width: 48em) {
+    .about__columns {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gutter);
+    }
+    .about__text {
+        grid-column: 1 / span 7;
+    }
+    .about__columns > .facts {
+        grid-column: 9 / span 4;
+    }
+}
+
+/* ==========================================================================
+   Education
+   ========================================================================== */
+
+.edu-list {
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.edu-item {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+.edu-item__what .heading {
+    margin-bottom: var(--space-2);
+}
+
+.edu-item__figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-6);
+}
+
+.figure {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.figure__value {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: var(--fw-light);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+@media (min-width: 48em) {
+    .edu-item {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gutter);
+        align-items: start;
+    }
+    .edu-item__when {
+        grid-column: 1 / span 3;
+    }
+    .edu-item__what {
+        grid-column: 4 / span 5;
+    }
+    .edu-item__figures {
+        grid-column: 9 / span 4;
+    }
+}
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+
+.skills__grid {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+}
+
+.skill-group {
+    padding-top: var(--space-4);
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.skill-group__title {
+    margin-bottom: var(--space-4);
+}
+
+@media (min-width: 48em) {
+    .skills__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 80em) {
+    .skills__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   Work (structure for future projects)
+   ========================================================================== */
+
+.work__intro {
+    margin-bottom: var(--space-7);
+}
+
+.work-list {
+    border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+.project {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.project__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.project__title {
+    font-size: clamp(2rem, 4.6vw, 4.75rem);
+    font-weight: var(--fw-light);
+    line-height: 0.98;
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+}
+
+.project__description {
+    max-width: 44ch;
+}
+
+.project.is-placeholder .project__title,
+.project.is-placeholder .project__description {
+    color: var(--color-muted);
+}
+
+.project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+}
+
+@media (min-width: 64em) {
+    .project {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gutter);
+        align-items: center;
+    }
+    .project__text {
+        grid-column: 1 / span 5;
+        grid-row: 1;
+    }
+    .project__media {
+        grid-column: 6 / span 7;
+        grid-row: 1;
+    }
+    /* Even projects swap sides so the list has a rhythm */
+    .work-list__item:nth-child(even) .project__text {
+        grid-column: 8 / span 5;
+    }
+    .work-list__item:nth-child(even) .project__media {
+        grid-column: 1 / span 7;
+    }
+}
+
+/* ==========================================================================
+   Achievements
+   ========================================================================== */
+
+.feature {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.feature__kicker {
+    color: var(--color-accent-text);
+}
+
+.feature__title {
+    max-width: 14em;
+    font-size: clamp(2.25rem, 6vw, 5.5rem);
+    font-weight: var(--fw-light);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+}
+
+.facts--inline {
+    display: grid;
+    gap: 0 var(--gutter);
+}
+
+.feature--placeholder {
+    padding-block: var(--space-5);
+    border-top-style: dashed;
+    border-bottom: var(--hairline) dashed var(--color-hairline);
+}
+
+@media (min-width: 48em) {
+    .facts--inline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.contact__lead {
+    margin-bottom: var(--space-7);
+}
+
+.contact-list {
+    width: 100%;
+    max-width: 60rem;
+    margin-left: auto;
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.contact-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+    'label label'
+    'value action';
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+.contact-row__label {
+    grid-area: label;
+}
+
+.contact-row__value {
+    grid-area: value;
+    font-size: clamp(1.05rem, 2vw, 1.5rem);
+    font-weight: var(--fw-light);
+    overflow-wrap: anywhere;
+}
+
+.contact-row > .pill {
+    grid-area: action;
+}
+
+@media (min-width: 48em) {
+    .contact-row {
+        grid-template-columns: 8rem 1fr auto;
+        grid-template-areas: 'label value action';
+    }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding: var(--space-5) var(--page-margin) var(--space-6);
+}
+
+.site-footer__inner p {
+    max-width: none;
+}

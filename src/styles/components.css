@@ -1,0 +1,334 @@
+/* ==========================================================================
+   components.css — small reusable pieces: pills, links, tags, status labels,
+   switches, the menu button and overlay, and the media placeholder.
+   ========================================================================== */
+
+/* ----- Pill button ----- */
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.85rem 1.6rem;
+    border: var(--hairline) solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--color-ink);
+    background: transparent;
+    transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.pill:hover {
+    background: var(--color-ink);
+    color: var(--color-surface);
+}
+
+.pill--small {
+    padding: 0.6rem 1.1rem;
+    border-color: var(--color-hairline);
+}
+
+.pill.is-disabled,
+.pill[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ----- Text link with a hairline underline ----- */
+
+.text-link {
+    display: inline-block;
+    padding-bottom: 0.2rem;
+    border-bottom: var(--hairline) solid currentColor;
+    transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.text-link:hover {
+    color: var(--color-accent-text);
+}
+
+.text-link.is-disabled,
+.text-link[aria-disabled='true'] {
+    color: var(--color-muted);
+    border-bottom-style: dashed;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ----- Tags ----- */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-small);
+    line-height: 1.3;
+}
+
+.tag--ghost {
+    border-style: dashed;
+    color: var(--color-muted);
+}
+
+/* ----- Status label (optional, used on projects) ----- */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.status::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-muted);
+}
+
+.status--in-progress::before {
+    background: var(--color-accent);
+}
+
+.status--complete::before {
+    background: var(--color-ink);
+}
+
+.status--ghost {
+    color: var(--color-muted);
+}
+
+.status--ghost::before {
+    background: transparent;
+    border: var(--hairline) dashed var(--color-muted);
+}
+
+/* ----- Media frame (project image or its placeholder) ----- */
+
+.media-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: var(--hairline) dashed var(--color-hairline);
+    border-radius: var(--radius-media);
+    background-color: var(--color-ink-soft);
+    background-image: radial-gradient(circle, var(--color-hairline) 1px, transparent 1.6px);
+    background-size: 24px 24px;
+}
+
+.media-frame--filled {
+    border-style: solid;
+    background-image: none;
+}
+
+.media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ----- Switch (theme + motion) ----- */
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+}
+
+.switch__track {
+    position: relative;
+    width: 2.1rem;
+    height: 1.15rem;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background: var(--color-ink-soft);
+}
+
+.switch__knob {
+    position: absolute;
+    top: 50%;
+    left: 0.15rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--color-muted);
+    transform: translateY(-50%);
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast);
+}
+
+.switch[aria-checked='true'] .switch__knob {
+    background: var(--color-accent);
+    transform: translate(0.95rem, -50%);
+}
+
+/* ----- Dock: fixed bottom-right switches (desktop) ----- */
+
+.dock {
+    position: fixed;
+    right: var(--page-margin);
+    bottom: calc(var(--page-margin) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-nav);
+    display: none;
+    gap: var(--space-2);
+}
+
+@media (min-width: 48em) {
+    .dock {
+        display: flex;
+    }
+}
+
+/* ----- Menu button ----- */
+
+.menu-button {
+    position: relative;
+    z-index: 2;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.7rem 1.1rem;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition: opacity var(--dur-base) var(--ease-out), visibility var(--dur-base);
+}
+
+.menu-button__icon {
+    position: relative;
+    width: 1.1rem;
+    height: 0.55rem;
+}
+
+.menu-button__icon::before,
+.menu-button__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--hairline);
+    background: currentColor;
+    transition: transform var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out);
+}
+
+.menu-button__icon::before {
+    top: 0;
+}
+
+.menu-button__icon::after {
+    top: 100%;
+}
+
+.site-header.is-menu-open .menu-button__icon::before {
+    top: 50%;
+    transform: rotate(45deg);
+}
+
+.site-header.is-menu-open .menu-button__icon::after {
+    top: 50%;
+    transform: rotate(-45deg);
+}
+
+/* On wide screens the menu button only appears once the header is condensed */
+@media (min-width: 56.25em) {
+    .menu-button {
+        opacity: 0;
+        visibility: hidden;
+    }
+    .site-header.is-condensed .menu-button,
+    .site-header.is-menu-open .menu-button {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* ----- Full-screen menu overlay ----- */
+
+html.menu-open {
+    overflow: hidden;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: calc(var(--space-8) + var(--space-3)) var(--page-margin) var(--space-5);
+    overflow-y: auto;
+    background: var(--color-surface);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1.5%);
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out),
+    visibility var(--dur-base);
+}
+
+.menu-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.menu-overlay__list {
+    list-style: none;
+}
+
+.menu-overlay__link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-block: var(--space-2);
+    font-size: clamp(2.25rem, 9vw, 6.5rem);
+    font-weight: var(--fw-light);
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.menu-overlay__link:hover,
+.menu-overlay__link[aria-current='true'] {
+    color: var(--color-accent-text);
+}
+
+.menu-overlay__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.menu-overlay__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
