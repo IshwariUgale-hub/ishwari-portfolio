@@ -120,9 +120,39 @@ a {
     transform: translateY(0);
 }
 
+/* ----- Connected ambient page atmosphere ----- */
+
+.page-atmosphere {
+    --atmo-x: 52%;
+    --atmo-y: 26%;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-canvas);
+    pointer-events: none;
+    background:
+        radial-gradient(58vw 46vh at var(--atmo-x) var(--atmo-y), rgb(176 171 162 / 0.13), transparent 72%),
+        radial-gradient(48vw 42vh at calc(100% - var(--atmo-x)) calc(var(--atmo-y) + 28%), rgb(255 253 249 / 0.24), transparent 74%);
+    transition: opacity var(--dur-base) var(--ease-out);
+}
+
+:root[data-theme='dark'] .page-atmosphere {
+    background:
+        radial-gradient(54vw 44vh at var(--atmo-x) var(--atmo-y), rgb(198 156 84 / 0.065), transparent 72%),
+        radial-gradient(44vw 40vh at calc(100% - var(--atmo-x)) calc(var(--atmo-y) + 26%), rgb(120 92 48 / 0.05), transparent 74%);
+}
+
+main,
+.site-footer {
+    position: relative;
+    z-index: var(--z-content);
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+}
+
 /* ----- Reduced motion -----
-   Applies when the visitor's system asks for it OR they switch Motion off
-   with our toggle (which sets data-motion="reduced" on <html>). */
+   Applies automatically when the visitor's system requests reduced motion. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -134,16 +164,7 @@ a {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-}
-
-:root[data-motion='reduced'] {
-    scroll-behavior: auto;
-}
-
-:root[data-motion='reduced'] *,
-:root[data-motion='reduced'] *::before,
-:root[data-motion='reduced'] *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    .page-atmosphere {
+        display: none;
+    }
 }

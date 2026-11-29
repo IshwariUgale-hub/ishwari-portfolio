@@ -1,0 +1,138 @@
+/* ==========================================================================
+   responsive.css — Phase 6: responsive polish across mobile, tablet & desktop
+   Loaded last in main.js so breakpoint refinements override base layout rules.
+   ========================================================================== */
+
+/* Prevent horizontal overflow from fluid headlines or scroll transforms */
+html,
+body {
+    overflow-x: clip;
+}
+
+/* ----- Narrow Mobile (up to 41.99em / 671px) ----- */
+@media (max-width: 41.99em) {
+    /* Compact floating pill menu adapts gracefully to 2 compact rows without overflowing */
+    .nav-pill {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: end;
+        max-width: calc(100vw - 2 * var(--page-margin));
+        margin-top: var(--space-2);
+        padding: 0.45rem 0.5rem 0.45rem 0.65rem;
+        border-radius: 22px;
+        align-items: center;
+    }
+
+    .nav-pill__list {
+        flex-wrap: wrap;
+        gap: 0.15rem 0.25rem;
+    }
+
+    .nav-pill__link {
+        padding: 0.4rem 0.65rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+/* ----- Mobile (up to 47.99em / 767px) ----- */
+@media (max-width: 47.99em) {
+    .section {
+        padding-block: clamp(4.25rem, 13vw, 6.25rem);
+    }
+
+    .section-head {
+        margin-bottom: var(--space-5);
+    }
+
+    /* Keep right-aligned section titles natural on narrow portrait screens */
+    .section-head--right .section-head__title {
+        text-align: left;
+    }
+
+    .about__statement {
+        margin-bottom: var(--space-5);
+        font-size: clamp(1.55rem, 6.4vw, 2.25rem);
+    }
+
+    .about-stage {
+        margin-bottom: var(--space-6);
+    }
+
+    .about-stage__identity {
+        align-items: flex-end;
+    }
+
+    .about-stage__tagline {
+        text-align: right;
+    }
+
+    .about__columns {
+        gap: var(--space-5);
+    }
+
+    .edu-item {
+        padding: var(--space-5) var(--space-2);
+        margin-inline: calc(var(--space-2) * -1);
+        gap: var(--space-3);
+    }
+
+    .skill-group {
+        padding: var(--space-4);
+    }
+
+    .project {
+        padding-block: var(--space-5);
+        gap: var(--space-4);
+    }
+
+    .project__title {
+        font-size: clamp(1.65rem, 7vw, 2.5rem);
+    }
+
+    .feature {
+        padding: var(--space-5) var(--space-4);
+        gap: var(--space-4);
+    }
+
+    .feature__title {
+        font-size: clamp(1.75rem, 7.4vw, 2.75rem);
+    }
+
+    .contact__lead {
+        margin-bottom: var(--space-5);
+    }
+
+    .contact-row {
+        padding: var(--space-3) var(--space-2);
+        margin-inline: calc(var(--space-2) * -1);
+    }
+
+    .site-footer__inner {
+        padding-bottom: calc(var(--space-7) + var(--space-2) + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ----- Short mobile / landscape viewports ----- */
+@media (max-height: 36em) and (max-width: 56.24em) {
+    .hero__inner {
+        padding-top: calc(var(--space-7) + var(--space-2));
+        padding-bottom: var(--space-4);
+        gap: var(--space-4);
+    }
+}
+
+/* ----- Tablet & Desktop (48em / 768px and up) ----- */
+@media (min-width: 48em) {
+    /* Give footer bottom clearance so the fixed bottom-right .dock never overlaps copyright text */
+    .site-footer__inner {
+        padding-bottom: calc(var(--space-7) + var(--space-3) + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ----- Wide Desktop (80em / 1280px and up) ----- */
+@media (min-width: 80em) {
+    .hero__inner {
+        padding-inline: var(--page-margin);
+    }
+}

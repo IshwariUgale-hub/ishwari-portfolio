@@ -28,6 +28,7 @@
     --fw-light: 300;
     --fw-regular: 400;
     --fw-medium: 500;
+    --fw-semibold: 600;
 
     /* ----- Spacing (8px base) ----- */
     --space-1: 0.25rem;  /*  4 */
@@ -83,11 +84,11 @@
 
 /* ----- Dark theme ----- */
 :root[data-theme='dark'] {
-    --color-surface: #111317;       /* graphite */
-    --color-ink: #edebe6;           /* 15.6:1 on surface */
-    --color-muted: #a3a29c;         /* 7.3:1 on surface */
-    --color-accent-text: #f0714b;   /* 6.4:1 on surface */
-    --color-hairline: rgb(237 235 230 / 0.18);
-    --color-ink-soft: rgb(237 235 230 / 0.06);
+    --color-surface: #0b0c10;       /* obsidian */
+    --color-ink: #edebe6;           /* 16.8:1 on surface */
+    --color-muted: #a3a29c;         /* 7.7:1 on surface */
+    --color-accent-text: #f0714b;   /* 6.8:1 on surface */
+    --color-hairline: rgb(237 235 230 / 0.16);
+    --color-ink-soft: rgb(237 235 230 / 0.045);
     color-scheme: dark;
 }
