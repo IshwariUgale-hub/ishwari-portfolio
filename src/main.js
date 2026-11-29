@@ -12,7 +12,15 @@ import './styles/responsive.css';
 import { initNavigation } from './js/navigation.js';
 import { initProjects } from './js/projects.js';
 import { initContact } from './js/contact.js';
+import { initHero } from './js/hero.js';
+import { initPortrait } from './js/portrait.js';
+import { initAnimations } from './js/animations.js';
+import { initCursor } from './js/cursor.js';
 
 initNavigation();
 initProjects();
 initContact();
+initHero();
+initPortrait();
+initAnimations();
+initCursor();
