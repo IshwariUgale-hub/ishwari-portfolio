@@ -1,9 +1,10 @@
 /* navigation.js — everything in the "page chrome":
-   1) theme + motion switches  2) full-screen menu  3) header state on scroll
-   4) highlighting the current section in the navigation. */
+   1) theme switch  2) compact horizontal pill menu  3) header state on scroll
+   4) highlighting the current section in the navigation
+   5) accessible smooth anchor scrolling. */
 
 const root = document.documentElement;
-const THEME_COLORS = { light: '#ebe9e4', dark: '#111317' };
+const THEME_COLORS = { light: '#ebe9e4', dark: '#0b0c10' };
 
 function save(key, value) {
     try {
@@ -13,7 +14,7 @@ function save(key, value) {
     }
 }
 
-/* ---------- 1) Switches ---------- */
+/* ---------- 1) Theme switch ---------- */
 
 function setTheme(theme) {
     root.setAttribute('data-theme', theme);
@@ -26,86 +27,69 @@ function setTheme(theme) {
     window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
 }
 
-function setMotion(motion) {
-    root.setAttribute('data-motion', motion);
-    document
-        .querySelectorAll('[data-switch="motion"]')
-        .forEach((button) => button.setAttribute('aria-checked', String(motion === 'full')));
-    save('motion', motion);
-    // The hero scene (Phase 4) and GSAP (Phase 5) listen for this event.
-    window.dispatchEvent(new CustomEvent('motionchange', { detail: { motion } }));
-}
-
 function initSwitches() {
-    // Make the buttons match whatever the page set before it painted
     setTheme(root.getAttribute('data-theme') || 'light');
-    setMotion(root.getAttribute('data-motion') || 'full');
 
     document.querySelectorAll('[data-switch="theme"]').forEach((button) => {
         button.addEventListener('click', () => {
             setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
         });
     });
-
-    document.querySelectorAll('[data-switch="motion"]').forEach((button) => {
-        button.addEventListener('click', () => {
-            setMotion(root.getAttribute('data-motion') === 'full' ? 'reduced' : 'full');
-        });
-    });
 }
 
-/* ---------- 2) Full-screen menu ---------- */
+/* ---------- 2) Compact horizontal pill menu ---------- */
 
 function initMenu() {
     const header = document.getElementById('site-header');
     const button = document.getElementById('menu-button');
-    const overlay = document.getElementById('menu-overlay');
-    if (!header || !button || !overlay) return;
+    const pill = document.getElementById('nav-pill');
+    const closeBtn = document.getElementById('menu-close');
+    if (!header || !button || !pill) return;
 
-    const buttonText = button.querySelector('.menu-button__text');
-    // Things behind the menu must not be reachable by keyboard while it is open
-    const background = [
-        document.getElementById('main'),
-        document.querySelector('.site-footer'),
-        document.querySelector('.dock'),
-    ].filter(Boolean);
+    function isOpen() {
+        return pill.classList.contains('is-open');
+    }
 
     function open() {
-        overlay.inert = false;
-        overlay.setAttribute('aria-hidden', 'false');
-        overlay.classList.add('is-open');
+        pill.inert = false;
+        pill.setAttribute('aria-hidden', 'false');
+        pill.classList.add('is-open');
         header.classList.add('is-menu-open');
-        root.classList.add('menu-open');
         button.setAttribute('aria-expanded', 'true');
-        buttonText.textContent = 'Close';
-        background.forEach((node) => (node.inert = true));
-        // Wait a moment: the overlay is still fading in, and a browser will not
-        // move focus to something that is not visible yet.
-        window.setTimeout(() => overlay.querySelector('a')?.focus(), 60);
+        window.setTimeout(() => {
+            const current = pill.querySelector('.nav-pill__link[aria-current="true"]');
+            (current || pill.querySelector('.nav-pill__link'))?.focus();
+        }, 60);
     }
 
     function close(returnFocus = true) {
-        overlay.classList.remove('is-open');
-        overlay.setAttribute('aria-hidden', 'true');
-        overlay.inert = true;
+        if (!isOpen()) return;
+        pill.classList.remove('is-open');
+        pill.setAttribute('aria-hidden', 'true');
+        pill.inert = true;
         header.classList.remove('is-menu-open');
-        root.classList.remove('menu-open');
         button.setAttribute('aria-expanded', 'false');
-        buttonText.textContent = 'Menu';
-        background.forEach((node) => (node.inert = false));
         if (returnFocus) button.focus();
     }
 
     button.addEventListener('click', () => {
-        button.getAttribute('aria-expanded') === 'true' ? close() : open();
+        isOpen() ? close() : open();
     });
+
+    closeBtn?.addEventListener('click', () => close(true));
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && overlay.classList.contains('is-open')) close();
+        if (event.key === 'Escape' && isOpen()) close(true);
     });
 
-    // Choosing a link closes the menu; the browser then scrolls to the section
-    overlay.querySelectorAll('a[href^="#"]').forEach((link) => {
+    document.addEventListener('click', (event) => {
+        if (!isOpen()) return;
+        if (!pill.contains(event.target) && !button.contains(event.target)) {
+            close(false);
+        }
+    });
+
+    pill.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener('click', () => close(false));
     });
 }
@@ -139,7 +123,7 @@ function initScrollState() {
 
 function initActiveLink() {
     const sections = document.querySelectorAll('[data-nav-section]');
-    const links = document.querySelectorAll('.site-nav__link, .menu-overlay__link');
+    const links = document.querySelectorAll('.site-nav__link, .nav-pill__link');
     if (!sections.length || !links.length || !('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver(
@@ -154,11 +138,42 @@ function initActiveLink() {
                 });
             });
         },
-        // A section counts as "current" when it crosses the middle of the screen
         { rootMargin: '-45% 0px -50% 0px' }
     );
 
     sections.forEach((section) => observer.observe(section));
+}
+
+/* ---------- 5) Accessible smooth anchor scrolling ---------- */
+
+function initSmoothAnchors() {
+    const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+
+        event.preventDefault();
+
+        const behavior = reducedQuery.matches ? 'auto' : 'smooth';
+        target.scrollIntoView({ behavior, block: 'start' });
+
+        if (window.location.hash !== hash) {
+            history.pushState(null, '', hash);
+        }
+
+        if (!target.hasAttribute('tabindex')) {
+            target.setAttribute('tabindex', '-1');
+            target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+        }
+        target.focus({ preventScroll: true });
+    });
 }
 
 export function initNavigation() {
@@ -166,4 +181,5 @@ export function initNavigation() {
     initMenu();
     initScrollState();
     initActiveLink();
+    initSmoothAnchors();
 }

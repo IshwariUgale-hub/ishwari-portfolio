@@ -10,5 +10,5 @@ export const siteConfig = {
     // Résumé: put your PDF in public/resume/ and write its path here,
     // for example '/resume/Ishwari-Ugale-Resume.pdf'.
     // While this is empty, the résumé links show "coming soon".
-    resumeUrl: 'public/resume/Resume.pdf',
+    resumeUrl: '/resume/Resume.pdf',
 };
