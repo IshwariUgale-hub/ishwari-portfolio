@@ -40,41 +40,43 @@ export function initAnimations() {
                 });
             }
 
-            // Editorial section headers: hairline draw + meta & title reveal
+            // Section headers: mono index fades in, its hairline draws, then the title rises
             gsap.utils.toArray('.section-head').forEach((head) => {
+                const index = head.querySelector('.section-head__index');
                 const line = head.querySelector('.section-head__line');
-                const meta = head.querySelector('.section-head__meta');
                 const title = head.querySelector('.section-head__title');
+                if (!index && !title) return;
 
+                const fromRight = head.classList.contains('section-head--right');
                 const tl = gsap.timeline({
                     scrollTrigger: {
                         trigger: head,
-                        start: 'top 86%',
+                        start: 'top 88%',
                         once: true,
                     },
                 });
 
-                if (line) {
-                    tl.from(line, {
-                        scaleX: 0,
-                        transformOrigin: 'left center',
-                        duration: 0.65,
+                if (index) {
+                    tl.from(index, {
+                        y: 10,
+                        opacity: 0,
+                        duration: 0.55,
                         ease: 'power3.out',
-                        clearProps: 'transform',
+                        clearProps: 'transform,opacity',
                     });
                 }
 
-                if (meta) {
+                if (line) {
                     tl.from(
-                        meta,
+                        line,
                         {
-                            y: 12,
-                            opacity: 0,
-                            duration: 0.55,
+                            scaleX: 0,
+                            transformOrigin: fromRight ? 'right center' : 'left center',
+                            duration: 0.7,
                             ease: 'power3.out',
-                            clearProps: 'transform,opacity',
+                            clearProps: 'transform',
                         },
-                        line ? '-=0.45' : 0
+                        0.05
                     );
                 }
 
@@ -88,7 +90,7 @@ export function initAnimations() {
                             ease: 'power3.out',
                             clearProps: 'transform,opacity',
                         },
-                        '-=0.4'
+                        index ? '-=0.4' : 0
                     );
                 }
             });
@@ -233,39 +235,94 @@ export function initAnimations() {
                 });
             }
 
-            // Education items
-            gsap.utils.toArray('.edu-item').forEach((item) => {
-                gsap.from(item, {
-                    y: 22,
+            // Education timeline: the dot appears, the rail draws down to the next node, the text rises
+            gsap.utils.toArray('.edu-node').forEach((node) => {
+                const dot = node.querySelector('.edu-node__dot');
+                const line = node.querySelector('.edu-node__line');
+                const texts = node.querySelectorAll('.edu-node__when, .edu-node__body, .edu-node__figures');
+
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: node,
+                        start: 'top 84%',
+                        once: true,
+                    },
+                });
+
+                if (dot) {
+                    tl.from(dot, {
+                        scale: 0,
+                        duration: 0.5,
+                        ease: 'power3.out',
+                        clearProps: 'transform',
+                    });
+                }
+
+                if (line) {
+                    tl.from(
+                        line,
+                        {
+                            scaleY: 0,
+                            transformOrigin: 'top center',
+                            duration: 0.9,
+                            ease: 'power2.inOut',
+                            clearProps: 'transform',
+                        },
+                        0.1
+                    );
+                }
+
+                if (texts.length) {
+                    tl.from(
+                        texts,
+                        {
+                            y: 16,
+                            opacity: 0,
+                            duration: 0.7,
+                            stagger: 0.08,
+                            ease: 'power3.out',
+                            clearProps: 'transform,opacity',
+                        },
+                        0.12
+                    );
+                }
+            });
+
+            // Skills: each group rises, then its words follow in a quick, quiet cascade
+            gsap.utils.toArray('.skill-group').forEach((group) => {
+                const terms = group.querySelectorAll('.skill-term');
+
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: group,
+                        start: 'top 88%',
+                        once: true,
+                    },
+                });
+
+                tl.from(group, {
+                    y: 24,
                     opacity: 0,
                     duration: 0.75,
                     ease: 'power3.out',
                     clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: item,
-                        start: 'top 87%',
-                        once: true,
-                    },
                 });
-            });
 
-            // Skills grid groups
-            const skillGroups = document.querySelectorAll('.skill-group');
-            if (skillGroups.length) {
-                gsap.from(skillGroups, {
-                    y: 22,
-                    opacity: 0,
-                    duration: 0.7,
-                    stagger: 0.09,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: '.skills__grid',
-                        start: 'top 85%',
-                        once: true,
-                    },
-                });
-            }
+                if (terms.length) {
+                    tl.from(
+                        terms,
+                        {
+                            y: 10,
+                            opacity: 0,
+                            duration: 0.5,
+                            stagger: 0.022,
+                            ease: 'power3.out',
+                            clearProps: 'transform,opacity',
+                        },
+                        '-=0.45'
+                    );
+                }
+            });
 
             // Work intro + individual project cards
             const workIntro = document.querySelector('.work__intro');
@@ -375,6 +432,11 @@ export function initAnimations() {
 
         ScrollTrigger.refresh();
     }
+
+    // Web fonts change text sizes after load, so trigger positions are measured again once they arrive
+    document.fonts?.ready.then(() => {
+        if (activeAnimations) ScrollTrigger.refresh();
+    });
 
     const onReducedChange = () => setup();
     reducedQuery.addEventListener('change', onReducedChange);
