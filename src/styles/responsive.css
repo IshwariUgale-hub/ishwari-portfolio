@@ -38,16 +38,20 @@ body {
 /* ----- Mobile (up to 47.99em / 767px) ----- */
 @media (max-width: 47.99em) {
     .section {
-        padding-block: clamp(4.25rem, 13vw, 6.25rem);
+        padding-block: clamp(3.5rem, 11vw, 5rem);
     }
 
     .section-head {
-        margin-bottom: var(--space-5);
+        margin-bottom: var(--space-4);
     }
 
     /* Keep right-aligned section titles natural on narrow portrait screens */
     .section-head--right .section-head__title {
         text-align: left;
+    }
+
+    .section-head--right .section-head__index {
+        flex-direction: row;
     }
 
     .about__statement {
@@ -56,7 +60,7 @@ body {
     }
 
     .about-stage {
-        margin-bottom: var(--space-6);
+        margin-bottom: var(--space-5);
     }
 
     .about-stage__identity {
@@ -71,14 +75,20 @@ body {
         gap: var(--space-5);
     }
 
-    .edu-item {
-        padding: var(--space-5) var(--space-2);
-        margin-inline: calc(var(--space-2) * -1);
-        gap: var(--space-3);
+    .edu-timeline {
+        --edu-pad: var(--space-4);
+    }
+
+    .edu-node {
+        column-gap: var(--space-3);
     }
 
     .skill-group {
         padding: var(--space-4);
+    }
+
+    .skill-group::after {
+        font-size: 4.5rem;
     }
 
     .project {
