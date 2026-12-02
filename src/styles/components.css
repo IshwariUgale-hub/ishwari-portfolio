@@ -21,7 +21,7 @@
     color: var(--color-ink);
     background: transparent;
     transition: background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+        color var(--dur-fast) var(--ease-out);
 }
 
 .pill:hover {
@@ -275,10 +275,12 @@
         opacity: 0;
         visibility: hidden;
     }
+
     .site-header.is-condensed .menu-button {
         opacity: 1;
         visibility: visible;
     }
+
     .site-header.is-menu-open .menu-button {
         opacity: 0;
         visibility: hidden;
@@ -412,6 +414,7 @@
 /* ----- Custom animated cursor (fine-pointer desktop only) ----- */
 
 @media (hover: hover) and (pointer: fine) {
+
     html.has-custom-cursor,
     html.has-custom-cursor body,
     html.has-custom-cursor a,
@@ -529,7 +532,9 @@
     margin-top: -9px;
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (hover: none),
+(pointer: coarse),
+(prefers-reduced-motion: reduce) {
     .cursor {
         display: none !important;
     }
