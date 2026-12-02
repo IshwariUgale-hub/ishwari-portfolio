@@ -24,24 +24,44 @@
 
 /* A 12-column grid helper used by several sections on wider screens */
 .section-head {
-    margin-bottom: var(--space-7);
+    margin-bottom: var(--space-head);
 }
 
-.section-head__meta {
+/* Small mono index above each title: "02 ── Education". Gives the six sections one shared rhythm. */
+.section-head__index {
     display: flex;
+    max-width: none; /* overrides the global p measure so right-aligned heads reach the edge */
     align-items: center;
     gap: var(--space-3);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-4);
+}
+
+.section-head__num {
+    color: var(--color-mark-text);
 }
 
 .section-head__line {
     width: 2.5rem;
     height: var(--hairline);
     background: currentColor;
+    opacity: 0.5;
+}
+
+/* About keeps only the index; its big "HI, I'M ISHWARI." stage is the real title */
+.section-head--compact {
+    margin-bottom: var(--space-3);
+}
+
+.section-head--compact .section-head__index {
+    margin-bottom: 0;
 }
 
 .section-head--right .section-head__title {
     text-align: right;
+}
+
+.section-head--right .section-head__index {
+    flex-direction: row-reverse;
 }
 
 /* ==========================================================================
@@ -56,10 +76,11 @@
     grid-template-columns: 1fr auto;
     align-items: center;
     padding: var(--space-4) var(--page-margin);
-    pointer-events: none; /* the empty bar never blocks clicks on the page */
+    pointer-events: none;
+    /* the empty bar never blocks clicks on the page */
 }
 
-.site-header > * {
+.site-header>* {
     pointer-events: auto;
 }
 
@@ -76,9 +97,9 @@
     text-transform: uppercase;
     letter-spacing: 0.045em;
     transition:
-        opacity var(--dur-base) var(--ease-out),
-        transform var(--dur-base) var(--ease-out),
-        letter-spacing var(--dur-fast) var(--ease-out);
+            opacity var(--dur-base) var(--ease-out),
+            transform var(--dur-base) var(--ease-out),
+            letter-spacing var(--dur-fast) var(--ease-out);
 }
 
 .wordmark__mark {
@@ -88,8 +109,8 @@
     border-radius: 50%;
     background: var(--color-accent);
     transition:
-        transform var(--dur-fast) var(--ease-out),
-        background-color var(--dur-fast) var(--ease-out);
+            transform var(--dur-fast) var(--ease-out),
+            background-color var(--dur-fast) var(--ease-out);
 }
 
 :root[data-theme='dark'] .wordmark__mark {
@@ -105,7 +126,8 @@
 }
 
 .site-nav {
-    display: none; /* small screens use the menu button instead */
+    display: none;
+    /* small screens use the menu button instead */
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
@@ -184,16 +206,16 @@
     pointer-events: none;
     overflow: hidden;
     background:
-        radial-gradient(62% 52% at 24% 34%, rgb(160 156 148 / 0.28) 0%, transparent 72%),
-        radial-gradient(58% 48% at 76% 64%, rgb(142 138 130 / 0.24) 0%, transparent 74%),
-        radial-gradient(45% 42% at 52% 48%, rgb(255 255 255 / 0.22) 0%, transparent 70%);
+            radial-gradient(62% 52% at 24% 34%, rgb(160 156 148 / 0.28) 0%, transparent 72%),
+            radial-gradient(58% 48% at 76% 64%, rgb(142 138 130 / 0.24) 0%, transparent 74%),
+            radial-gradient(45% 42% at 52% 48%, rgb(255 255 255 / 0.22) 0%, transparent 70%);
 }
 
 :root[data-theme='dark'] .hero__visual {
     background:
-        radial-gradient(60% 50% at 28% 36%, rgb(206 164 92 / 0.14) 0%, transparent 70%),
-        radial-gradient(55% 48% at 74% 62%, rgb(156 116 54 / 0.12) 0%, transparent 72%),
-        radial-gradient(70% 60% at 50% 50%, rgb(20 20 24 / 0.7) 0%, transparent 80%);
+            radial-gradient(60% 50% at 28% 36%, rgb(206 164 92 / 0.14) 0%, transparent 70%),
+            radial-gradient(55% 48% at 74% 62%, rgb(156 116 54 / 0.12) 0%, transparent 72%),
+            radial-gradient(70% 60% at 50% 50%, rgb(20 20 24 / 0.7) 0%, transparent 80%);
 }
 
 .hero__visual.is-webgl {
@@ -257,6 +279,7 @@
 .hero__line--right {
     align-self: flex-end;
     text-align: right;
+    transform: translateX(-4vw);
 }
 
 .hero__line-mask {
@@ -304,13 +327,17 @@
     .hero__title {
         font-size: clamp(3.1rem, 7.8vw, 9.25rem);
     }
+
     .hero__line--right {
         padding-left: clamp(2rem, 8vw, 9rem);
     }
+
     .hero__foot {
-        grid-template-columns: 1fr auto 1fr; /* intro left, cue centre, right side left free */
+        grid-template-columns: 1fr auto 1fr;
+        /* intro left, cue centre, right side left free */
         align-items: end;
     }
+
     .hero__cue {
         justify-self: center;
     }
@@ -320,6 +347,7 @@
     .hero__title {
         font-size: clamp(1.9rem, 7.6vw, 2.6rem);
     }
+
     .hero__inner {
         padding-top: calc(var(--space-7) + var(--space-4));
         padding-bottom: var(--space-5);
@@ -339,7 +367,7 @@
     gap: 0;
     max-width: 82rem;
     margin-inline: auto;
-    margin-bottom: var(--space-8);
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
     padding-block: clamp(0.75rem, 2.5vw, 2rem);
     overflow: hidden;
 }
@@ -379,8 +407,6 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    /* hidden — no WebGL stippling */
-    display: none;
 }
 
 .about-stage__photo {
@@ -391,20 +417,20 @@
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    /* Light theme: clean greyscale, soft radial vignette fade at edges */
-    filter: grayscale(1) contrast(1.08) brightness(calc(var(--portrait-brightness, 1) * 0.98));
+    filter: grayscale(1) contrast(1.08) brightness(0.98);
     -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 48%, rgb(0 0 0 / 0.6) 72%, transparent 98%);
     mask-image: radial-gradient(ellipse 68% 72% at 50% 44%, #000 48%, rgb(0 0 0 / 0.6) 72%, transparent 98%);
-    transition: opacity 380ms var(--ease-out), filter 380ms var(--ease-out);
+    transition: opacity 380ms var(--ease-out);
 }
 
-/* Dark theme: show the photo (always visible — no WebGL hiding it),
-   deeper contrast + subtle warm sepia so it blends with the dark surface */
+/* Dark theme uses the fine golden stippling portrait (photo stays hidden when WebGL runs) */
+:root[data-theme='dark'] .about-stage__portrait-wrap.is-webgl .about-stage__photo {
+    opacity: 0;
+    visibility: hidden;
+}
+
 :root[data-theme='dark'] .about-stage__photo {
-    filter: grayscale(1) contrast(1.22) brightness(calc(var(--portrait-brightness, 1) * 0.78)) sepia(0.18);
-    /* Slightly tighter vignette for the dark background so edges dissolve cleanly */
-    -webkit-mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, #000 42%, rgb(0 0 0 / 0.55) 68%, transparent 96%);
-    mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, #000 42%, rgb(0 0 0 / 0.55) 68%, transparent 96%);
+    filter: grayscale(1) contrast(1.16) brightness(0.84) sepia(0.14);
 }
 
 .about-stage__identity {
@@ -418,6 +444,7 @@
     align-items: flex-end;
     margin-bottom: clamp(1rem, 4.5vw, 2.25rem);
     pointer-events: none;
+    transform: translateX(30px);
 }
 
 .about-stage__name {
@@ -441,6 +468,32 @@
 .about-stage__char {
     display: inline-block;
     will-change: transform, opacity;
+    /* Extra room for the gradient to paint into, cancelled by the negative margin
+       so the letter spacing and layout stay exactly the same */
+    padding: 0.05em 0.06em;
+    margin: -0.05em -0.06em;
+}
+
+/* Light theme: graphite to ivory gradient across each letter. name-gradient.js sets
+   --name-from / --name-to from what is behind the letter (paper or dark hair).
+   Without JavaScript both fall back to the normal ink colour. */
+:root:not([data-theme='dark']) .about-stage__char:not(.about-stage__dot) {
+    background-image: linear-gradient(90deg, var(--name-from, var(--color-ink)), var(--name-to, var(--color-ink)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active) {
+    .about-stage__char:not(.about-stage__dot) {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+    }
+}
+
+/* Dark theme: a faint dark halo keeps the ivory letters crisp where they cross the portrait */
+:root[data-theme='dark'] .about-stage__name {
+    text-shadow: 0 0 0.3em rgb(11 12 16 / 0.6);
 }
 
 .about-stage__dot {
@@ -471,6 +524,7 @@
         margin-top: clamp(2.25rem, 6vw, 5.25rem);
         margin-right: clamp(-1.75rem, -1.5vw, 0rem);
         font-size: clamp(3.75rem, 8.6vw, 8.75rem);
+        transform: translateX(20px);
     }
 
     .about-stage__portrait-wrap {
@@ -486,14 +540,10 @@
         grid-row: 2;
         justify-self: start;
         align-items: flex-start;
-        /*
-         * Right-shift: positive margin-left pushes the block toward the
-         * right/theme-toggle side so "I" in ISHWARI aligns under the neck.
-         * Bottom-margin reduction lets the name ride higher, overlapping
-         * the lower portrait (chest/neck zone) instead of sitting below it.
-         */
-        margin-left: clamp(1rem, 2.8vw, 3.5rem);
-        margin-bottom: clamp(0.75rem, 2.4vw, 2.5rem);
+        /* Was: -1.4vw left / 4.6vw bottom. Now slightly lower and to the right, toward the theme switch,
+           clear of the chin and mouth, and still scaling with the screen. */
+        margin-left: clamp(0rem, 1.7vw, 2.5rem);
+        margin-bottom: clamp(0.9rem, 2.2vw, 2.1rem);
     }
 
     .about-stage__name {
@@ -502,7 +552,7 @@
     }
 
     .about-stage__tagline {
-        margin-top: var(--space-3);
+        margin-top: clamp(1.15rem, 1.8vw, 1.85rem);
         padding-left: 0.15em;
         text-align: left;
     }
@@ -510,7 +560,7 @@
 
 .about__statement {
     max-width: 22em;
-    margin-bottom: var(--space-7);
+    margin-bottom: var(--space-6);
     font-size: clamp(1.75rem, 4.2vw, 3.75rem);
     font-weight: var(--fw-light);
     line-height: 1.12;
@@ -519,10 +569,10 @@
 
 .about__columns {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-6);
 }
 
-.about__text p + p {
+.about__text p+p {
     margin-top: 1.25em;
 }
 
@@ -533,11 +583,14 @@
     margin-inline: calc(var(--space-2) * -1);
     border-top: var(--hairline) solid var(--color-hairline);
     border-radius: 6px;
-    transition: background-color var(--dur-fast) var(--ease-out);
+    transition:
+            background-color var(--dur-fast) var(--ease-out),
+            box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .facts__row:hover {
     background-color: var(--color-ink-soft);
+    box-shadow: inset 2px 0 0 var(--color-mark);
 }
 
 .facts__row:last-child {
@@ -549,10 +602,12 @@
         grid-template-columns: repeat(12, minmax(0, 1fr));
         column-gap: var(--gutter);
     }
+
     .about__text {
         grid-column: 1 / span 7;
     }
-    .about__columns > .facts {
+
+    .about__columns>.facts {
         grid-column: 9 / span 4;
     }
 }
@@ -561,32 +616,101 @@
    Education
    ========================================================================== */
 
-.edu-list {
+.edu-timeline {
+    /* --edu-pad is shared by the node padding, the rail and the dot position so they always line up */
+    --edu-pad: var(--space-5);
+    --dot: 0.9rem;
+    --dot-y: calc(var(--edu-pad) + 0.55rem);
     border-top: var(--hairline) solid var(--color-hairline);
 }
 
-.edu-item {
+.edu-node {
+    position: relative;
     display: grid;
-    gap: var(--space-4);
-    padding: var(--space-6) var(--space-3);
-    margin-inline: calc(var(--space-3) * -1);
-    border-bottom: var(--hairline) solid var(--color-hairline);
-    border-radius: 8px;
-    transition: background-color var(--dur-fast) var(--ease-out);
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    grid-template-areas:
+        'rail when'
+        'rail body'
+        'rail figs';
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    padding-block: var(--edu-pad);
 }
 
-.edu-item:hover {
-    background-color: var(--color-ink-soft);
+/* The rail stretches over the node padding (negative margins), so the line is continuous between nodes */
+.edu-node__rail {
+    grid-area: rail;
+    position: relative;
+    align-self: stretch;
+    margin-block: calc(var(--edu-pad) * -1);
 }
 
-.edu-item__what .heading {
+.edu-node__line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: var(--hairline);
+    background: var(--color-hairline);
+}
+
+.edu-node:first-child .edu-node__line {
+    top: var(--dot-y);
+}
+
+.edu-node:last-child .edu-node__line {
+    bottom: calc(100% - var(--dot-y));
+}
+
+.edu-node__dot {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: calc(var(--dot-y) - var(--dot) / 2);
+    width: var(--dot);
+    height: var(--dot);
+    margin-left: calc(var(--dot) / -2);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-surface);
+    transition:
+            background-color var(--dur-base) var(--ease-out),
+            border-color var(--dur-base) var(--ease-out),
+            box-shadow var(--dur-base) var(--ease-out);
+}
+
+.edu-node:not(.is-current):hover .edu-node__dot {
+    background: var(--color-ink);
+}
+
+.edu-node.is-current .edu-node__dot {
+    border-color: var(--color-mark);
+    background: var(--color-mark);
+    box-shadow: 0 0 0 5px var(--color-mark-soft);
+}
+
+.edu-node__when {
+    grid-area: when;
+}
+
+.edu-node__status {
+    color: var(--color-mark-text);
+}
+
+.edu-node__body {
+    grid-area: body;
+}
+
+.edu-node__body .heading {
     margin-bottom: var(--space-2);
 }
 
-.edu-item__figures {
+.edu-node__figures {
+    grid-area: figs;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-5) var(--space-6);
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-3);
 }
 
 .figure {
@@ -602,20 +726,20 @@
     font-variant-numeric: tabular-nums;
 }
 
+.edu-node.is-current .figure__value {
+    color: var(--color-ink);
+}
+
 @media (min-width: 48em) {
-    .edu-item {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: var(--gutter);
+    .edu-node {
+        grid-template-columns: minmax(8rem, 3fr) 1.5rem minmax(0, 5fr) minmax(0, 4fr);
+        grid-template-areas: 'when rail body figs';
+        column-gap: var(--space-5);
         align-items: start;
     }
-    .edu-item__when {
-        grid-column: 1 / span 3;
-    }
-    .edu-item__what {
-        grid-column: 4 / span 5;
-    }
-    .edu-item__figures {
-        grid-column: 9 / span 4;
+
+    .edu-node__figures {
+        margin-top: 0;
     }
 }
 
@@ -625,17 +749,44 @@
 
 .skills__grid {
     display: grid;
-    gap: var(--space-5) var(--gutter);
+    gap: var(--gutter);
 }
 
 .skill-group {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
     padding: var(--space-5);
+    overflow: hidden;
     border: var(--hairline) solid var(--color-hairline);
     border-radius: var(--radius-media);
-    background: var(--color-ink-soft);
     transition:
-        border-color var(--dur-fast) var(--ease-out),
-        transform var(--dur-base) var(--ease-out);
+            border-color var(--dur-fast) var(--ease-out),
+            opacity var(--dur-base) var(--ease-out),
+            transform var(--dur-base) var(--ease-out);
+}
+
+/* The two main groups get a soft fill so the grid has hierarchy instead of four equal boxes */
+.skill-group--primary {
+    background: var(--color-ink-soft);
+}
+
+/* Large faint group number, purely decorative */
+.skill-group::after {
+    content: attr(data-index);
+    position: absolute;
+    right: var(--space-4);
+    bottom: -0.3em;
+    z-index: -1;
+    font-size: clamp(5rem, 11vw, 9rem);
+    font-weight: var(--fw-light);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-ink);
+    opacity: 0.05;
+    pointer-events: none;
 }
 
 .skill-group:hover {
@@ -647,8 +798,49 @@
     border-color: rgb(235 201 133 / 0.35);
 }
 
-.skill-group__title {
-    margin-bottom: var(--space-4);
+.skill-group__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+.skill-group__count {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Skills are set as typography, not as pills. They are not links, so they do not look like buttons. */
+.skill-terms {
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    font-weight: var(--fw-light);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+}
+
+.skill-group--primary .skill-terms {
+    font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+    line-height: 1.35;
+}
+
+.skill-term {
+    display: inline-block;
+}
+
+.skill-term:not(:last-child)::after {
+    content: '/';
+    content: '/' / '';
+    margin-inline: 0.5em;
+    color: var(--color-muted);
+    opacity: 0.6;
+}
+
+/* While one group is hovered the others step back (hover-capable devices only) */
+@media (hover: hover) {
+    .skills__grid:has(.skill-group:hover) .skill-group:not(:hover) {
+        opacity: 0.6;
+    }
 }
 
 @media (min-width: 48em) {
@@ -657,9 +849,26 @@
     }
 }
 
-@media (min-width: 80em) {
+/* Desktop: a 5/7 then 7/5 checkerboard, so the grid is asymmetric but balanced */
+@media (min-width: 64em) {
     .skills__grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .skill-group--fe {
+        grid-column: 1 / span 5;
+    }
+
+    .skill-group--ai {
+        grid-column: 6 / span 7;
+    }
+
+    .skill-group--be {
+        grid-column: 1 / span 7;
+    }
+
+    .skill-group--tl {
+        grid-column: 8 / span 5;
     }
 }
 
@@ -719,18 +928,22 @@
         column-gap: var(--gutter);
         align-items: center;
     }
+
     .project__text {
         grid-column: 1 / span 5;
         grid-row: 1;
     }
+
     .project__media {
         grid-column: 6 / span 7;
         grid-row: 1;
     }
+
     /* Even projects swap sides so the list has a rhythm */
     .work-list__item:nth-child(even) .project__text {
         grid-column: 8 / span 5;
     }
+
     .work-list__item:nth-child(even) .project__media {
         grid-column: 1 / span 7;
     }
@@ -820,8 +1033,8 @@
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas:
-    'label label'
-    'value action';
+        'label label'
+        'value action';
     align-items: center;
     gap: var(--space-2) var(--space-4);
     padding: var(--space-4) var(--space-3);
@@ -846,7 +1059,7 @@
     overflow-wrap: anywhere;
 }
 
-.contact-row > .pill {
+.contact-row>.pill {
     grid-area: action;
 }
 
