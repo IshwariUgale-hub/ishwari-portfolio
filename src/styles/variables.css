@@ -11,7 +11,7 @@
 
     /* ----- Type scale (fluid: grows smoothly with the screen width) ----- */
     --fs-display: clamp(3.5rem, 11.5vw, 12.5rem);  /* hero lines */
-    --fs-title: clamp(2.5rem, 8vw, 8rem);          /* section titles */
+    --fs-title: clamp(2.5rem, 7vw, 7rem);          /* section titles */
     --fs-heading: clamp(1.5rem, 3vw, 2.5rem);      /* sub-headings */
     --fs-lead: clamp(1.25rem, 2vw, 1.75rem);       /* intro paragraphs */
     --fs-body: clamp(1.0625rem, 1.1vw, 1.1875rem); /* normal text */
@@ -39,7 +39,8 @@
     --space-6: 3rem;     /* 48 */
     --space-7: 4rem;     /* 64 */
     --space-8: 6rem;     /* 96 */
-    --space-section: clamp(6rem, 14vw, 12.5rem); /* vertical space between sections */
+    --space-section: clamp(4.5rem, 9vw, 8rem);   /* vertical padding of each section (top and bottom) */
+    --space-head: clamp(1.75rem, 3.5vw, 3rem);   /* gap between a section heading and its content */
 
     /* ----- Layout grid ----- */
     --page-margin: clamp(1.25rem, 3vw, 2rem);
@@ -54,6 +55,7 @@
 
     /* ----- Motion ----- */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
     --dur-fast: 200ms;
     --dur-base: 450ms;
     --dur-slow: 700ms;
@@ -79,6 +81,9 @@
     --color-accent-text: #b93a14;   /* 4.7:1 — safe for small text */
     --color-hairline: rgb(18 18 20 / 0.18);
     --color-ink-soft: rgb(18 18 20 / 0.06);
+    --color-mark: #e4572e;          /* graphics: dots, rules, numerals */
+    --color-mark-soft: rgb(228 87 46 / 0.12);
+    --color-mark-text: #b93a14;     /* small text, 4.7:1 on surface */
     color-scheme: light;
 }
 
@@ -90,5 +95,8 @@
     --color-accent-text: #f0714b;   /* 6.8:1 on surface */
     --color-hairline: rgb(237 235 230 / 0.16);
     --color-ink-soft: rgb(237 235 230 / 0.045);
+    --color-mark: #ebc985;          /* champagne gold, matches the dark hero */
+    --color-mark-soft: rgb(235 201 133 / 0.14);
+    --color-mark-text: #ebc985;     /* 12:1 on surface */
     color-scheme: dark;
 }
