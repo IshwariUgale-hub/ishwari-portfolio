@@ -157,47 +157,101 @@
                 </div>
             </div>
 
-            <p class="about__statement">
-                I’m curious about what technology can do, and I enjoy turning ideas into things people can use.
-            </p>
+            <div class="about-body" data-about-body>
+                <header class="about-head">
+                    <p class="about-head__label label muted"><span class="about-head__tick" aria-hidden="true"></span>Introduction</p>
+                    <h3 class="about-head__title" id="about-intro-title">
+                        <span class="about-head__line"><span class="about-head__line-inner">Curious by nature.</span></span>
+                        <span class="about-head__line about-head__line--soft"><span class="about-head__line-inner">Building with technology<span class="about-head__stop">.</span></span></span>
+                    </h3>
+                </header>
 
-            <div class="about__columns">
-                <div class="about__text">
-                    <p>
-                        I’m a third-year B.Tech student in Artificial Intelligence and Data Science at Prof.
-                        Ram Meghe Institute of Technology &amp; Research, Badnera, with a diploma in Computer
-                        Science Engineering behind me.
-                    </p>
-                    <p>
-                        On the web side I work with HTML, CSS, JavaScript and React, with Node.js and Express
-                        behind them. On the data side I’m building up Python, data analysis and machine
-                        learning fundamentals.
-                    </p>
-                    <p>
-                        I’m aiming to become an ML or AI engineer, and I’m looking for frontend and UI
-                        internships where I can build well-designed, functional interfaces and keep learning
-                        from a team.
-                    </p>
+                <div class="about-grid">
+                    <div class="about-col about-col--story">
+                        <p class="about-lead" data-about-item>
+                            I’m curious about what technology can do, and I enjoy turning ideas into things people
+                            can use.
+                        </p>
+
+                        <section class="about-block about-block--background" data-about-item
+                                 aria-labelledby="about-background-label">
+                            <h4 class="about-block__label label muted" id="about-background-label">Background</h4>
+                            <p>
+                                I’m a third-year B.Tech student in Artificial Intelligence and Data Science at Prof.
+                                Ram Meghe Institute of Technology &amp; Research, Badnera, with a diploma in Computer
+                                Science Engineering behind me.
+                            </p>
+                        </section>
+
+                        <section class="about-block about-block--direction" data-about-item
+                                 aria-labelledby="about-direction-label">
+                            <h4 class="about-block__label label muted" id="about-direction-label">Direction</h4>
+                            <p>
+                                I’m aiming to become an ML or AI engineer, and I’m looking for opportunities where I
+                                can build useful products, work with a team, and keep learning.
+                            </p>
+                        </section>
+                    </div>
+
+                    <div class="about-col about-col--craft">
+                        <!-- about-field.js draws the network into [data-about-field]; the legend below is real text -->
+                        <figure class="about-field" data-about-item role="img"
+                                aria-label="Abstract network of connected points in three clusters: web, data and machine learning">
+                            <div class="about-field__stage" data-about-field></div>
+                            <ul class="about-field__legend label muted" role="list" aria-hidden="true">
+                                <li style="--tone: var(--color-muted)">Web</li>
+                                <li style="--tone: var(--color-ink)">Data</li>
+                                <li style="--tone: var(--color-mark)">ML</li>
+                            </ul>
+                        </figure>
+
+                        <section class="about-block about-block--work" data-about-item
+                                 aria-labelledby="about-work-label">
+                            <h4 class="about-block__label label muted" id="about-work-label">What I work with</h4>
+                            <dl class="about-stack">
+                                <div class="about-stack__row" style="--tone: var(--color-muted)">
+                                    <dt class="about-stack__key label">Web</dt>
+                                    <dd>HTML, CSS, JavaScript and React, with Node.js and Express behind them.</dd>
+                                </div>
+                                <div class="about-stack__row" style="--tone: var(--color-ink)">
+                                    <dt class="about-stack__key label">Data</dt>
+                                    <dd>Python, data analysis and machine learning fundamentals, which I’m building up.</dd>
+                                </div>
+                            </dl>
+                        </section>
+                    </div>
                 </div>
 
-                <dl class="facts">
-                    <div class="facts__row">
-                        <dt class="label muted">Studying</dt>
-                        <dd>B.Tech, AI &amp; Data Science<br />Third year · Semester 5</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt class="label muted">Based in</dt>
-                        <dd>Amravati, Maharashtra, India</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt class="label muted">Interests</dt>
-                        <dd>Frontend · UI · AI &amp; ML · Data Science</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt class="label muted">Aiming for</dt>
-                        <dd>ML Engineer / AI Engineer</dd>
-                    </div>
-                </dl>
+                <div class="about-profile" role="group" aria-labelledby="about-profile-title">
+                    <p class="about-profile__title label muted" id="about-profile-title" data-about-item><span
+                            class="about-head__tick" aria-hidden="true"></span>At a glance</p>
+                    <dl class="about-profile__grid">
+                        <div class="about-profile__cell">
+                            <dt class="label muted">Background</dt>
+                            <dd>Diploma in Computer Science Engineering</dd>
+                        </div>
+                        <div class="about-profile__cell">
+                            <dt class="label muted">Studying</dt>
+                            <dd>B.Tech, AI &amp; Data Science</dd>
+                        </div>
+                        <div class="about-profile__cell">
+                            <dt class="label muted">Academic stage</dt>
+                            <dd>Third year · Semester 5</dd>
+                        </div>
+                        <div class="about-profile__cell">
+                            <dt class="label muted">Location</dt>
+                            <dd>Amravati, Maharashtra, India</dd>
+                        </div>
+                        <div class="about-profile__cell">
+                            <dt class="label muted">Interests</dt>
+                            <dd>Frontend · UI · AI &amp; ML · Data Science</dd>
+                        </div>
+                        <div class="about-profile__cell">
+                            <dt class="label muted">Career focus</dt>
+                            <dd>ML Engineer / AI Engineer</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
         </div>
     </section>
