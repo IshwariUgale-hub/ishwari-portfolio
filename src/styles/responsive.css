@@ -54,9 +54,21 @@ body {
         flex-direction: row;
     }
 
-    .about__statement {
+    /* About body: tighter spacing, and a calmer, shorter graphic */
+    .about-body {
+        padding-top: var(--space-5);
+    }
+
+    .about-head {
         margin-bottom: var(--space-5);
-        font-size: clamp(1.55rem, 6.4vw, 2.25rem);
+    }
+
+    .about-grid {
+        gap: var(--space-5);
+    }
+
+    .about-field__stage {
+        aspect-ratio: 5 / 3;
     }
 
     .about-stage {
@@ -69,10 +81,6 @@ body {
 
     .about-stage__tagline {
         text-align: right;
-    }
-
-    .about__columns {
-        gap: var(--space-5);
     }
 
     .edu-timeline {
