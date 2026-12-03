@@ -184,55 +184,95 @@ export function initAnimations() {
                 }
             }
 
-            // About statement & columns
-            const statement = document.querySelector('.about__statement');
-            if (statement) {
-                gsap.from(statement, {
-                    y: 26,
-                    opacity: 0,
-                    duration: 0.85,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: statement,
-                        start: 'top 86%',
-                        once: true,
-                    },
-                });
-            }
+            // About body (below the portrait): the headline rises out of its masks, then
+            // each block arrives as it scrolls in and the profile grid follows as one group.
+            // The network graphic draws itself (see about-field.js).
+            const aboutBody = document.querySelector('[data-about-body]');
+            if (aboutBody) {
+                const head = aboutBody.querySelector('.about-head');
+                const label = aboutBody.querySelector('.about-head__label');
+                const tick = aboutBody.querySelector('.about-head__label .about-head__tick');
+                const lines = aboutBody.querySelectorAll('.about-head__line-inner');
 
-            const aboutText = document.querySelectorAll('.about__text p');
-            if (aboutText.length) {
-                gsap.from(aboutText, {
-                    y: 18,
-                    opacity: 0,
-                    duration: 0.7,
-                    stagger: 0.1,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: '.about__columns',
-                        start: 'top 84%',
-                        once: true,
-                    },
-                });
-            }
+                if (head) {
+                    const headTl = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: head,
+                            start: 'top 85%',
+                            once: true,
+                        },
+                    });
 
-            const factRows = document.querySelectorAll('.about__columns .facts__row');
-            if (factRows.length) {
-                gsap.from(factRows, {
-                    y: 14,
-                    opacity: 0,
-                    duration: 0.6,
-                    stagger: 0.08,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: '.about__columns .facts',
-                        start: 'top 85%',
-                        once: true,
-                    },
+                    if (label) {
+                        headTl.from(label, {
+                            y: 10,
+                            opacity: 0,
+                            duration: 0.55,
+                            ease: 'power3.out',
+                            clearProps: 'transform,opacity',
+                        });
+                    }
+
+                    if (tick) {
+                        headTl.from(
+                            tick,
+                            {
+                                scaleX: 0,
+                                transformOrigin: 'left center',
+                                duration: 0.7,
+                                ease: 'power3.out',
+                                clearProps: 'transform',
+                            },
+                            0.05
+                        );
+                    }
+
+                    if (lines.length) {
+                        headTl.from(
+                            lines,
+                            {
+                                yPercent: 110,
+                                duration: 0.95,
+                                stagger: 0.12,
+                                ease: 'power4.out',
+                                clearProps: 'transform',
+                            },
+                            label ? '-=0.35' : 0
+                        );
+                    }
+                }
+
+                gsap.utils.toArray('[data-about-item]', aboutBody).forEach((item) => {
+                    gsap.from(item, {
+                        y: 22,
+                        opacity: 0,
+                        duration: 0.8,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: item,
+                            start: 'top 88%',
+                            once: true,
+                        },
+                    });
                 });
+
+                const profileCells = aboutBody.querySelectorAll('.about-profile__cell');
+                if (profileCells.length) {
+                    gsap.from(profileCells, {
+                        y: 14,
+                        opacity: 0,
+                        duration: 0.6,
+                        stagger: 0.07,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: '.about-profile__grid',
+                            start: 'top 90%',
+                            once: true,
+                        },
+                    });
+                }
             }
 
             // Education timeline: the dot appears, the rail draws down to the next node, the text rises
