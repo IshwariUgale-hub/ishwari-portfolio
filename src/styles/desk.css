@@ -1,0 +1,1206 @@
+/* ==========================================================================
+   desk.css — the interactive creative desk (wood, torn paper, objects, panel)
+   Objects are positioned in percentages of the stage, so the whole desk scales
+   as one scene. Each object sets --x --y --w --r (and --depth for parallax).
+   Mobile (< 46em) re-arranges the objects into a taller scene.
+   ========================================================================== */
+
+/* Shared paper texture (tileable). In dark theme the paper is toned down so it doesn't glare. */
+.paper,
+.desk__tear span {
+    background-color: var(--paper-mul, #fff);
+    background-image: url('/images/desk/paper.jpg');
+    background-size: 640px 640px;
+    background-blend-mode: multiply;
+}
+
+:root[data-theme='dark'] {
+    --paper-mul: #4f4b41; /* night paper: warm charcoal, so the light header text stays readable on it */
+}
+
+:root[data-theme='dark'] .desk__tear span:first-child {
+    background-color: #8d8777;
+}
+
+.desk {
+    --tear-h: clamp(3.25rem, 7.2vw, 7rem);
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    padding-block: calc(var(--tear-h) * 0.95) calc(var(--tear-h) * 1.05);
+    background: #7b4f2c;
+}
+
+.desk__table {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #7b4f2c url('/images/desk/wooden-desk.jpg') center / cover no-repeat;
+}
+
+:root[data-theme='dark'] .desk__table {
+    filter: brightness(0.82) saturate(0.95);
+}
+
+/* ----- torn paper edges: [fibre layer][paper layer], shadow on the wrapper ----- */
+.desk__tear {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--tear-h);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.desk__tear span {
+    position: absolute;
+    inset: 0;
+}
+
+.desk__tear--top {
+    top: -1px;
+    filter: drop-shadow(0 5px 6px rgb(0 0 0 / 0.38));
+}
+
+.desk__tear--top span:first-child {
+    clip-path: var(--tear-desk-top-fibre);
+    background-color: #fffdf6;
+    background-blend-mode: normal;
+    background-image: none;
+}
+
+.desk__tear--top span:last-child {
+    clip-path: var(--tear-desk-top);
+}
+
+.desk__tear--bottom {
+    bottom: -1px;
+    filter: drop-shadow(0 -5px 6px rgb(0 0 0 / 0.38));
+}
+
+.desk__tear--bottom span:first-child {
+    clip-path: var(--tear-desk-bottom-fibre);
+    background-color: #fffdf6;
+    background-blend-mode: normal;
+    background-image: none;
+}
+
+.desk__tear--bottom span:last-child {
+    clip-path: var(--tear-desk-bottom);
+}
+
+/* ----- the scene ----- */
+.desk__stage {
+    --mx: 0;
+    --my: 0;
+    position: relative;
+    z-index: 2;
+    width: min(100% - var(--page-margin) * 2, 94rem);
+    margin-inline: auto;
+    aspect-ratio: 16 / 8.6;
+}
+
+.desk-obj {
+    --r: 0deg;
+    --lift: 0px;
+    --tilt: 0deg;
+    --sc: 1;
+    --depth: 0;
+    --hover-tilt: -1.5deg;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate3d(calc(var(--mx) * var(--depth) * 1px + var(--ax, 0px)), calc(var(--my) * var(--depth) * 1px + var(--lift) + var(--ay, 0px)), 0)
+    rotate(calc(var(--r) + var(--tilt))) scale(var(--sc));
+    transition:
+            transform 0.5s var(--ease-out),
+            filter 0.35s var(--ease-out);
+    filter: drop-shadow(0 7px 5px rgb(25 12 2 / 0.4));
+}
+
+.desk-obj:hover,
+.desk-obj:focus-visible {
+    --lift: -9px;
+    --sc: 1.035;
+    --tilt: var(--hover-tilt);
+    z-index: 30;
+    filter: brightness(1.08) drop-shadow(0 18px 12px rgb(25 12 2 / 0.38)) drop-shadow(0 0 16px rgb(255 232 160 / 0.4));
+}
+
+.desk-obj:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+
+.desk-obj .art {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* entrance: objects drift in once (uses `translate`, so hover transforms are unaffected) */
+@keyframes desk-in {
+    from {
+        opacity: 0;
+        translate: 0 28px;
+    }
+}
+
+.desk.js-desk .desk-obj,
+.desk.js-desk .desk-note {
+    animation: desk-in 0.8s var(--ease-out) backwards;
+    animation-play-state: paused;
+}
+
+.desk.js-desk.is-in .desk-obj,
+.desk.js-desk.is-in .desk-note {
+    animation-play-state: running;
+}
+
+.desk.js-desk.is-in .desk-obj--news { animation-delay: 0.05s; }
+.desk.js-desk.is-in .desk-obj--phone { animation-delay: 0.15s; }
+.desk.js-desk.is-in .desk-obj--camera { animation-delay: 0.25s; }
+.desk.js-desk.is-in .desk-obj--laptop { animation-delay: 0.35s; }
+.desk.js-desk.is-in .desk-obj--folder { animation-delay: 0.45s; }
+.desk.js-desk.is-in .desk-obj--paint { animation-delay: 0.55s; }
+.desk.js-desk.is-in .desk-obj--ink { animation-delay: 0.65s; }
+
+/* ----- tooltips ----- */
+.desk-tip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.35rem);
+    z-index: 40;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    background: #fffaf0;
+    color: #13318a;
+    border: 1.5px solid #13318a;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 6px) rotate(calc(var(--r) * -1)) scale(0.94);
+    transition:
+            opacity 0.22s var(--ease-out),
+            transform 0.3s var(--ease-out);
+    box-shadow: 0 4px 10px rgb(0 0 0 / 0.25);
+}
+
+.desk-obj:hover > .desk-tip,
+.desk-obj:focus-visible > .desk-tip {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(calc(var(--r) * -1)) scale(1);
+}
+
+/* touch screens have no hover, so the labels are simply always visible, short and small */
+@media (hover: none) {
+    .tip-long {
+        display: none;
+    }
+
+    .desk-tip {
+        opacity: 0.94;
+        bottom: auto;
+        top: calc(100% + 0.15rem);
+        font-size: 0.6rem;
+        padding: 0.22rem 0.5rem;
+        transform: translate(-50%, 0) rotate(calc(var(--r) * -1));
+    }
+}
+
+/* ----- positions: desktop / tablet ----- */
+.desk-obj--news { --x: 11.5%; --y: 4%; --w: 26.5%; --r: -6deg; --hover-tilt: -1deg; }
+.desk-obj--phone { --x: 1.8%; --y: 9%; --w: 6.2%; --r: -12deg; --hover-tilt: 0deg; }
+.desk-obj--camera { --x: 41%; --y: 6%; --w: 12.5%; --r: 7deg; }
+.desk-obj--laptop { --x: 60.5%; --y: 2.5%; --w: 35%; --r: 1deg; }
+.desk-obj--folder { --x: 43%; --y: 36%; --w: 17.5%; --r: 3deg; }
+.desk-obj--paint { --x: 78.5%; --y: 49%; --w: 17%; --r: 0deg; cursor: default; }
+.desk-obj--ink { --x: 41.5%; --y: 63%; --w: 12.5%; --r: -2deg; }
+
+/* ==========================================================================
+   Newspaper
+   ========================================================================== */
+
+.desk-obj--news {
+    container-type: inline-size;
+}
+
+.news {
+    display: block;
+    aspect-ratio: 0.9;
+    padding: 4cqw 4.4cqw;
+    overflow: hidden;
+    position: relative;
+    border-radius: 0.6cqw;
+    color: #25211a;
+    background-color: #f4efe0;
+    background-image:
+            linear-gradient(105deg, rgb(255 255 255 / 0.35), transparent 40%, rgb(120 100 60 / 0.12)),
+            url('/images/desk/paper.jpg');
+    background-size: auto, 480px;
+    background-blend-mode: normal, multiply;
+    box-shadow:
+            inset 0 0 0 1px rgb(60 45 20 / 0.12),
+            inset 0 -14px 30px rgb(110 85 40 / 0.14);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.news__bar {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 1cqw;
+    border-bottom: 0.35cqw solid #25211a;
+    font-size: 2.2cqw;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.news__flag {
+    display: block;
+    margin-top: 1.6cqw;
+    font-family: Anton, Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: 21.5cqw;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #15130f;
+}
+
+.news__by {
+    display: block;
+    margin-top: 1.2cqw;
+    padding-top: 1cqw;
+    border-top: 0.35cqw solid #25211a;
+    font-size: 4.4cqw;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.news__sub {
+    display: block;
+    padding-bottom: 1.2cqw;
+    border-bottom: 0.2cqw solid #25211a;
+    font-size: 2.6cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.news__body {
+    display: block;
+    margin-top: 2cqw;
+    mix-blend-mode: multiply;
+}
+
+.news__hed {
+    display: block;
+    font-size: 5cqw;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.6cqw;
+}
+
+.news__cols {
+    display: block;
+    column-count: 3;
+    column-gap: 2.6cqw;
+    column-rule: 0.2cqw solid rgb(37 33 26 / 0.32);
+}
+
+.news__p {
+    display: block;
+    margin-bottom: 1.4cqw;
+    font-size: 2.75cqw;
+    line-height: 1.28;
+    text-align: justify;
+    hyphens: auto;
+    opacity: 0.84;
+    text-shadow: 0 0 0.5px rgb(37 33 26 / 0.5);
+}
+
+.news__box {
+    display: block;
+    margin-top: 1.2cqw;
+    padding: 1cqw 1.4cqw;
+    border: 0.3cqw solid #25211a;
+    font-size: 2.3cqw;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   Phone (HTML so it can light up and show real, selectable text)
+   ========================================================================== */
+
+.desk-obj--phone {
+    container-type: inline-size;
+    z-index: 3;
+}
+
+.phone__body {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 0.49;
+    padding: 0;
+    border: 0.9cqw solid #3d4047;
+    border-radius: 17cqw;
+    background: linear-gradient(160deg, #20222a, #08090c 70%);
+    box-shadow:
+            inset 0 0 0 0.6cqw #0a0b0e,
+            inset 0 0 6cqw rgb(255 255 255 / 0.06);
+    cursor: pointer;
+    color: #fff;
+    font: inherit;
+    transform-origin: 50% 80%;
+}
+
+.phone__body:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.phone__notch {
+    position: absolute;
+    top: 4.6cqw;
+    left: 50%;
+    width: 22cqw;
+    height: 6cqw;
+    border-radius: 6cqw;
+    background: #000;
+    transform: translateX(-50%);
+}
+
+.phone__screen {
+    position: absolute;
+    inset: 3.2cqw;
+    overflow: hidden;
+    border-radius: 14cqw;
+    background:
+            linear-gradient(125deg, rgb(255 255 255 / 0.1), transparent 38%),
+            #050608;
+    transition: background-color 0.4s var(--ease-out);
+}
+
+.phone__ringui,
+.phone__card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqw;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out);
+}
+
+.phone__ringui {
+    background: radial-gradient(120% 70% at 50% 100%, #3b4fd6, #141a52 70%);
+}
+
+.phone__pulse {
+    position: relative;
+    width: 20cqw;
+    height: 20cqw;
+    border-radius: 50%;
+    background: #35c46a;
+}
+
+.phone__pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 0.8cqw solid #35c46a;
+    opacity: 0;
+}
+
+.phone__ringtxt {
+    font-family: var(--font-mono);
+    font-size: 5.2cqw;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.phone__card {
+    background: linear-gradient(170deg, #1b2a7a, #0b1033 75%);
+    gap: 2.6cqw;
+    padding-bottom: 20cqw;
+}
+
+.phone__avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22cqw;
+    height: 22cqw;
+    border-radius: 50%;
+    background: #ece8d8;
+    color: #13318a;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 9cqw;
+}
+
+.phone__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 8.2cqw;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.phone__num {
+    font-family: var(--font-mono);
+    font-size: 7.4cqw;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: #cfd6ff;
+}
+
+.phone__call {
+    position: absolute;
+    left: 50%;
+    bottom: 10cqw;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 2cqw;
+    padding: 3cqw 8cqw;
+    border-radius: 999px;
+    background: #35c46a;
+    color: #04210f;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 7.6cqw;
+    text-decoration: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 4cqw);
+    transition:
+            opacity 0.3s var(--ease-out) 0.15s,
+            transform 0.3s var(--ease-out) 0.15s,
+            visibility 0s linear 0.45s;
+}
+
+.phone__call svg {
+    width: 8cqw;
+    height: 8cqw;
+    fill: currentColor;
+}
+
+.phone__call:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* hover: screen lights up with an incoming call */
+.desk-obj--phone:hover .phone__ringui,
+.desk-obj--phone:focus-within .phone__ringui {
+    opacity: 1;
+}
+
+.desk-obj--phone:hover .phone__pulse::before,
+.desk-obj--phone:focus-within .phone__pulse::before {
+    animation: phone-pulse 1.4s ease-out infinite;
+}
+
+.desk-obj--phone:hover .phone__body:not([aria-expanded='true']) {
+    animation: phone-buzz 1.5s ease-in-out infinite;
+}
+
+@keyframes phone-pulse {
+    from { opacity: 0.8; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes phone-buzz {
+    0%, 22%, 100% { transform: rotate(0); }
+    4% { transform: rotate(-1.6deg) translateX(-0.4cqw); }
+    8% { transform: rotate(1.6deg) translateX(0.4cqw); }
+    12% { transform: rotate(-1.2deg); }
+    16% { transform: rotate(1.2deg); }
+}
+
+/* click: the phone is picked up, shows the contact card and a real Call link */
+.desk-obj--phone.is-active {
+    --ax: 165%;
+    --ay: 92%;
+    --lift: -6px;
+    --sc: 2.55;
+    --r: 0deg;
+    --tilt: 0deg;
+    z-index: 50;
+}
+
+.desk-obj--phone.is-active .phone__ringui {
+    opacity: 0;
+}
+
+.desk-obj--phone.is-active .phone__card {
+    opacity: 1;
+}
+
+.desk-obj--phone.is-active .phone__call {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 0.2s, 0.2s, 0s;
+}
+
+.desk-obj--phone.is-active > .desk-tip {
+    opacity: 0;
+}
+
+/* ==========================================================================
+   Folder
+   ========================================================================== */
+
+.desk-obj--folder {
+    container-type: inline-size;
+}
+
+.desk-obj--folder .art {
+    position: relative;
+}
+
+.folder__front,
+.folder__papers {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 0.45s var(--ease-out);
+}
+
+.desk-obj--folder:hover .folder__front,
+.desk-obj--folder:focus-visible .folder__front {
+    transform: rotate(-5deg) translateY(4px) scaleY(0.97);
+}
+
+.desk-obj--folder:hover .folder__papers,
+.desk-obj--folder:focus-visible .folder__papers {
+    transform: translateY(-14px);
+}
+
+.folder__label {
+    position: absolute;
+    left: 7%;
+    top: 48%;
+    display: flex;
+    align-items: center;
+    gap: 2.5cqw;
+    transform: rotate(-4deg);
+    pointer-events: none;
+}
+
+.folder__cursor {
+    width: 13cqw;
+    flex: none;
+    filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.2));
+}
+
+.folder__text {
+    font-family: 'Permanent Marker', 'Comic Sans MS', cursive;
+    font-size: 11.6cqw;
+    line-height: 1.04;
+    color: #1d3fbf;
+    letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   Laptop + ink + camera details
+   ========================================================================== */
+
+.laptop__glow {
+    opacity: 0.55;
+    transition: opacity 0.4s var(--ease-out);
+    animation: screen-breathe 5.5s ease-in-out infinite;
+}
+
+.laptop__title {
+    opacity: 0.78;
+    transition: opacity 0.35s var(--ease-out), filter 0.35s var(--ease-out);
+}
+
+.laptop__shadow {
+    opacity: 0.8;
+}
+
+.desk-obj--laptop:hover .laptop__glow,
+.desk-obj--laptop:focus-visible .laptop__glow {
+    opacity: 1;
+    animation-play-state: paused;
+}
+
+.desk-obj--laptop:hover .laptop__title,
+.desk-obj--laptop:focus-visible .laptop__title {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgb(160 130 255 / 0.9));
+}
+
+.desk-obj--laptop:hover,
+.desk-obj--laptop:focus-visible {
+    --tilt: 0.8deg;
+}
+
+@keyframes screen-breathe {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}
+
+.cam-led {
+    animation: led 4s steps(1) infinite;
+}
+
+@keyframes led {
+    0%, 92% { opacity: 1; }
+    93%, 100% { opacity: 0.25; }
+}
+
+.desk-obj--ink .ink__puddle {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: puddle 6s ease-in-out infinite;
+}
+
+@keyframes puddle {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.05, 1.12); }
+}
+
+.ink-origin {
+    position: absolute;
+    left: 51%;
+    top: 93%;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Paint window + kitten
+   ========================================================================== */
+
+.desk-obj--paint {
+    container-type: inline-size;
+    aspect-ratio: 1 / 1.02;
+    z-index: 4;
+}
+
+.desk-obj--paint:hover,
+.desk-obj--paint:focus-within {
+    --lift: 0px;
+    --sc: 1;
+    --tilt: 0deg;
+    filter: drop-shadow(0 7px 5px rgb(25 12 2 / 0.4));
+    z-index: 4;
+}
+
+.paint {
+    position: absolute;
+    inset: 0;
+    background: #c3c3c3;
+    border: 0.7cqw solid #e8e8e8;
+    box-shadow: inset -0.5cqw -0.5cqw 0 #6a6a6a, 0 0 0 0.4cqw #3b3b3b;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    font-size: 3.1cqw;
+    color: #111;
+}
+
+.paint__title {
+    position: absolute;
+    top: 0.8cqw;
+    left: 0.8cqw;
+    right: 0.8cqw;
+    height: 7.8cqw;
+    display: flex;
+    align-items: center;
+    gap: 0.8cqw;
+    padding-left: 1.6cqw;
+    background: linear-gradient(90deg, #12898f, #1ba3a8);
+    color: #fff;
+    font-weight: 700;
+}
+
+.paint__title span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.paint__title i {
+    width: 5.2cqw;
+    height: 5.2cqw;
+    background: #c3c3c3;
+    box-shadow: inset -0.4cqw -0.4cqw 0 #666, inset 0.4cqw 0.4cqw 0 #fff;
+}
+
+.paint__menu {
+    position: absolute;
+    top: 9.4cqw;
+    left: 2cqw;
+    right: 2cqw;
+    display: flex;
+    gap: 3.2cqw;
+    height: 5.6cqw;
+    align-items: center;
+}
+
+.paint__tools {
+    position: absolute;
+    left: 2.2cqw;
+    top: 16.5cqw;
+    width: 17.5cqw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6cqw;
+}
+
+.paint__tools i {
+    aspect-ratio: 1;
+    background: #c3c3c3;
+    box-shadow: inset -0.4cqw -0.4cqw 0 #6a6a6a, inset 0.4cqw 0.4cqw 0 #fff;
+}
+
+.paint__canvas {
+    position: absolute;
+    left: 21.6cqw;
+    top: 16.5cqw;
+    right: 3.2cqw;
+    bottom: 22cqw;
+    background:
+            radial-gradient(70% 60% at 30% 20%, #fff, transparent),
+            linear-gradient(115deg, #fafafa, #ececec 55%, #f8f8f8);
+    box-shadow: inset 0.5cqw 0.5cqw 0 #6a6a6a, inset -0.5cqw -0.5cqw 0 #fff;
+}
+
+.paint__palette {
+    position: absolute;
+    left: 2.2cqw;
+    bottom: 8.6cqw;
+    width: 60%;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.4cqw;
+}
+
+.paint__palette i {
+    aspect-ratio: 1;
+    box-shadow: inset 0.3cqw 0.3cqw 0 #555;
+}
+
+.paint__palette i:nth-child(12n + 1) { background: #000; }
+.paint__palette i:nth-child(12n + 2) { background: #808080; }
+.paint__palette i:nth-child(12n + 3) { background: #800000; }
+.paint__palette i:nth-child(12n + 4) { background: #808000; }
+.paint__palette i:nth-child(12n + 5) { background: #008000; }
+.paint__palette i:nth-child(12n + 6) { background: #008080; }
+.paint__palette i:nth-child(12n + 7) { background: #000080; }
+.paint__palette i:nth-child(12n + 8) { background: #800080; }
+.paint__palette i:nth-child(12n + 9) { background: #fff; }
+.paint__palette i:nth-child(12n + 10) { background: #ff0000; }
+.paint__palette i:nth-child(12n + 11) { background: #ffff00; }
+.paint__palette i:nth-child(12n + 12) { background: #00ff00; }
+
+.paint__status {
+    position: absolute;
+    left: 1.6cqw;
+    right: 1.6cqw;
+    bottom: 1.2cqw;
+    height: 5.4cqw;
+    display: flex;
+    align-items: center;
+    padding-left: 1cqw;
+    font-size: 2.5cqw;
+    white-space: nowrap;
+    overflow: hidden;
+    box-shadow: inset 0.3cqw 0.3cqw 0 #6a6a6a;
+}
+
+.paint__reset {
+    position: absolute;
+    right: -4cqw;
+    bottom: -6cqw;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 17cqw;
+    height: 17cqw;
+    padding: 0;
+    border-radius: 50%;
+    border: 0.7cqw solid #1a7f87;
+    background: #f1efe4;
+    color: #1a7f87;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease-out), background-color 0.2s;
+}
+
+.paint__reset svg {
+    width: 60%;
+    height: 60%;
+}
+
+.paint__reset:hover,
+.paint__reset:focus-visible {
+    background: #fff;
+    transform: rotate(-60deg) scale(1.06);
+}
+
+.kitten {
+    --kx: 0px;
+    --ky: 0px;
+    --ktilt: 0deg;
+    --khov: 0deg;
+    --ksc: 1;
+    position: absolute;
+    left: 41%;
+    top: 17%;
+    width: 35%;
+    z-index: 25;
+    cursor: grab;
+    touch-action: none; /* only the kitten: the rest of the desk still scrolls on touch */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transform: translate3d(var(--kx), var(--ky), 0) rotate(calc(var(--ktilt) + var(--khov))) scale(var(--ksc));
+    transform-origin: 50% 85%;
+    transition: transform 0.3s var(--ease-out), filter 0.25s var(--ease-out);
+    filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.3));
+}
+
+.kitten img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+.kitten:hover {
+    --ksc: 1.06;
+    --khov: -3deg;
+}
+
+.kitten:focus-visible {
+    outline: 2px dashed #1d3fbf;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+/* once it leaves the window it becomes a little cut-out sticker */
+.kitten.is-lifted {
+    filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(0 5px 4px rgb(0 0 0 / 0.38));
+}
+
+.kitten.is-dragging {
+    --ksc: 1.12;
+    cursor: grabbing;
+    transition: transform 0.07s linear, filter 0.2s;
+}
+
+.kitten.is-returning {
+    transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1), filter 0.25s;
+}
+
+.kitten__bubble {
+    position: absolute;
+    left: 62%;
+    bottom: 92%;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid #13318a;
+    color: #13318a;
+    font-family: Caveat, cursive;
+    font-weight: 700;
+    font-size: 5cqw;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+    transition: opacity 0.2s, transform 0.3s var(--ease-out);
+    pointer-events: none;
+}
+
+.kitten.is-meowing .kitten__bubble {
+    opacity: 1;
+    transform: none;
+}
+
+/* ==========================================================================
+   Sticky note hint
+   ========================================================================== */
+
+.desk-note {
+    position: absolute;
+    left: 3.5%;
+    top: 72%;
+    width: 17%;
+    max-width: none;
+    margin: 0;
+    padding: 1.1cqw 1.4cqw 1.5cqw;
+    background: #fff3a6;
+    color: #3a3320;
+    font-family: Caveat, 'Comic Sans MS', cursive;
+    font-weight: 700;
+    font-size: clamp(0.82rem, 1.35vw, 1.3rem);
+    line-height: 1.12;
+    transform: rotate(3deg);
+    box-shadow: 0 7px 8px rgb(25 12 2 / 0.32);
+    pointer-events: none;
+}
+
+.desk-note::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -0.6rem;
+    width: 36%;
+    height: 1.2rem;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgb(255 255 255 / 0.5);
+}
+
+/* ==========================================================================
+   Ishwari Software panel
+   ========================================================================== */
+
+html.is-scroll-locked {
+    overflow: hidden;
+    padding-right: var(--scrollbar-comp, 0px);
+}
+
+.sw-panel {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay, 200);
+    display: grid;
+    place-items: center;
+    padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.sw-panel[hidden] {
+    display: none;
+}
+
+.sw-panel__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgb(22 14 6 / 0.62);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+}
+
+.sw-panel.is-open .sw-panel__scrim {
+    opacity: 1;
+}
+
+.sw-panel__sheet {
+    position: relative;
+    width: min(100%, 60rem);
+    max-height: 100%;
+    overflow: auto;
+    padding: clamp(1.4rem, 3.4vw, 2.6rem);
+    border-radius: 6px;
+    color: #1d1a14;
+    background-color: #f1ecdc;
+    background-image: url('/images/desk/paper.jpg');
+    background-size: 640px;
+    background-blend-mode: multiply;
+    box-shadow: 0 30px 70px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(60 45 20 / 0.14);
+    opacity: 0;
+    transform: translateY(26px) rotate(-1deg) scale(0.97);
+    transition:
+            opacity 0.3s var(--ease-out),
+            transform 0.45s var(--ease-out);
+    outline: none;
+}
+
+.sw-panel.is-open .sw-panel__sheet {
+    opacity: 1;
+    transform: none;
+}
+
+.sw-panel__tape {
+    position: absolute;
+    top: -0.7rem;
+    width: 5.5rem;
+    height: 1.5rem;
+    background: rgb(250 225 120 / 0.8);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+.sw-panel__tape--l { left: 8%; transform: rotate(-6deg); }
+.sw-panel__tape--r { right: 8%; transform: rotate(5deg); }
+
+.sw-panel__close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 1.5px solid #13318a;
+    border-radius: 50%;
+    background: transparent;
+    color: #13318a;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.3s var(--ease-out);
+}
+
+.sw-panel__close:hover {
+    background: #13318a;
+    color: #f1ecdc;
+    transform: rotate(90deg);
+}
+
+.sw-panel__close svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.sw-panel__kicker {
+    color: #13318a;
+}
+
+.sw-panel__title {
+    margin-top: 0.3rem;
+    font-family: 'Permanent Marker', 'Comic Sans MS', cursive;
+    font-weight: 400;
+    font-size: clamp(2rem, 5.2vw, 3.6rem);
+    line-height: 1.02;
+    color: #13318a;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+}
+
+.sw-panel__lead {
+    margin-top: 0.9rem;
+    max-width: 44rem;
+    color: #4a4436;
+}
+
+.sw-grid {
+    display: grid;
+    gap: 1.6rem 2rem;
+    margin-top: 1.8rem;
+}
+
+.sw-cat h4 {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 1.5px dashed rgb(19 49 138 / 0.45);
+    color: #13318a;
+}
+
+.sw-cat ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sw-cat li {
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid #1d1a14;
+    border-radius: 999px;
+    background: #fffaf0;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+            opacity 0.4s var(--ease-out),
+            transform 0.4s var(--ease-out),
+            background-color 0.2s,
+            color 0.2s;
+}
+
+.sw-cat li:nth-child(even) { transform: translateY(8px) rotate(0.6deg); }
+
+.sw-panel.is-open .sw-cat li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 30ms + 140ms), calc(var(--i, 0) * 30ms + 140ms), 0s, 0s;
+}
+
+.sw-panel.is-open .sw-cat li:nth-child(1) { --i: 1; }
+.sw-panel.is-open .sw-cat li:nth-child(2) { --i: 2; }
+.sw-panel.is-open .sw-cat li:nth-child(3) { --i: 3; }
+.sw-panel.is-open .sw-cat li:nth-child(4) { --i: 4; }
+.sw-panel.is-open .sw-cat li:nth-child(5) { --i: 5; }
+.sw-panel.is-open .sw-cat li:nth-child(6) { --i: 6; }
+
+.sw-cat li:hover {
+    background: #13318a;
+    color: #f1ecdc;
+    transition-delay: 0s;
+}
+
+/* ==========================================================================
+   Layouts
+   ========================================================================== */
+
+@media (min-width: 40em) {
+    .sw-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64em) {
+    .sw-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile: a taller, re-arranged desk */
+@media (max-width: 45.99em) {
+    .desk__stage {
+        aspect-ratio: 10 / 22;
+        width: min(100% - 1.5rem, 34rem);
+    }
+
+    .desk-obj--phone { --x: 3%; --y: 2%; --w: 14.5%; --r: -9deg; }
+    .desk-obj--folder { --x: 28%; --y: 2.5%; --w: 44%; --r: 3deg; }
+    .desk-obj--camera { --x: 73%; --y: 4%; --w: 24%; --r: 6deg; }
+    .desk-obj--news { --x: 4%; --y: 19.5%; --w: 62%; --r: -4deg; }
+    .desk-obj--laptop { --x: 3%; --y: 53%; --w: 60%; --r: 0.5deg; }
+    .desk-obj--paint { --x: 55%; --y: 59.5%; --w: 40%; }
+    .desk-obj--ink { --x: 8%; --y: 80.5%; --w: 22%; --r: -2deg; }
+    .desk-note { left: 37%; top: 84%; width: 58%; font-size: 1.05rem; }
+
+    .desk-obj--phone.is-active {
+        --ax: 140%;
+        --ay: 80%;
+        --sc: 2.7;
+    }
+
+    .desk-tip {
+        font-size: 0.55rem;
+        padding: 0.18rem 0.42rem;
+    }
+}
