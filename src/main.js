@@ -6,6 +6,9 @@ import './styles/variables.css';
 import './styles/global.css';
 import './styles/layout.css';
 import './styles/components.css';
+import './styles/tear.css';
+import './styles/desk.css';
+import './styles/journey.css';
 import './styles/responsive.css';
 
 // 2) Behaviour
@@ -18,6 +21,8 @@ import { initAboutField } from './js/about-field.js';
 import { initNameGradient } from './js/name-gradient.js';
 import { initAnimations } from './js/animations.js';
 import { initCursor } from './js/cursor.js';
+import { initDesk } from './js/desk.js';
+import { initInkJourney } from './js/ink-journey.js';
 
 initNavigation();
 initProjects();
@@ -27,4 +32,6 @@ initPortrait();
 initAboutField();
 initNameGradient();
 initAnimations();
+initDesk();
+initInkJourney();
 initCursor();
