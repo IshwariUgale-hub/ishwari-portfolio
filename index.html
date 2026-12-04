@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-            href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Anton&family=Caveat:wght@500;700&family=Permanent+Marker&display=swap"
             rel="stylesheet" />
 
     <!-- Runs before the page paints, so there is no flash of the wrong theme.
@@ -256,70 +256,355 @@
         </div>
     </section>
 
-    <!-- ===================== EDUCATION ===================== -->
-    <section class="section education" id="education" data-nav-section="about" aria-labelledby="education-title">
-        <div class="wrap">
-            <header class="section-head section-head--right">
-                <p class="section-head__index label muted" aria-hidden="true"><span class="section-head__num">02</span><span class="section-head__line"></span><span>Education</span></p>
-                <h2 class="title section-head__title" id="education-title">Education</h2>
-            </header>
+    <!-- ===================== INTERACTIVE DESK ===================== -->
+    <section class="desk" id="desk" data-desk data-nav-section="about" aria-labelledby="desk-title">
+        <h2 class="visually-hidden" id="desk-title">Interactive desk: open my projects, LinkedIn, contact details, tools and about page</h2>
 
-            <ol class="edu-timeline" role="list">
-                <!-- Chronological: oldest at the top, the current degree at the end of the line -->
-                <li class="edu-node">
-                        <span class="edu-node__rail" aria-hidden="true"><span class="edu-node__line"></span><span
-                                class="edu-node__dot"></span></span>
-                    <p class="label muted edu-node__when">Mar 2022</p>
-                    <div class="edu-node__body">
-                        <h3 class="heading">SSC</h3>
-                        <p class="muted">Saraswati School, Amravati</p>
-                    </div>
-                    <div class="edu-node__figures">
-                        <p class="figure"><span class="label muted">Percentage</span><span
-                                class="figure__value">91.80%</span></p>
-                    </div>
-                </li>
+        <div class="desk__table" aria-hidden="true"></div>
+        <div class="desk__tear desk__tear--top" aria-hidden="true"><span></span><span></span></div>
+        <div class="desk__tear desk__tear--bottom" aria-hidden="true"><span></span><span></span></div>
 
-                <li class="edu-node">
-                        <span class="edu-node__rail" aria-hidden="true"><span class="edu-node__line"></span><span
-                                class="edu-node__dot"></span></span>
-                    <p class="label muted edu-node__when">Sep 2022 — Apr 2025</p>
-                    <div class="edu-node__body">
-                        <h3 class="heading">Diploma in Computer Science Engineering</h3>
-                        <p class="muted">Dr. Panjabrao Deshmukh Polytechnic, Amravati</p>
-                    </div>
-                    <div class="edu-node__figures">
-                        <p class="figure"><span class="label muted">Percentage</span><span
-                                class="figure__value">88.82%</span></p>
-                    </div>
-                </li>
+        <div class="desk__stage" data-desk-stage>
 
-                <li class="edu-node is-current">
-                        <span class="edu-node__rail" aria-hidden="true"><span class="edu-node__line"></span><span
-                                class="edu-node__dot"></span></span>
-                    <p class="label muted edu-node__when">2025 — 2028<br /><span class="edu-node__status">Currently
-                                studying</span></p>
-                    <div class="edu-node__body">
-                        <h3 class="heading">B.Tech in Artificial Intelligence &amp; Data Science</h3>
-                        <p class="muted">Prof. Ram Meghe Institute of Technology &amp; Research, Badnera</p>
-                        <p class="muted">Third year · Semester 5</p>
-                    </div>
-                    <div class="edu-node__figures">
-                        <p class="figure"><span class="label muted">Semester 3 CGPA</span><span
-                                class="figure__value">8.88</span></p>
-                        <p class="figure"><span class="label muted">Semester 4 CGPA</span><span
-                                class="figure__value">8.81</span></p>
-                    </div>
-                </li>
-            </ol>
+            <!-- Newspaper → About -->
+            <a class="desk-obj desk-obj--news" href="#about" style="--depth:4" aria-label="About me: read the portfolio newspaper">
+                <span class="news" aria-hidden="true">
+                    <span class="news__bar"><span>Vol. I</span><span>Amravati, India</span><span>2026</span></span>
+                    <span class="news__flag">PORTFOLIO</span>
+                    <span class="news__by">By Ishwari Ugale</span>
+                    <span class="news__sub">AI &amp; Data Science Student</span>
+                    <span class="news__body">
+                        <span class="news__hed">Curious student builds with web, data and AI</span>
+                        <span class="news__cols">
+                            <span class="news__p">Ishwari Ugale is a third-year B.Tech student in Artificial Intelligence and Data Science at Prof. Ram Meghe Institute of Technology &amp; Research, Badnera, after a diploma in Computer Engineering at Dr. Panjabrao Deshmukh Polytechnic, Amravati.</span>
+                            <span class="news__p">Interests run from frontend and UI to backend services, machine learning and data science. The toolbox holds HTML, CSS, JavaScript and React, with Node.js and Express behind them, while Python, data analysis and ML fundamentals are growing fast.</span>
+                            <span class="news__p">Among the projects is CivicPulse, an AI-assisted platform for coordinating community resources and volunteers. Smart India Hackathon 2026 brought a selection in the college’s internal round.</span>
+                            <span class="news__p">Career focus: ML Engineer or AI Engineer. Always looking for chances to build useful products, work with a team and keep learning.</span>
+                        </span>
+                        <span class="news__box"><b>INSIDE</b> About · Education · Work · Contact</span>
+                    </span>
+                </span>
+                <span class="desk-tip" aria-hidden="true">About me</span>
+            </a>
+
+            <!-- Phone → Contact -->
+            <div class="desk-obj desk-obj--phone" data-phone style="--depth:8">
+                <button class="phone__body" type="button" aria-expanded="false" aria-controls="desk-phone-details" aria-label="Phone: show contact details">
+                    <span class="phone__screen" aria-hidden="true">
+                        <span class="phone__ringui"><span class="phone__pulse"></span><span class="phone__ringtxt">incoming call</span></span>
+                        <span class="phone__card">
+                            <span class="phone__avatar">IU</span>
+                            <span class="phone__name">ISHWARI UGALE</span>
+                            <span class="phone__num" data-phone-number>+91 70206 61931</span>
+                        </span>
+                    </span>
+                    <span class="phone__notch" aria-hidden="true"></span>
+                </button>
+                <a class="phone__call" href="tel:+917020661931" data-phone-call aria-label="Call Ishwari Ugale on +91 70206 61931">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>
+                    <span>Call</span>
+                </a>
+                <span class="visually-hidden" role="status" aria-live="polite" id="desk-phone-details" data-phone-status></span>
+                <span class="desk-tip" aria-hidden="true">Contact</span>
+            </div>
+
+            <!-- Camera → LinkedIn -->
+            <a class="desk-obj desk-obj--camera" href="https://www.linkedin.com/in/ishwari-ugale-b4003b350/" target="_blank"
+               rel="noopener noreferrer" data-linkedin style="--depth:6" aria-label="Connect on LinkedIn (opens in a new tab)">
+                <svg class="art" viewBox="0 0 220 140" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="dk-cam-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a4a8b0"/><stop offset="0.5" stop-color="#7d8189"/><stop offset="1" stop-color="#52555c"/></linearGradient>
+                        <radialGradient id="dk-cam-lens" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#5a78b8"/><stop offset="0.35" stop-color="#1c2a4d"/><stop offset="1" stop-color="#07090f"/></radialGradient>
+                    </defs>
+                    <rect x="6" y="16" width="208" height="112" rx="16" fill="#2b2d33"/>
+                    <rect x="8" y="14" width="204" height="108" rx="15" fill="url(#dk-cam-body)"/>
+                    <rect x="8" y="14" width="204" height="12" rx="6" fill="#d3d6dc" opacity="0.55"/>
+                    <circle cx="78" cy="70" r="44" fill="#16171b"/>
+                    <circle cx="78" cy="70" r="39" fill="#8b8f98"/>
+                    <circle cx="78" cy="70" r="33" fill="#0c0d11"/>
+                    <circle cx="78" cy="70" r="27" fill="url(#dk-cam-lens)"/>
+                    <circle cx="78" cy="70" r="13" fill="#05060a" opacity="0.8"/>
+                    <ellipse cx="68" cy="58" rx="8" ry="5" fill="#fff" opacity="0.35" transform="rotate(-30 68 58)"/>
+                    <rect x="140" y="26" width="30" height="16" rx="4" fill="#e9ecf2"/>
+                    <rect x="142" y="28" width="26" height="12" rx="3" fill="#c5cad6"/>
+                    <rect x="178" y="28" width="22" height="12" rx="3" fill="#202228"/>
+                    <circle cx="190" cy="34" r="3" fill="#3b4150"/>
+                    <rect x="146" y="6" width="26" height="10" rx="3" fill="#b84a3d"/>
+                    <rect x="148" y="94" width="48" height="24" rx="5" fill="#0a66c2"/>
+                    <text x="172" y="112" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="19" fill="#fff">in</text>
+                    <circle cx="204" cy="60" r="3" fill="#d8503f" class="cam-led"/>
+                </svg>
+                <span class="desk-tip" aria-hidden="true"><span class="tip-long">Connect on </span>LinkedIn</span>
+            </a>
+
+            <!-- Laptop → Projects (#work) -->
+            <a class="desk-obj desk-obj--laptop" href="#work" style="--depth:3" aria-label="Projects: open my work section">
+                <svg class="art" viewBox="0 0 440 420" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="dk-alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceef2"/><stop offset="1" stop-color="#b3b6be"/></linearGradient>
+                        <linearGradient id="dk-title" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79bff"/><stop offset="1" stop-color="#5a82ff"/></linearGradient>
+                        <radialGradient id="dk-glow" cx="0.5" cy="0.5" r="0.65"><stop offset="0" stop-color="#7a6bff" stop-opacity="0.6"/><stop offset="1" stop-color="#7a6bff" stop-opacity="0"/></radialGradient>
+                        <pattern id="dk-keys" x="30" y="226" width="26" height="24" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="22" height="20" rx="4" fill="#1b1c20"/></pattern>
+                    </defs>
+                    <rect x="8" y="206" width="424" height="196" rx="16" fill="url(#dk-alu)"/>
+                    <rect x="28" y="222" width="384" height="108" rx="8" fill="#0b0c0e"/>
+                    <rect x="30" y="226" width="380" height="100" fill="url(#dk-keys)"/>
+                    <rect x="168" y="344" width="104" height="46" rx="8" fill="#c8cbd2" stroke="#a3a7b0"/>
+                    <rect x="8" y="196" width="424" height="14" rx="5" fill="#9a9da6"/>
+                    <rect x="14" y="4" width="412" height="198" rx="14" fill="#cfd1d7"/>
+                    <rect x="22" y="12" width="396" height="182" rx="9" fill="#09090c"/>
+                    <g class="laptop__screen">
+                        <rect class="laptop__glow" x="22" y="12" width="396" height="182" rx="9" fill="url(#dk-glow)"/>
+                        <g transform="rotate(-5 220 108)">
+                            <text class="laptop__shadow" x="226" y="126" text-anchor="middle" textLength="330" lengthAdjust="spacingAndGlyphs" font-family="'Permanent Marker', Impact, sans-serif" font-size="70" fill="#251b5a">PROJECTS</text>
+                            <text class="laptop__title" x="220" y="120" text-anchor="middle" textLength="330" lengthAdjust="spacingAndGlyphs" font-family="'Permanent Marker', Impact, sans-serif" font-size="70" fill="url(#dk-title)" stroke="#d8ccff" stroke-width="1.4" paint-order="stroke">PROJECTS</text>
+                        </g>
+                    </g>
+                    <path d="M22 12h170L96 194H22Z" fill="#fff" opacity="0.045"/>
+                </svg>
+                <span class="desk-tip" aria-hidden="true">Projects</span>
+            </a>
+
+            <!-- Yellow folder → software panel -->
+            <button class="desk-obj desk-obj--folder" type="button" data-folder style="--depth:5" aria-haspopup="dialog"
+                    aria-controls="software-panel" aria-expanded="false" aria-label="Ishwari Software: open my tools and technologies">
+                <svg class="art" viewBox="0 0 240 190" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="dk-fold-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c92b"/><stop offset="1" stop-color="#e3a912"/></linearGradient>
+                        <linearGradient id="dk-fold-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf4a"/><stop offset="1" stop-color="#f7bf1a"/></linearGradient>
+                    </defs>
+                    <path d="M8 34a10 10 0 0 1 10-10h78l14 16h112a10 10 0 0 1 10 10v114a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10Z" fill="url(#dk-fold-back)"/>
+                    <g class="folder__papers">
+                        <rect x="26" y="34" width="176" height="110" rx="3" fill="#fbfaf4" transform="rotate(-2 114 90)"/>
+                        <rect x="32" y="30" width="176" height="110" rx="3" fill="#f1efe4" transform="rotate(1.6 120 86)"/>
+                    </g>
+                    <g class="folder__front">
+                        <path d="M8 62a10 10 0 0 1 10-10h204a10 10 0 0 1 10 10v104a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10Z" fill="url(#dk-fold-front)"/>
+                        <path d="M8 62a10 10 0 0 1 10-10h204a10 10 0 0 1 10 10v3H8Z" fill="#fff" opacity="0.4"/>
+                    </g>
+                </svg>
+                <span class="folder__label" aria-hidden="true">
+                    <svg class="folder__cursor" viewBox="0 0 24 24" focusable="false"><path d="M5 3l14 8-6 1.6L9.8 19Z" fill="#fff" stroke="#1d3fbf" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    <span class="folder__text">ISHWARI<br>SOFTWARE</span>
+                </span>
+                <span class="desk-tip" aria-hidden="true">Tools<span class="tip-long"> &amp; technologies</span></span>
+            </button>
+
+            <!-- Ink bottle + pen → Education (the ink starts here) -->
+            <a class="desk-obj desk-obj--ink" href="#education" style="--depth:5" aria-label="Follow the ink down to my education">
+                <svg class="art" viewBox="0 0 220 270" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="dk-bottle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16327f"/><stop offset="0.45" stop-color="#2a4fb3"/><stop offset="1" stop-color="#0d1f57"/></linearGradient>
+                        <linearGradient id="dk-pen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f2a78"/><stop offset="0.5" stop-color="#3a62d6"/><stop offset="1" stop-color="#0b1c52"/></linearGradient>
+                    </defs>
+                    <ellipse class="ink__puddle" cx="112" cy="252" rx="46" ry="12" fill="#13318a"/>
+                    <path d="M70 166h84a14 14 0 0 1 14 14v56a14 14 0 0 1-14 14H70a14 14 0 0 1-14-14v-56a14 14 0 0 1 14-14Z" fill="url(#dk-bottle)"/>
+                    <rect x="92" y="138" width="40" height="32" rx="6" fill="#0f2468"/>
+                    <ellipse cx="112" cy="140" rx="22" ry="7" fill="#07123b"/>
+                    <rect x="80" y="190" width="64" height="34" rx="4" fill="#eee9d9"/>
+                    <path d="M88 204h48M88 212h32" stroke="#13318a" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M66 176c0 40 2 52 6 58" stroke="#fff" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <g transform="translate(112 142) rotate(30)">
+                        <path d="M-6 -22h12l-6 24Z" fill="#d9dce3"/>
+                        <rect x="-8" y="-62" width="16" height="42" rx="3" fill="#0b1c52"/>
+                        <rect x="-10" y="-150" width="20" height="92" rx="9" fill="url(#dk-pen)"/>
+                        <rect x="-10" y="-96" width="20" height="5" fill="#d9dce3"/>
+                        <rect x="9" y="-142" width="3" height="40" rx="1.5" fill="#d9dce3"/>
+                        <rect x="-6" y="-144" width="3" height="80" rx="1.5" fill="#fff" opacity="0.25"/>
+                    </g>
+                </svg>
+                <span class="ink-origin" data-ink-origin aria-hidden="true"></span>
+                <span class="desk-tip" aria-hidden="true"><span class="tip-long">Follow the ink ↓ </span>Education</span>
+            </a>
+
+            <!-- Paint window with the kitten -->
+            <div class="desk-obj desk-obj--paint" data-paint style="--depth:2">
+                <div class="paint" aria-hidden="true">
+                    <div class="paint__title"><span>untitled - Paint</span><i></i><i></i><i></i></div>
+                    <div class="paint__menu"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Options</span><span>Help</span></div>
+                    <div class="paint__tools"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="paint__canvas"></div>
+                    <div class="paint__palette"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="paint__status">For Help, click Help Topics on the Help Menu.</div>
+                </div>
+                <div class="kitten" data-kitten role="button" tabindex="0"
+                     aria-label="Kitten. Drag it around the desk, or use the arrow keys. Press Escape to put it back.">
+                    <img src="/images/desk/kitten.png" alt="" width="273" height="342" draggable="false" decoding="async" loading="lazy" />
+                    <span class="kitten__bubble" aria-hidden="true">mrrp!</span>
+                </div>
+                <button class="paint__reset" type="button" data-kitten-reset aria-label="Put the kitten back in the Paint window">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4 4.5V9h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+
+            <p class="desk-note" aria-hidden="true">psst — everything on this desk is clickable ✦ try dragging the kitten</p>
         </div>
     </section>
+
+    <!-- ===================== EDUCATION + RECOGNITION: ONE FLOWING INK LINE ===================== -->
+    <div class="journey" data-journey>
+        <!-- ink-journey.js draws the flowing ink into this SVG as you scroll -->
+        <svg class="ink" data-ink-svg aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="ink-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1" data-ink-grad>
+                    <stop offset="0" style="stop-color: var(--ink-blue)" />
+                    <stop offset="1" style="stop-color: var(--ink-cream)" />
+                </linearGradient>
+            </defs>
+            <path data-ink-guide fill="none" stroke="none" />
+            <path data-ink-fill fill="url(#ink-grad)" />
+            <path data-ink-sheen fill="#fff" fill-opacity="0.2" />
+            <circle data-ink-tip r="0" fill="url(#ink-grad)" />
+        </svg>
+        <div class="ink-pen" data-ink-pen aria-hidden="true">
+            <svg viewBox="0 0 40 190" width="40" height="190" focusable="false">
+                <path d="M13 158h14l-7 28Z" class="pen-nib" />
+                <rect x="11" y="116" width="18" height="46" rx="3" class="pen-trim" />
+                <rect x="9" y="16" width="22" height="104" rx="10" class="pen-body" />
+                <rect x="9" y="52" width="22" height="5" class="pen-trim" />
+                <rect x="29" y="24" width="3.5" height="42" rx="1.7" class="pen-trim" />
+                <rect x="14" y="22" width="3" height="88" rx="1.5" fill="#fff" opacity="0.28" />
+            </svg>
+        </div>
+
+        <!-- ===================== EDUCATION ===================== -->
+        <section class="edu paper" id="education" data-nav-section="about" aria-labelledby="education-title">
+            <div class="wrap">
+                <header class="edu-head" data-edu-head>
+                    <p class="edu-head__index label" aria-hidden="true"><span>02</span><i></i><span>Education</span></p>
+                    <h2 class="edu-head__title" id="education-title" data-split>Education</h2>
+
+                    <svg class="doodle doodle--cap" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M4 26 32 12l28 14-28 14Z"/><path d="M16 33v13c0 4 8 8 16 8s16-4 16-8V33"/><path d="M60 26v16"/></svg>
+                    <svg class="doodle doodle--pencil" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 54l4-14L44 10l10 10-30 30Z"/><path d="M38 16l10 10M14 40l10 10"/></svg>
+                    <svg class="doodle doodle--spark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 6c1 14 5 21 22 26-17 5-21 12-22 26-1-14-5-21-22-26 17-5 21-12 22-26Z"/></svg>
+
+                    <a class="cv-icon" href="#" data-resume data-pending="Résumé · coming soon" aria-label="Open résumé (opens in a new tab)">
+                        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 6h31l5 5v31H6Z" fill="#cfd3dc" stroke="#13318a" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="6" width="20" height="13" fill="#13318a"/><rect x="26" y="9" width="4" height="8" fill="#cfd3dc"/><rect x="11" y="26" width="26" height="16" rx="1.5" fill="#fff" stroke="#13318a" stroke-width="2"/><path d="M15 31h18M15 36h12" stroke="#13318a" stroke-width="2" stroke-linecap="round"/></svg>
+                        <span>Résumé</span>
+                    </a>
+                </header>
+
+                <!-- Newest first, like a notebook that keeps getting written -->
+                <ol class="ink-list" role="list">
+                    <li class="ink-entry edu-entry" data-ink-entry>
+                        <span class="ink-stop" data-ink-stop aria-hidden="true">
+                            <svg viewBox="0 0 32 32" focusable="false"><path d="M3 12 16 6l13 6-13 6-13-6Z"/><path d="M8 15v6c0 2 4 4 8 4s8-2 8-4v-6"/><path d="M29 12v8"/></svg>
+                        </span>
+                        <div class="ink-entry__main">
+                            <p class="label edu-when" data-reveal>2025 — 2028 · <span class="edu-now">Currently studying</span></p>
+                            <h3 class="edu-degree" data-reveal>B.Tech in Artificial Intelligence &amp; Data Science</h3>
+                            <p class="edu-school" data-reveal>Prof. Ram Meghe Institute of Technology &amp; Research, Badnera</p>
+                            <p class="edu-stage" data-reveal>Third year · Semester 5</p>
+                        </div>
+                        <div class="ink-entry__aside edu-figs">
+                            <p class="edu-fig" data-reveal><span class="label">Semester 3 CGPA</span><span class="edu-fig__value">8.88</span></p>
+                            <p class="edu-fig" data-reveal><span class="label">Semester 4 CGPA</span><span class="edu-fig__value">8.81</span></p>
+                        </div>
+                    </li>
+
+                    <li class="ink-entry edu-entry is-flip" data-ink-entry>
+                        <span class="ink-stop" data-ink-stop aria-hidden="true">
+                            <svg viewBox="0 0 32 32" focusable="false"><rect x="5" y="6" width="22" height="16" rx="2"/><path d="M9 11h14M9 15h9"/><circle cx="22" cy="22" r="4"/><path d="M20 25.5 19 30l3-1.6L25 30l-1-4.5"/></svg>
+                        </span>
+                        <div class="ink-entry__main">
+                            <p class="label edu-when" data-reveal>Sep 2022 — Apr 2025</p>
+                            <h3 class="edu-degree" data-reveal>Diploma in Computer Engineering</h3>
+                            <p class="edu-school" data-reveal>Dr. Panjabrao Deshmukh Polytechnic, Amravati</p>
+                        </div>
+                        <div class="ink-entry__aside edu-figs">
+                            <p class="edu-fig" data-reveal><span class="label">Percentage</span><span class="edu-fig__value">88.82%</span></p>
+                        </div>
+                    </li>
+
+                    <li class="ink-entry edu-entry" data-ink-entry>
+                        <span class="ink-stop" data-ink-stop aria-hidden="true">
+                            <svg viewBox="0 0 32 32" focusable="false"><path d="M5 7c4-1 8-1 11 2 3-3 7-3 11-2v17c-4-1-8-1-11 2-3-3-7-3-11-2Z"/><path d="M16 9v17"/></svg>
+                        </span>
+                        <div class="ink-entry__main">
+                            <p class="label edu-when" data-reveal>Mar 2022</p>
+                            <h3 class="edu-degree" data-reveal>SSC</h3>
+                            <p class="edu-school" data-reveal>Saraswati School, Amravati</p>
+                        </div>
+                        <div class="ink-entry__aside edu-figs">
+                            <p class="edu-fig" data-reveal><span class="label">Percentage</span><span class="edu-fig__value">91.80%</span></p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===================== RECOGNITION (the ink turns cream on blue) ===================== -->
+        <section class="recog" id="achievements" data-nav-section="achievements" data-ink-boundary aria-labelledby="achievements-title">
+            <div class="recog__bg" aria-hidden="true"></div>
+            <div class="wrap">
+                <header class="recog-head" data-recog-head>
+                    <p class="recog-head__index label" aria-hidden="true"><span>03</span><i></i><span>Recognition</span></p>
+                    <h2 class="recog-head__title" id="achievements-title" data-split>Recognition</h2>
+                </header>
+
+                <ol class="ink-list" role="list">
+                    <li class="ink-entry recog-entry" data-ink-entry>
+                        <span class="ink-stop ink-stop--badge" data-ink-stop aria-hidden="true">
+                            <svg viewBox="0 0 100 124" focusable="false">
+                                <path d="M30 78 20 118l20-9 10 13 8-32Z" fill="#d94a3a"/>
+                                <path d="M70 78l10 40-20-9-10 13-8-32Z" fill="#b83a2c"/>
+                                <circle cx="50" cy="46" r="40" fill="#ece8d8"/>
+                                <circle cx="50" cy="46" r="33" fill="none" stroke="#123a9e" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+                                <circle cx="50" cy="46" r="26" fill="#123a9e"/>
+                                <text x="50" y="45" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="17" fill="#ece8d8">SIH</text>
+                                <text x="50" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="10" fill="#ece8d8" letter-spacing="1">2026</text>
+                            </svg>
+                        </span>
+                        <div class="ink-entry__main">
+                            <p class="label recog-kicker" data-reveal>Smart India Hackathon · 2026</p>
+                            <h3 class="recog-title" data-reveal>Selected in my college’s internal round</h3>
+                            <p class="recog-desc" data-reveal>A college-level internal selection round for Smart India Hackathon 2026.</p>
+                            <dl class="recog-facts" data-reveal>
+                                <div><dt class="label">Event</dt><dd>Smart India Hackathon</dd></div>
+                                <div><dt class="label">Stage</dt><dd>College-level internal selection</dd></div>
+                                <div><dt class="label">Outcome</dt><dd>Selected</dd></div>
+                                <div><dt class="label">Year</dt><dd>2026</dd></div>
+                            </dl>
+                        </div>
+                    </li>
+
+                    <li class="ink-entry recog-entry is-flip" data-ink-entry>
+                        <span class="ink-stop ink-stop--badge" data-ink-stop aria-hidden="true">
+                            <svg viewBox="0 0 100 124" focusable="false">
+                                <path d="M50 4 90 27v46L50 96 10 73V27Z" fill="#ece8d8"/>
+                                <path d="M50 14 81 32v36L50 86 19 68V32Z" fill="#123a9e"/>
+                                <text x="50" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="22" fill="#ece8d8">&lt;/&gt;</text>
+                                <path d="M36 92l-6 28 20-11 20 11-6-28Z" fill="#d94a3a"/>
+                            </svg>
+                        </span>
+                        <div class="ink-entry__main">
+                            <p class="label recog-kicker" data-reveal>Technical activity</p>
+                            <h3 class="recog-title" data-reveal>College-level hackathon &amp; team projects</h3>
+                            <p class="recog-desc" data-reveal>Took part in a college-level hackathon and in collaborative technical projects.</p>
+                            <dl class="recog-facts" data-reveal>
+                                <div><dt class="label">Event</dt><dd>College-level hackathon</dd></div>
+                                <div><dt class="label">Role</dt><dd>Participant</dd></div>
+                            </dl>
+                        </div>
+                    </li>
+
+                    <li class="ink-entry recog-entry recog-end" data-ink-entry>
+                        <span class="ink-stop ink-stop--end" data-ink-stop aria-hidden="true"></span>
+                        <div class="ink-entry__main">
+                            <p class="recog-next" data-reveal>Next up: the tools I build with, and the things I’ve made.</p>
+                            <a class="recog-next__link label" href="#skills" data-reveal>Skills &amp; work <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </div>
 
     <!-- ===================== SKILLS ===================== -->
     <section class="section skills" id="skills" data-nav-section="about" aria-labelledby="skills-title">
         <div class="wrap">
             <header class="section-head">
-                <p class="section-head__index label muted" aria-hidden="true"><span class="section-head__num">03</span><span class="section-head__line"></span><span>Skills</span></p>
+                <p class="section-head__index label muted" aria-hidden="true"><span class="section-head__num">04</span><span class="section-head__line"></span><span>Skills</span></p>
                 <h2 class="title section-head__title" id="skills-title">Skills</h2>
             </header>
 
@@ -396,7 +681,7 @@
     <section class="section work" id="work" data-nav-section="work" aria-labelledby="work-title">
         <div class="wrap">
             <header class="section-head section-head--right">
-                <p class="section-head__index label muted" aria-hidden="true"><span class="section-head__num">04</span><span class="section-head__line"></span><span>Work</span></p>
+                <p class="section-head__index label muted" aria-hidden="true"><span class="section-head__num">05</span><span class="section-head__line"></span><span>Work</span></p>
                 <h2 class="title section-head__title" id="work-title">Work</h2>
             </header>
 
@@ -404,40 +689,6 @@
 
             <!-- projects.js draws the project items into this list -->
             <ol class="work-list" id="work-list" role="list"></ol>
-        </div>
-    </section>
-
-    <!-- ===================== ACHIEVEMENTS ===================== -->
-    <section class="section achievements" id="achievements" data-nav-section="achievements"
-             aria-labelledby="achievements-title">
-        <div class="wrap">
-            <header class="section-head">
-                <p class="section-head__index label muted" aria-hidden="true"><span class="section-head__num">05</span><span class="section-head__line"></span><span>Achievements</span></p>
-                <h2 class="title section-head__title" id="achievements-title">Achievements</h2>
-            </header>
-
-            <article class="feature">
-                <p class="label feature__kicker">Smart India Hackathon · 2026</p>
-                <h3 class="feature__title">Selected in my college’s internal round.</h3>
-                <dl class="facts facts--inline">
-                    <div class="facts__row">
-                        <dt class="label muted">Event</dt>
-                        <dd>Smart India Hackathon</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt class="label muted">Stage</dt>
-                        <dd>College-level internal selection round</dd>
-                    </div>
-                    <div class="facts__row">
-                        <dt class="label muted">Outcome</dt>
-                        <dd>Selected</dd>
-                    </div>
-                </dl>
-            </article>
-
-            <div class="feature feature--placeholder">
-                <p class="label muted">More achievements will be added here</p>
-            </div>
         </div>
     </section>
 
@@ -497,6 +748,48 @@
         <p>© 2026 Ishwari Ugale</p>
     </div>
 </footer>
+
+<!-- ===================== ISHWARI SOFTWARE PANEL (opened from the yellow folder on the desk) ===================== -->
+<div class="sw-panel" id="software-panel" role="dialog" aria-modal="true" aria-labelledby="sw-title" hidden data-sw-panel>
+    <div class="sw-panel__scrim" data-sw-close></div>
+    <div class="sw-panel__sheet" tabindex="-1" data-sw-sheet>
+        <span class="sw-panel__tape sw-panel__tape--l" aria-hidden="true"></span>
+        <span class="sw-panel__tape sw-panel__tape--r" aria-hidden="true"></span>
+        <button class="sw-panel__close" type="button" data-sw-close aria-label="Close tools panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <p class="sw-panel__kicker label">Tools &amp; technologies</p>
+        <h3 class="sw-panel__title" id="sw-title">Ishwari Software</h3>
+        <p class="sw-panel__lead">What’s inside the folder: the languages, frameworks and tools I use, and the ones I’m still building up.</p>
+
+        <div class="sw-grid">
+            <section class="sw-cat" aria-labelledby="sw-c1">
+                <h4 class="label" id="sw-c1">Programming Languages</h4>
+                <ul role="list"><li>Python</li><li>Java</li><li>C</li><li>C++</li></ul>
+            </section>
+            <section class="sw-cat" aria-labelledby="sw-c2">
+                <h4 class="label" id="sw-c2">Frontend Development</h4>
+                <ul role="list"><li>HTML5</li><li>CSS</li><li>JavaScript</li><li>React.js</li><li>Tailwind CSS</li><li>Bootstrap</li></ul>
+            </section>
+            <section class="sw-cat" aria-labelledby="sw-c3">
+                <h4 class="label" id="sw-c3">Backend Development</h4>
+                <ul role="list"><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>MongoDB</li><li>SQL</li><li>Firebase</li></ul>
+            </section>
+            <section class="sw-cat" aria-labelledby="sw-c4">
+                <h4 class="label" id="sw-c4">Data Science</h4>
+                <ul role="list"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>Data analysis</li><li>Power BI</li></ul>
+            </section>
+            <section class="sw-cat" aria-labelledby="sw-c5">
+                <h4 class="label" id="sw-c5">AI &amp; Machine Learning</h4>
+                <ul role="list"><li>ML fundamentals</li><li>AI-assisted categorization</li></ul>
+            </section>
+            <section class="sw-cat" aria-labelledby="sw-c6">
+                <h4 class="label" id="sw-c6">Developer Tools</h4>
+                <ul role="list"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Postman</li><li>WebStorm</li><li>Jupyter Notebook</li></ul>
+            </section>
+        </div>
+    </div>
+</div>
 
 <!-- Theme switch -->
 <div class="dock">
