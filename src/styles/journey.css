@@ -1,0 +1,558 @@
+/* ==========================================================================
+   journey.css — Education + Recognition, joined by one flowing ink line.
+   The paper stays paper (and the blue stays blue) in both themes, like a real
+   desk scene, so text colours here are explicit instead of theme tokens.
+   ink-journey.js draws the ink; this file only lays out the page around it.
+   ========================================================================== */
+
+.journey {
+    --ink-blue: #13318a;
+    --ink-cream: #ece8d8;
+    --recog-blue: #123a9e;
+    --paper-text: #1d1a14;
+    --paper-muted: #5a5546;
+    --stop: 4.75rem;
+    --stop-bg: #f4efe0;
+    --head-shadow: rgb(19 49 138 / 0.2);
+    --pen-body: var(--ink-blue);
+    --pen-trim: #d9dce3;
+    --pen-nib: #cfd3dc;
+    position: relative;
+}
+
+/* Dark theme: the same scene at night: charcoal paper, cream text, lighter ink blue. */
+:root[data-theme='dark'] .journey {
+    --ink-blue: #8fa8ff;
+    --paper-text: #ece8d8;
+    --paper-muted: #b6b09e;
+    --stop-bg: #2b2923;
+    --head-shadow: rgb(0 0 0 / 0.35);
+}
+
+/* ink + pen (sit above the section backgrounds, below the text) */
+.ink {
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.ink-pen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out);
+    will-change: transform;
+}
+
+.ink-pen svg {
+    position: absolute;
+    left: -20px;
+    top: -186px;
+    width: 40px;
+    max-width: none;
+    height: 190px;
+    overflow: visible;
+    filter: drop-shadow(3px 5px 4px rgb(0 0 0 / 0.3));
+}
+
+.ink-pen .pen-body { fill: var(--pen-body); }
+.ink-pen .pen-trim { fill: var(--pen-trim); }
+.ink-pen .pen-nib { fill: var(--pen-nib); }
+
+.journey.is-writing .ink-pen {
+    opacity: 1;
+}
+
+.ink-pen.on-blue {
+    --pen-body: #ece8d8;
+    --pen-trim: #123a9e;
+    --pen-nib: #ece8d8;
+}
+
+/* ==========================================================================
+   Education
+   ========================================================================== */
+
+.edu {
+    position: relative;
+    color: var(--paper-text);
+    padding-top: clamp(4.5rem, 9vw, 8rem);
+    padding-bottom: clamp(7rem, 13vw, 12rem);
+}
+
+.edu-head {
+    position: relative;
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.edu-head__index,
+.recog-head__index {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--paper-muted);
+}
+
+.edu-head__index i,
+.recog-head__index i {
+    display: block;
+    width: 3rem;
+    height: 1.5px;
+    background: currentColor;
+    opacity: 0.6;
+}
+
+.edu-head__title,
+.recog-head__title {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    margin-top: clamp(0.5rem, 2vw, 1.5rem);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3.1rem, 9vw, 9.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--ink-blue);
+    transform: rotate(-4deg);
+    transform-origin: left bottom;
+    text-shadow: 0.035em 0.045em 0 var(--head-shadow);
+}
+
+.split-mask {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.08em 0.02em 0.14em;
+    margin: -0.08em -0.02em -0.14em;
+    vertical-align: top;
+}
+
+.split-char {
+    display: inline-block;
+    will-change: transform;
+}
+
+/* hand-drawn doodles around the heading */
+.doodle {
+    position: absolute;
+    z-index: 2;
+    width: clamp(2.4rem, 5vw, 4rem);
+    fill: none;
+    stroke: var(--ink-blue);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.doodle--cap { top: clamp(2.5rem, 6vw, 5rem); left: 61%; transform: rotate(12deg); }
+.doodle--pencil { bottom: clamp(1rem, 3vw, 3rem); left: 36%; transform: rotate(-8deg); }
+.doodle--spark { top: clamp(0.5rem, 2vw, 1.5rem); left: 68%; width: clamp(1.4rem, 2.6vw, 2.2rem); fill: var(--ink-blue); stroke-width: 1.5; }
+
+.cv-icon {
+    position: absolute;
+    z-index: 2;
+    right: 4%;
+    top: clamp(1rem, 6vw, 5rem);
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    color: var(--ink-blue);
+    text-decoration: none;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    font-size: 0.78rem;
+    transition: transform 0.35s var(--ease-out);
+}
+
+.cv-icon svg {
+    width: clamp(2.6rem, 4.4vw, 3.4rem);
+}
+
+.cv-icon:hover,
+.cv-icon:focus-visible {
+    transform: translateY(-4px) rotate(-3deg);
+}
+
+/* ----- shared entry layout: [ text | marker | text ], marker = the ink's stop ----- */
+.ink-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    row-gap: clamp(5.5rem, 12vw, 11rem);
+}
+
+.ink-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--stop) minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 4vw, 4rem);
+    align-items: center;
+}
+
+.ink-stop {
+    position: relative;
+    z-index: 2;
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: var(--stop);
+    height: var(--stop);
+    justify-self: center;
+}
+
+.ink-entry__main {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+}
+
+.ink-entry__aside {
+    position: relative;
+    z-index: 2;
+    grid-column: 3;
+    grid-row: 1;
+    text-align: left;
+}
+
+.ink-entry.is-flip .ink-entry__main {
+    grid-column: 3;
+    text-align: left;
+}
+
+.ink-entry.is-flip .ink-entry__aside {
+    grid-column: 1;
+    text-align: right;
+}
+
+.ink-entry p {
+    max-width: none;
+}
+
+/* education markers: little paper seals with hand-drawn icons */
+.edu .ink-stop {
+    border: 2.5px solid var(--ink-blue);
+    border-radius: 54% 46% 52% 48% / 47% 55% 45% 53%;
+    background-color: var(--stop-bg);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.25);
+}
+
+.edu .ink-stop svg {
+    width: 52%;
+    fill: none;
+    stroke: var(--ink-blue);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.edu-when {
+    color: var(--paper-muted);
+}
+
+.edu-now {
+    color: var(--ink-blue);
+    font-weight: 500;
+}
+
+.edu-degree {
+    margin-top: 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3.6vw, 3.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--paper-text);
+}
+
+.edu-school {
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: var(--paper-muted);
+}
+
+.edu-stage {
+    margin-top: 0.3rem;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: var(--paper-muted);
+}
+
+.edu-figs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem 2.6rem;
+}
+
+.ink-entry.is-flip .edu-figs {
+    justify-content: flex-end;
+}
+
+.edu-fig {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+.edu-fig .label {
+    color: var(--paper-muted);
+}
+
+.edu-fig__value {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.8rem, 6.4vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--ink-blue);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Recognition (blue, torn at both edges)
+   ========================================================================== */
+
+.recog {
+    position: relative;
+    color: var(--ink-cream);
+    padding-top: clamp(6rem, 11vw, 10rem);
+    padding-bottom: clamp(7rem, 13vw, 12rem);
+}
+
+.recog__bg {
+    position: absolute;
+    inset: -30px 0;
+    z-index: 0;
+    clip-path: var(--tear-recog);
+    background-color: var(--recog-blue);
+    background-image: url('/images/desk/paper.jpg');
+    background-size: 640px;
+    background-blend-mode: multiply;
+}
+
+.recog .wrap {
+    position: relative;
+    z-index: 2;
+}
+
+.recog-head {
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.recog-head__index {
+    color: rgb(236 232 216 / 0.7);
+}
+
+.recog-head__title {
+    font-size: clamp(2.7rem, 7.6vw, 8.2rem);
+    color: var(--ink-cream);
+    text-shadow: 0.035em 0.045em 0 rgb(0 0 0 / 0.22);
+}
+
+.recog .ink-stop--badge {
+    --stop: 6.2rem;
+    width: 6.2rem;
+    height: 6.2rem;
+    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.35));
+}
+
+.recog .ink-stop--badge svg {
+    width: 100%;
+    height: auto;
+}
+
+.recog .ink-entry {
+    grid-template-columns: minmax(0, 1fr) 6.2rem minmax(0, 1fr);
+}
+
+.recog-kicker {
+    color: rgb(236 232 216 / 0.72);
+}
+
+.recog-title {
+    margin-top: 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 3.2vw, 2.7rem);
+    line-height: 1.06;
+    letter-spacing: -0.028em;
+    color: var(--ink-cream);
+}
+
+.recog-desc {
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: rgb(236 232 216 / 0.86);
+}
+
+.recog-facts {
+    display: grid;
+    gap: 0.6rem 1.8rem;
+    margin: 1.4rem 0 0;
+    padding-top: 1.1rem;
+    border-top: 1.5px dashed rgb(236 232 216 / 0.4);
+}
+
+.recog-facts div {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.recog-facts dt {
+    color: rgb(236 232 216 / 0.62);
+}
+
+.recog-facts dd {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-cream);
+}
+
+/* the ink's last stop */
+.ink-stop--end {
+    --stop: 1.4rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--ink-cream);
+    box-shadow: 0 0 0 6px rgb(236 232 216 / 0.18);
+}
+
+.recog-end {
+    --stop: 1.4rem;
+    grid-template-columns: minmax(0, 1fr) 6.2rem minmax(0, 1fr);
+}
+
+.recog-next {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    color: var(--ink-cream);
+}
+
+.recog-next__link {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1.5px solid currentColor;
+    color: var(--ink-cream);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.recog-next__link:hover {
+    opacity: 0.75;
+}
+
+/* ==========================================================================
+   Small screens: the ink runs down the left edge, text sits beside it
+   ========================================================================== */
+
+@media (max-width: 47.99em) {
+    .journey {
+        --stop: 3.4rem;
+    }
+
+    .ink-pen svg {
+        transform: scale(0.7);
+        transform-origin: 20px 186px;
+    }
+
+    .ink-entry,
+    .recog .ink-entry,
+    .recog-end {
+        grid-template-columns: var(--stop) minmax(0, 1fr);
+        column-gap: 1.1rem;
+        align-items: start;
+    }
+
+    .recog .ink-entry {
+        --stop: 4.4rem;
+    }
+
+    .ink-stop,
+    .recog .ink-stop--badge {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        justify-self: start;
+        width: var(--stop);
+        height: var(--stop);
+    }
+
+    .recog .ink-stop--badge {
+        width: 4.4rem;
+        height: 4.4rem;
+    }
+
+    .recog .ink-stop--end {
+        width: 1.2rem;
+        height: 1.2rem;
+        margin: 1rem 0 0 1.1rem;
+    }
+
+    .ink-entry__main,
+    .ink-entry.is-flip .ink-entry__main {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+    }
+
+    .ink-entry__aside,
+    .ink-entry.is-flip .ink-entry__aside {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 1.1rem;
+        text-align: left;
+    }
+
+    .ink-entry.is-flip .edu-figs {
+        justify-content: flex-start;
+    }
+
+    .recog-end {
+        --stop: 1.2rem;
+    }
+
+    .doodle--cap { left: auto; right: 4%; top: 0; }
+    .doodle--pencil { left: auto; right: 22%; bottom: 0.5rem; }
+    .doodle--spark { left: auto; right: 38%; top: 0; }
+
+    .cv-icon {
+        right: 0;
+        top: auto;
+        bottom: 0.5rem;
+    }
+
+    .edu-fig__value {
+        font-size: clamp(2.6rem, 14vw, 4rem);
+    }
+}
+
+/* No JS-driven ink (reduced motion): nothing is hidden, everything is simply drawn. */
+@media (prefers-reduced-motion: reduce) {
+    .ink-pen {
+        display: none;
+    }
+
+}
+
+
+
+/* Recognition: first entry left, second entry stays right */
+@media (min-width: 48em) {
+    .recog .ink-entry:not(.is-flip) .ink-entry__main {
+        grid-column: 1;
+        text-align: left;
+        justify-self: start;
+    }
+}
+
