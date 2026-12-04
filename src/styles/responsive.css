@@ -83,14 +83,6 @@ body {
         text-align: right;
     }
 
-    .skill-group {
-        padding: var(--space-4);
-    }
-
-    .skill-group::after {
-        font-size: 4.5rem;
-    }
-
     .project {
         padding-block: var(--space-5);
         gap: var(--space-4);

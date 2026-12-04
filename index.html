@@ -601,80 +601,130 @@
     </div>
 
     <!-- ===================== SKILLS ===================== -->
-    <section class="section skills" id="skills" data-nav-section="about" aria-labelledby="skills-title">
-        <div class="wrap">
-            <header class="section-head">
+    <!-- A scrapbook scene: a pastel crumpled-paper desk slides in beneath the torn blue Recognition paper, a yellow
+         sticky note lands on it, and a closed notebook opens to show the skills. skills.js drives the scroll
+         animation; without JS (or with reduced motion) the notebook is simply shown open. -->
+    <section class="skills-scene" id="skills" data-skills data-nav-section="about" aria-labelledby="skills-title">
+        <div class="skills-scene__sheet" aria-hidden="true">
+            <div class="skills-scene__art" data-skills-art></div>
+            <div class="skills-scene__shade"></div>
+        </div>
+
+        <div class="skills-scene__inner wrap">
+            <header class="section-head section-head--right skills-scene__head">
                 <p class="section-head__index label muted" aria-hidden="true"><span class="section-head__num">04</span><span class="section-head__line"></span><span>Skills</span></p>
-                <h2 class="title section-head__title" id="skills-title">Skills</h2>
+                <h2 class="visually-hidden" id="skills-title">Skills</h2>
             </header>
 
-            <div class="skills__grid">
-                <section class="skill-group skill-group--primary skill-group--fe" data-index="01" aria-labelledby="skills-frontend">
-                    <div class="skill-group__head">
-                        <h3 class="label skill-group__title" id="skills-frontend">Frontend</h3>
-                        <span class="label muted skill-group__count" aria-hidden="true">06</span>
-                    </div>
-                    <ul class="skill-terms" role="list">
-                        <li class="skill-term">HTML5</li>
-                        <li class="skill-term">CSS</li>
-                        <li class="skill-term">JavaScript</li>
-                        <li class="skill-term">React.js</li>
-                        <li class="skill-term">Tailwind CSS</li>
-                        <li class="skill-term">Bootstrap</li>
-                    </ul>
-                </section>
+            <div class="skills-stage" data-skills-stage>
+                <!-- Yellow sticky note (decorative: the visually hidden h2 above is the real heading) -->
+                <div class="sticky-note" data-skills-note aria-hidden="true">
+                    <span class="sticky-note__title" data-note-title>Skills</span>
+                    <svg class="sticky-note__arrow" viewBox="0 0 120 44" focusable="false">
+                        <path data-note-arrow pathLength="1" d="M6 30C26 8 60 4 100 22"/>
+                        <path data-note-arrow pathLength="1" d="M84 8 102 23 80 34"/>
+                    </svg>
+                </div>
 
-                <section class="skill-group skill-group--primary skill-group--ai" data-index="02" aria-labelledby="skills-ai">
-                    <div class="skill-group__head">
-                        <h3 class="label skill-group__title" id="skills-ai">Programming &amp; AI / DS</h3>
-                        <span class="label muted skill-group__count" aria-hidden="true">10</span>
-                    </div>
-                    <ul class="skill-terms" role="list">
-                        <li class="skill-term">Python</li>
-                        <li class="skill-term">Java</li>
-                        <li class="skill-term">C</li>
-                        <li class="skill-term">C++</li>
-                        <li class="skill-term">NumPy</li>
-                        <li class="skill-term">Pandas</li>
-                        <li class="skill-term">Matplotlib</li>
-                        <li class="skill-term">Seaborn</li>
-                        <li class="skill-term">Data analysis</li>
-                        <li class="skill-term">ML fundamentals</li>
-                    </ul>
-                </section>
+                <div class="notebook" data-skills-book>
+                    <div class="notebook__ground" data-skills-ground aria-hidden="true"></div>
 
-                <section class="skill-group skill-group--be" data-index="03" aria-labelledby="skills-backend">
-                    <div class="skill-group__head">
-                        <h3 class="label skill-group__title" id="skills-backend">Backend &amp; databases</h3>
-                        <span class="label muted skill-group__count" aria-hidden="true">06</span>
-                    </div>
-                    <ul class="skill-terms" role="list">
-                        <li class="skill-term">Node.js</li>
-                        <li class="skill-term">Express.js</li>
-                        <li class="skill-term">REST APIs</li>
-                        <li class="skill-term">MongoDB</li>
-                        <li class="skill-term">SQL</li>
-                        <li class="skill-term">Firebase</li>
-                    </ul>
-                </section>
+                    <!-- The leaf: its front is the closed cover; once turned, its back is the LEFT page -->
+                    <div class="nb-leaf" data-skills-leaf>
+                        <div class="nb-leaf__face nb-leaf__face--front" aria-hidden="true">
+                            <svg class="nb-cover__splatter" viewBox="0 0 100 130" focusable="false">
+                                <g fill="#7fdcd6">
+                                    <circle cx="71" cy="16" r="2.2"/><circle cx="82" cy="26" r="1.4"/><circle cx="62" cy="30" r="1.1"/>
+                                    <circle cx="90" cy="40" r="2.6"/><circle cx="76" cy="46" r="1.2"/><circle cx="55" cy="44" r="0.9"/>
+                                    <circle cx="86" cy="58" r="1.1"/><circle cx="67" cy="62" r="1.8"/><circle cx="93" cy="70" r="1.3"/>
+                                    <circle cx="79" cy="76" r="0.9"/><circle cx="58" cy="78" r="1.4"/><circle cx="88" cy="86" r="1"/>
+                                    <circle cx="48" cy="26" r="0.8"/><circle cx="96" cy="52" r="0.8"/><circle cx="74" cy="92" r="0.8"/>
+                                </g>
+                                <g fill="#7fdcd6" opacity="0.55">
+                                    <circle cx="66" cy="38" r="3.4"/><circle cx="84" cy="64" r="3"/><circle cx="60" cy="54" r="2.2"/>
+                                </g>
+                            </svg>
+                            <span class="nb-cover__title">Skills</span>
+                            <svg class="nb-cover__arcs" viewBox="0 0 60 26" focusable="false"><path d="M4 20Q30 -2 56 18M10 24Q31 8 52 22"/></svg>
+                            <span class="nb-leaf__shade" data-skills-front-shade></span>
+                        </div>
 
-                <section class="skill-group skill-group--tl" data-index="04" aria-labelledby="skills-tools">
-                    <div class="skill-group__head">
-                        <h3 class="label skill-group__title" id="skills-tools">Tools</h3>
-                        <span class="label muted skill-group__count" aria-hidden="true">07</span>
+                        <div class="nb-leaf__face nb-leaf__face--back">
+                            <article class="nb-page nb-page--left" aria-labelledby="nb-dev-title">
+                                <h3 class="nb-page__title" id="nb-dev-title" data-nb-title>Development</h3>
+
+                                <section class="nb-group nb-group--frontend" style="--tone: var(--nb-teal)" aria-labelledby="nb-fe">
+                                    <h4 class="nb-group__label" id="nb-fe" data-nb-label>Frontend<span class="nb-group__rule" data-nb-rule aria-hidden="true"></span></h4>
+                                    <ul class="nb-tags" role="list">
+                                        <li class="nb-tag" data-nb-tag="left">HTML5</li>
+                                        <li class="nb-tag" data-nb-tag="left">CSS</li>
+                                        <li class="nb-tag" data-nb-tag="left">JavaScript</li>
+                                        <li class="nb-tag" data-nb-tag="left">React.js</li>
+                                        <li class="nb-tag" data-nb-tag="left">Tailwind CSS</li>
+                                        <li class="nb-tag" data-nb-tag="left">Bootstrap</li>
+                                    </ul>
+                                </section>
+
+                                <section class="nb-group nb-group--backend" style="--tone: var(--nb-pine)" aria-labelledby="nb-be">
+                                    <h4 class="nb-group__label" id="nb-be" data-nb-label>Backend &amp; Databases<span class="nb-group__rule" data-nb-rule aria-hidden="true"></span></h4>
+                                    <ul class="nb-tags" role="list">
+                                        <li class="nb-tag" data-nb-tag="left">Node.js</li>
+                                        <li class="nb-tag" data-nb-tag="left">Express.js</li>
+                                        <li class="nb-tag" data-nb-tag="left">REST APIs</li>
+                                        <li class="nb-tag" data-nb-tag="left">MongoDB</li>
+                                        <li class="nb-tag" data-nb-tag="left">SQL</li>
+                                        <li class="nb-tag" data-nb-tag="left">Firebase</li>
+                                    </ul>
+                                </section>
+
+                                <span class="nb-page__spine" aria-hidden="true"></span>
+                                <span class="nb-page__shade" data-skills-back-shade aria-hidden="true"></span>
+                            </article>
+                        </div>
                     </div>
-                    <ul class="skill-terms" role="list">
-                        <li class="skill-term">Git</li>
-                        <li class="skill-term">GitHub</li>
-                        <li class="skill-term">VS Code</li>
-                        <li class="skill-term">Postman</li>
-                        <li class="skill-term">WebStorm</li>
-                        <li class="skill-term">Jupyter Notebook</li>
-                        <li class="skill-term">Power BI</li>
-                    </ul>
-                </section>
+
+                    <!-- The right page stays put underneath the leaf -->
+                    <article class="nb-page nb-page--right" aria-labelledby="nb-ai-title">
+                        <h3 class="nb-page__title" id="nb-ai-title" data-nb-title>AI, Data Science &amp; Tools</h3>
+
+                        <section class="nb-group nb-group--ai" style="--tone: var(--nb-plum)" aria-labelledby="nb-ai">
+                            <h4 class="nb-group__label" id="nb-ai" data-nb-label>Programming &amp; AI / DS<span class="nb-group__rule" data-nb-rule aria-hidden="true"></span></h4>
+                            <ul class="nb-tags" role="list">
+                                <li class="nb-tag" data-nb-tag="right">Python</li>
+                                <li class="nb-tag" data-nb-tag="right">Java</li>
+                                <li class="nb-tag" data-nb-tag="right">C</li>
+                                <li class="nb-tag" data-nb-tag="right">C++</li>
+                                <li class="nb-tag" data-nb-tag="right">NumPy</li>
+                                <li class="nb-tag" data-nb-tag="right">Pandas</li>
+                                <li class="nb-tag" data-nb-tag="right">Matplotlib</li>
+                                <li class="nb-tag" data-nb-tag="right">Seaborn</li>
+                                <li class="nb-tag" data-nb-tag="right">Data Analysis</li>
+                                <li class="nb-tag" data-nb-tag="right">ML Fundamentals</li>
+                            </ul>
+                        </section>
+
+                        <section class="nb-group nb-group--tools" style="--tone: var(--nb-navy)" aria-labelledby="nb-tools">
+                            <h4 class="nb-group__label" id="nb-tools" data-nb-label>Tools<span class="nb-group__rule" data-nb-rule aria-hidden="true"></span></h4>
+                            <ul class="nb-tags" role="list">
+                                <li class="nb-tag" data-nb-tag="right">Git</li>
+                                <li class="nb-tag" data-nb-tag="right">GitHub</li>
+                                <li class="nb-tag" data-nb-tag="right">VS Code</li>
+                                <li class="nb-tag" data-nb-tag="right">Postman</li>
+                                <li class="nb-tag" data-nb-tag="right">WebStorm</li>
+                                <li class="nb-tag" data-nb-tag="right">Jupyter Notebook</li>
+                                <li class="nb-tag" data-nb-tag="right">Power BI</li>
+                            </ul>
+                        </section>
+
+                        <span class="nb-page__spine" aria-hidden="true"></span>
+                        <span class="nb-page__cast" data-skills-cast aria-hidden="true"></span>
+                    </article>
+                </div>
             </div>
         </div>
+
+        <!-- Torn edge where the plain page paper (Work) lies over the scene -->
+        <div class="skills-scene__tear" aria-hidden="true"><span></span><span></span></div>
     </section>
 
     <!-- ===================== WORK (structure only) ===================== -->

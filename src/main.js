@@ -9,6 +9,7 @@ import './styles/components.css';
 import './styles/tear.css';
 import './styles/desk.css';
 import './styles/journey.css';
+import './styles/skills.css';
 import './styles/responsive.css';
 
 // 2) Behaviour
@@ -23,6 +24,7 @@ import { initAnimations } from './js/animations.js';
 import { initCursor } from './js/cursor.js';
 import { initDesk } from './js/desk.js';
 import { initInkJourney } from './js/ink-journey.js';
+import { initSkills } from './js/skills.js';
 
 initNavigation();
 initProjects();
@@ -34,4 +36,5 @@ initNameGradient();
 initAnimations();
 initDesk();
 initInkJourney();
+initSkills();
 initCursor();

@@ -274,42 +274,6 @@ export function initAnimations() {
                 }
             }
 
-            // Skills: each group rises, then its words follow in a quick, quiet cascade
-            gsap.utils.toArray('.skill-group').forEach((group) => {
-                const terms = group.querySelectorAll('.skill-term');
-
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: group,
-                        start: 'top 88%',
-                        once: true,
-                    },
-                });
-
-                tl.from(group, {
-                    y: 24,
-                    opacity: 0,
-                    duration: 0.75,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                });
-
-                if (terms.length) {
-                    tl.from(
-                        terms,
-                        {
-                            y: 10,
-                            opacity: 0,
-                            duration: 0.5,
-                            stagger: 0.022,
-                            ease: 'power3.out',
-                            clearProps: 'transform,opacity',
-                        },
-                        '-=0.45'
-                    );
-                }
-            });
-
             // Work intro + individual project cards
             const workIntro = document.querySelector('.work__intro');
             if (workIntro) {
