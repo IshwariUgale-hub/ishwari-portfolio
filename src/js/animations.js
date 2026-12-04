@@ -183,7 +183,6 @@ export function initAnimations() {
                     );
                 }
             }
-
             // About body (below the portrait): the headline rises out of its masks, then
             // each block arrives as it scrolls in and the profile grid follows as one group.
             // The network graphic draws itself (see about-field.js).
@@ -275,59 +274,6 @@ export function initAnimations() {
                 }
             }
 
-            // Education timeline: the dot appears, the rail draws down to the next node, the text rises
-            gsap.utils.toArray('.edu-node').forEach((node) => {
-                const dot = node.querySelector('.edu-node__dot');
-                const line = node.querySelector('.edu-node__line');
-                const texts = node.querySelectorAll('.edu-node__when, .edu-node__body, .edu-node__figures');
-
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: node,
-                        start: 'top 84%',
-                        once: true,
-                    },
-                });
-
-                if (dot) {
-                    tl.from(dot, {
-                        scale: 0,
-                        duration: 0.5,
-                        ease: 'power3.out',
-                        clearProps: 'transform',
-                    });
-                }
-
-                if (line) {
-                    tl.from(
-                        line,
-                        {
-                            scaleY: 0,
-                            transformOrigin: 'top center',
-                            duration: 0.9,
-                            ease: 'power2.inOut',
-                            clearProps: 'transform',
-                        },
-                        0.1
-                    );
-                }
-
-                if (texts.length) {
-                    tl.from(
-                        texts,
-                        {
-                            y: 16,
-                            opacity: 0,
-                            duration: 0.7,
-                            stagger: 0.08,
-                            ease: 'power3.out',
-                            clearProps: 'transform,opacity',
-                        },
-                        0.12
-                    );
-                }
-            });
-
             // Skills: each group rises, then its words follow in a quick, quiet cascade
             gsap.utils.toArray('.skill-group').forEach((group) => {
                 const terms = group.querySelectorAll('.skill-term');
@@ -417,22 +363,6 @@ export function initAnimations() {
                         text ? '-=0.55' : 0
                     );
                 }
-            });
-
-            // Achievements feature cards
-            gsap.utils.toArray('.achievements .feature').forEach((feature) => {
-                gsap.from(feature, {
-                    y: 22,
-                    opacity: 0,
-                    duration: 0.75,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: feature,
-                        start: 'top 86%',
-                        once: true,
-                    },
-                });
             });
 
             // Contact lead & rows
