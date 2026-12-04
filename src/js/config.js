@@ -6,6 +6,13 @@ export const siteConfig = {
     // JavaScript bundle. If you never want it public, delete the number below.
     showPhone: false,
 
+    // Phone number: used by the interactive phone on the desk (tap it to see and call the number).
+    // The Contact section only shows it when showPhone is true.
+    phone: '+91 7020661931',
+
+    // LinkedIn profile opened by the camera on the desk.
+    linkedinUrl: 'https://www.linkedin.com/in/ishwari-ugale-b4003b350/',
+
 
     // Résumé: put your PDF in public/resume/ and write its path here,
     // for example '/resume/Ishwari-Ugale-Resume.pdf'.
