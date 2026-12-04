@@ -83,14 +83,6 @@ body {
         text-align: right;
     }
 
-    .edu-timeline {
-        --edu-pad: var(--space-4);
-    }
-
-    .edu-node {
-        column-gap: var(--space-3);
-    }
-
     .skill-group {
         padding: var(--space-4);
     }
@@ -106,15 +98,6 @@ body {
 
     .project__title {
         font-size: clamp(1.65rem, 7vw, 2.5rem);
-    }
-
-    .feature {
-        padding: var(--space-5) var(--space-4);
-        gap: var(--space-4);
-    }
-
-    .feature__title {
-        font-size: clamp(1.75rem, 7.4vw, 2.75rem);
     }
 
     .contact__lead {
