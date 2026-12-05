@@ -10,6 +10,12 @@ export const siteConfig = {
     // The Contact section only shows it when showPhone is true.
     phone: '+91 7020661931',
 
+    // Email address used by the Contact section (the envelope stamp and the copy link).
+    email: 'thishwariugale@gmail.com',
+
+    // GitHub profile used by the Contact section.
+    githubUrl: 'https://github.com/IshwariUgale-hub',
+
     // LinkedIn profile opened by the camera on the desk.
     linkedinUrl: 'https://www.linkedin.com/in/ishwari-ugale-b4003b350/',
 
