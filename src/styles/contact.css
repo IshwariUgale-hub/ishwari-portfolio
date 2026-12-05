@@ -1,0 +1,953 @@
+/* ==========================================================================
+   contact.css — the Contact scene: the last page of the notebook.
+
+   - The page is warm lined paper that tears away from the Work section above
+     and from the footer below. Both tears are independent of what Work looks
+     like, so the Work section can be redesigned without touching this file.
+   - The headline is LET’S + a word slot. The slot is sized by a hidden
+     "Connect", so the rotating words can never change the layout.
+   - The envelope is an SVG pocket + a 3D flap + a letter that slides out.
+   - THE CSS BELOW IS THE FINAL STATE (flap open, letter out, headline
+     assembled). contact-scene.js animates *from* the closed envelope *to* it,
+     so no-JS and reduced-motion visitors see the finished scene.
+   ========================================================================== */
+
+.contact-scene {
+    --tear-h: clamp(3rem, 6.5vw, 6rem);
+    --ct-overlap: 1.5rem; /* how far the torn top edge tucks up into the section above */
+
+    /* page */
+    --ct-paper: #f3ebd8;
+    --ct-fibre: #fbf7ec;
+    --ct-line: rgb(88 112 142 / 0.17);
+    --ct-margin: rgb(228 87 46 / 0.4);
+    --ct-shadow: rgb(50 36 12 / 0.3);
+    --ct-hole: var(--color-surface);
+    --ct-decor: var(--color-accent);
+
+    /* envelope: everything scales from its width */
+    --env-w: clamp(19rem, 40vw, 27rem);
+    --env-h: calc(var(--env-w) * 0.6538);
+    --env-paper: #f7f0df;
+    --env-paper-2: #eadfc6;
+    --env-paper-3: #e3d7bb;
+    --env-fold: rgb(110 88 48 / 0.3);
+    --env-ink: #3a3122;
+    --env-lining: #1f3a8f;
+    --env-lining-dot: rgb(255 255 255 / 0.2);
+
+    /* letter */
+    --letter-paper: #fcf7e9;
+    --letter-ink: #2c2619;
+    --letter-rule: rgb(86 112 140 / 0.24);
+
+    /* how far the letter rises above the envelope, and the room reserved for it */
+    --letter-top: calc(var(--env-w) * -0.4);
+    --reserve: calc(var(--env-w) * 0.44);
+
+    position: relative;
+    z-index: 1;
+    overflow-x: clip;
+    margin-top: calc(var(--ct-overlap) * -1);
+    padding-top: calc(var(--tear-h) + clamp(1rem, 2vw, 1.75rem));
+    padding-bottom: calc(var(--tear-h) * 0.62 + 1rem);
+}
+
+:root[data-theme='dark'] .contact-scene {
+    --ct-paper: #1d1a14;
+    --ct-fibre: #2c2820;
+    --ct-line: rgb(237 235 230 / 0.06);
+    --ct-margin: rgb(240 113 75 / 0.3);
+    --ct-shadow: rgb(0 0 0 / 0.55);
+    --ct-decor: #f0714b;
+    --env-paper: #ddd3ba;
+    --env-paper-2: #cfc4a8;
+    --env-paper-3: #c7bb9d;
+    --env-fold: rgb(60 48 24 / 0.4);
+    --env-lining: #17296d;
+    --letter-paper: #e9e0c8;
+    --letter-rule: rgb(70 90 120 / 0.28);
+}
+
+/* ==========================================================================
+   The page: lined paper, torn at the top and at the bottom
+   ========================================================================== */
+
+.contact-scene__paper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.ct-edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--tear-h);
+    filter: drop-shadow(0 -4px 5px var(--ct-shadow));
+}
+
+.ct-edge span {
+    position: absolute;
+    inset: 0;
+}
+
+/* top: the page lies over the section above */
+.ct-edge--top {
+    top: 0;
+}
+
+.ct-edge--top span:first-child {
+    clip-path: var(--tear-desk-bottom-fibre);
+    background: var(--ct-fibre);
+}
+
+.ct-edge--top span:last-child {
+    clip-path: var(--tear-desk-bottom);
+    background: url('/images/desk/paper.jpg') 0 0 / 520px, var(--ct-paper);
+    background-blend-mode: multiply, normal;
+}
+
+/* bottom: the footer's paper (the page surface) lies over this page */
+.ct-edge--bottom {
+    bottom: -1px;
+}
+
+.ct-edge--bottom span:first-child {
+    clip-path: var(--tear-desk-bottom-fibre);
+    background: var(--ct-fibre);
+}
+
+.ct-edge--bottom span:last-child {
+    clip-path: var(--tear-desk-bottom);
+    background: var(--color-surface);
+}
+
+/* the sheet itself, tucked under both torn edges */
+.ct-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--tear-h) * 0.75);
+    bottom: calc(var(--tear-h) * 0.7);
+    background:
+            repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.35rem - 1px), var(--ct-line) calc(2.35rem - 1px), var(--ct-line) 2.35rem),
+            radial-gradient(90% 60% at 50% 38%, rgb(255 253 244 / 0.35), transparent 70%),
+            url('/images/desk/paper.jpg') 0 0 / 520px,
+            var(--ct-paper);
+    background-position: 0 1.3rem, 0 0, 0 0, 0 0;
+    background-blend-mode: normal, normal, multiply, normal;
+}
+
+:root[data-theme='dark'] .ct-sheet {
+    background-blend-mode: normal, normal, multiply, normal;
+}
+
+/* red margin line of a school notebook (wide screens only) */
+.ct-sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--page-margin) + 2.5rem);
+    width: 1px;
+    background: var(--ct-margin);
+    display: none;
+}
+
+@media (min-width: 64em) {
+    .ct-sheet::before {
+        display: block;
+    }
+}
+
+/* ----- hand-made details ----- */
+
+.ct-postmark {
+    position: absolute;
+    top: calc(var(--tear-h) + 14rem);
+    right: max(var(--page-margin), 3vw);
+    width: clamp(9rem, 15vw, 13rem);
+    color: var(--ct-decor);
+    opacity: 0.55;
+    rotate: -9deg;
+    mix-blend-mode: multiply;
+}
+
+:root[data-theme='dark'] .ct-postmark {
+    mix-blend-mode: screen;
+    opacity: 0.4;
+}
+
+.ct-ring {
+    position: absolute;
+    left: max(var(--page-margin), 5vw);
+    bottom: calc(var(--tear-h) + 3.5rem);
+    width: clamp(5rem, 9vw, 8rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 58%, rgb(120 78 30 / 0.2) 60%, rgb(120 78 30 / 0.1) 66%, transparent 70%);
+    box-shadow: inset 0 0 0 1px rgb(120 78 30 / 0.06);
+    mix-blend-mode: multiply;
+    rotate: 12deg;
+}
+
+:root[data-theme='dark'] .ct-ring {
+    opacity: 0.45;
+    mix-blend-mode: screen;
+}
+
+.ct-pencil {
+    position: absolute;
+    right: max(var(--page-margin), 3vw);
+    bottom: calc(var(--tear-h) + 4.5rem);
+    width: clamp(11rem, 22vw, 19rem);
+    rotate: -17deg;
+    filter: drop-shadow(0 8px 6px rgb(50 36 12 / 0.28));
+}
+
+@media (max-width: 47.99em) {
+    .ct-postmark {
+        top: calc(var(--tear-h) + 0.25rem);
+        width: 7.5rem;
+        opacity: 0.4;
+    }
+
+    .ct-pencil,
+    .ct-ring {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.contact-scene__inner {
+    position: relative;
+    z-index: 3;
+}
+
+.ct-head {
+    margin-bottom: var(--space-2);
+}
+
+.ct-head .section-head__index {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Headline: LET’S + the word slot
+   ========================================================================== */
+
+.ct-title {
+    --ct-fs: clamp(3.2rem, 20vw, 7.5rem);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.08em;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--ct-fs);
+    font-weight: var(--fw-light);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    white-space: nowrap;
+}
+
+@media (min-width: 40em) {
+    .ct-title {
+        --ct-fs: clamp(3.4rem, min(11vw, 17vh), 12rem);
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.24em;
+    }
+}
+
+.ct-title__let {
+    display: inline-block;
+}
+
+.ct-title__slot {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.14em;
+}
+
+/* the slot: a mask. Its size comes from the invisible ghost "Connect", never from the words. */
+.ct-rot {
+    position: relative;
+    display: inline-block;
+    font-weight: var(--fw-medium);
+    color: var(--color-accent);
+    clip-path: inset(-0.3em -0.08em -0.09em -0.08em);
+}
+
+.ct-rot__ghost {
+    visibility: hidden;
+}
+
+.ct-rot__word {
+    --fit: 1;
+    position: absolute;
+    left: 0;
+    /* keeps the baseline on LET’S’ baseline when a word is scaled down to fit */
+    bottom: calc((1 - var(--fit)) * 0.11em);
+    font-size: calc(var(--fit) * 1em);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.ct-rot__word.is-active {
+    visibility: visible;
+}
+
+.ct-rot__line {
+    display: block;
+    width: max-content;
+}
+
+.ct-rot__line .ct-char {
+    display: inline-block;
+    will-change: transform;
+}
+
+/* hand-drawn underline under the slot */
+.ct-rot__stroke {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0.13em;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.ct-rot__stroke path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+/* ==========================================================================
+   Body: text column beside the envelope (desktop), stacked on small screens
+   ========================================================================== */
+
+.ct-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: var(--space-3);
+}
+
+/* on small screens the column dissolves so the order is: text, envelope, copy link */
+.ct-copy-col {
+    display: contents;
+}
+
+.ct-lead {
+    order: 1;
+    max-width: 38rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ct-stage {
+    position: relative;
+    order: 2;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    margin-top: var(--space-3);
+    padding-top: var(--reserve);
+}
+
+.ct-aside {
+    display: none;
+}
+
+.ct-copy {
+    order: 3;
+}
+
+@media (min-width: 64em) {
+    .ct-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: end;
+        gap: var(--space-5);
+    }
+
+    .ct-copy-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+        justify-self: end;
+        max-width: 21rem;
+        padding-bottom: calc(var(--env-h) * 0.12);
+    }
+
+    .ct-lead {
+        max-width: none;
+        margin: 0;
+        font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+        text-align: left;
+    }
+
+    .ct-stage {
+        grid-column: 2;
+        margin-top: 0;
+    }
+
+    .ct-copy-col {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .ct-aside {
+        display: flex;
+        gap: 0.25rem;
+        align-items: flex-start;
+        margin-left: 0.5rem;
+        font-family: 'Caveat', 'Segoe Print', cursive;
+        font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.05;
+        color: var(--color-accent-text);
+        rotate: -4deg;
+    }
+
+    .ct-aside svg {
+        width: 4.2rem;
+        margin-top: 1.9rem;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .ct-aside path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+    }
+
+    .ct-copy {
+        margin-top: 0;
+        padding-left: 0;
+    }
+}
+
+/* ==========================================================================
+   Envelope
+   ========================================================================== */
+
+.ct-envelope {
+    position: relative;
+    width: var(--env-w);
+    aspect-ratio: 520 / 340;
+    perspective: 1600px;
+    transform-origin: 50% 80%;
+}
+
+.ct-envelope__shadow {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: -5%;
+    height: 11%;
+    background: radial-gradient(closest-side, rgb(40 24 4 / 0.42), transparent);
+    filter: blur(9px);
+}
+
+.ct-env__back,
+.ct-env__front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.ct-env__back {
+    z-index: 1;
+    clip-path: inset(0 round calc(var(--env-w) * 0.02));
+    filter: drop-shadow(0 10px 14px rgb(40 24 4 / 0.3));
+}
+
+.ct-env__front {
+    z-index: 3;
+    clip-path: inset(0 round calc(var(--env-w) * 0.02));
+}
+
+.ct-lining__bg {
+    fill: var(--env-lining);
+}
+
+.ct-lining__dot {
+    fill: var(--env-lining-dot);
+}
+
+.ct-fold {
+    stroke: var(--env-fold);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+}
+
+.ct-stitch {
+    stroke: var(--color-accent);
+    stroke-width: 1.6;
+    stroke-dasharray: 5 6;
+    stroke-linecap: round;
+    opacity: 0.7;
+}
+
+.ct-address {
+    font-family: 'Caveat', 'Segoe Print', cursive;
+    font-size: 34px;
+    font-weight: 700;
+    fill: var(--env-ink);
+}
+
+.ct-address--small {
+    font-size: 21px;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+/* ----- flap ----- */
+.ct-flap {
+    position: absolute;
+    z-index: 1; /* final state: open, behind the letter. While closed, JS lifts it above the front. */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 60.6%;
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+    transform: rotateX(138deg);
+    /* no filter here: a filter would flatten the 3D flap and break the backface hiding */
+}
+
+.ct-flap__face {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    filter: drop-shadow(0 5px 6px rgb(40 24 4 / 0.22));
+}
+
+/* same shape as the outside, turned to face the other way (the hinge is the top edge, so no vertical flip) */
+.ct-flap__face--in {
+    transform: rotateY(180deg);
+}
+
+.ct-flap__face svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.ct-flap__paper {
+    fill: var(--env-paper);
+}
+
+/* wax seal */
+.ct-seal {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    display: grid;
+    place-items: center;
+    width: calc(var(--env-w) * 0.13);
+    min-width: 2.6rem;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    rotate: -8deg;
+    border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+    background: radial-gradient(circle at 35% 30%, #f48a64, #e4572e 45%, #b8401d);
+    box-shadow:
+            inset 0 -3px 5px rgb(110 30 8 / 0.5),
+            inset 0 2px 3px rgb(255 190 160 / 0.5),
+            0 4px 8px rgb(60 20 4 / 0.4);
+}
+
+.ct-seal::before {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    border: 1.5px solid rgb(120 36 10 / 0.45);
+}
+
+.ct-seal span {
+    font-family: 'Permanent Marker', 'Caveat', cursive;
+    font-size: calc(var(--env-w) * 0.05);
+    line-height: 1;
+    color: rgb(110 30 8 / 0.85);
+    text-shadow: 0 1px 0 rgb(255 190 160 / 0.45);
+}
+
+/* ----- washi tape on the bottom corners ----- */
+.ct-tape {
+    position: absolute;
+    z-index: 5;
+    width: calc(var(--env-w) * 0.2);
+    height: calc(var(--env-w) * 0.065);
+    background:
+            repeating-linear-gradient(135deg, rgb(255 255 255 / 0.28) 0 5px, transparent 5px 10px),
+            rgb(228 87 46 / 0.5);
+    box-shadow: 0 1px 2px rgb(60 30 10 / 0.18);
+    mix-blend-mode: multiply;
+    clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 50%, 100% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%, 3% 50%);
+}
+
+.ct-tape--l {
+    left: -5%;
+    bottom: 8%;
+    rotate: 40deg;
+}
+
+.ct-tape--r {
+    right: -5%;
+    bottom: 8%;
+    rotate: -40deg;
+}
+
+:root[data-theme='dark'] .ct-tape {
+    mix-blend-mode: normal;
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   Letter
+   ========================================================================== */
+
+.ct-letter-clip {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: calc(var(--reserve) * -1);
+    bottom: 0;
+    pointer-events: none;
+}
+
+.ct-letter {
+    position: absolute;
+    left: 6%;
+    width: 88%;
+    top: calc(var(--reserve) + var(--letter-top));
+    padding: calc(var(--env-w) * 0.05) calc(var(--env-w) * 0.06) calc(var(--env-w) * 0.07) calc(var(--env-w) * 0.085);
+    color: var(--letter-ink);
+    background:
+            repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--env-w) * 0.0475 - 1px), var(--letter-rule) calc(var(--env-w) * 0.0475 - 1px), var(--letter-rule) calc(var(--env-w) * 0.0475)),
+            url('/images/desk/paper.jpg') 0 0 / 420px,
+            var(--letter-paper);
+    background-position: 0 calc(var(--env-w) * 0.07), 0 0, 0 0;
+    background-blend-mode: normal, multiply, normal;
+    border-radius: 3px 3px 2px 2px;
+    box-shadow:
+            0 1px 0 rgb(255 255 255 / 0.7) inset,
+            0 8px 18px -8px rgb(40 24 4 / 0.45);
+    rotate: 0.6deg;
+    transform-origin: 50% 100%;
+    pointer-events: auto;
+}
+
+/* the margin line of the letter */
+.ct-letter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--env-w) * 0.055);
+    width: 1px;
+    background: var(--ct-margin);
+}
+
+.ct-letter__hello {
+    font-family: 'Caveat', 'Segoe Print', cursive;
+    font-size: max(1.9rem, calc(var(--env-w) * 0.085));
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-accent-text);
+    rotate: -1.5deg;
+    transform-origin: left center;
+}
+
+:root[data-theme='dark'] .ct-letter__hello {
+    color: #b93a14;
+}
+
+.ct-letter__text {
+    max-width: none;
+    margin-top: calc(var(--env-w) * 0.018);
+    font-family: 'Caveat', 'Segoe Print', cursive;
+    font-size: max(1.2rem, calc(var(--env-w) * 0.05));
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* ----- stamps ----- */
+.ct-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--env-w) * 0.035) calc(var(--env-w) * 0.04);
+    margin-top: calc(var(--env-w) * 0.04);
+    list-style: none;
+}
+
+.stamp {
+    --stamp-w: max(3.25rem, calc(var(--env-w) * 0.13));
+    --stamp-bg: var(--color-accent);
+    --stamp-fg: #fff7ea;
+    --tilt: -4deg;
+
+    position: relative;
+    display: block;
+    width: var(--stamp-w);
+    aspect-ratio: 4 / 5;
+    color: var(--stamp-fg);
+    rotate: var(--tilt);
+    filter: drop-shadow(0 3px 3px rgb(40 24 4 / 0.3));
+    transition:
+            rotate var(--dur-base) var(--ease-out),
+            translate var(--dur-base) var(--ease-out),
+            scale var(--dur-base) var(--ease-out),
+            filter var(--dur-base) var(--ease-out);
+}
+
+li:nth-child(2) > .stamp {
+    --tilt: 3deg;
+}
+
+li:nth-child(3) > .stamp {
+    --tilt: -2deg;
+}
+
+li:nth-child(4) > .stamp {
+    --tilt: 4.5deg;
+}
+
+li:nth-child(5) > .stamp {
+    --tilt: -3.5deg;
+}
+
+.stamp--email {
+    --stamp-bg: #e4572e;
+}
+
+.stamp--linkedin {
+    --stamp-bg: #1d4aa8;
+}
+
+.stamp--github {
+    --stamp-bg: #24211c;
+}
+
+.stamp--resume {
+    --stamp-bg: #f4ead2;
+    --stamp-fg: #24211c;
+}
+
+.stamp--phone {
+    --stamp-bg: #2f7a5c;
+}
+
+/* the paper of the stamp, with perforated edges */
+.stamp__paper {
+    --d: 9px;
+    --r: 2.6px;
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--stamp-bg);
+    -webkit-mask:
+            radial-gradient(circle var(--r) at 50% 0, #0000 97%, #000) 50% 0 / var(--d) 100% repeat-x,
+            radial-gradient(circle var(--r) at 50% 100%, #0000 97%, #000) 50% 100% / var(--d) 100% repeat-x,
+            radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) 0 50% / 100% var(--d) repeat-y,
+            radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) 100% 50% / 100% var(--d) repeat-y;
+    -webkit-mask-composite: source-in;
+    mask:
+            radial-gradient(circle var(--r) at 50% 0, #0000 97%, #000) 50% 0 / var(--d) 100% repeat-x,
+            radial-gradient(circle var(--r) at 50% 100%, #0000 97%, #000) 50% 100% / var(--d) 100% repeat-x,
+            radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) 0 50% / 100% var(--d) repeat-y,
+            radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) 100% 50% / 100% var(--d) repeat-y;
+    mask-composite: intersect;
+}
+
+/* the printed frame inside the stamp */
+.stamp__paper::before {
+    content: '';
+    position: absolute;
+    inset: 10%;
+    border: 1.5px solid currentColor;
+    opacity: 0.45;
+}
+
+.stamp__paper svg {
+    width: 46%;
+    height: auto;
+}
+
+/* ink underline that is drawn on hover / focus */
+.stamp::after {
+    content: '';
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: -0.55rem;
+    height: 0.4rem;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-base) var(--ease-out);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5C20 1.5 38 9 60 4.2S100 7 118 3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5C20 1.5 38 9 60 4.2S100 7 118 3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+@media (hover: hover) {
+    .stamp:hover {
+        rotate: 0deg;
+        translate: 0 -0.4rem;
+        scale: 1.08;
+        filter: drop-shadow(0 9px 7px rgb(40 24 4 / 0.34));
+    }
+
+    .stamp:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+/* keyboard focus: a dark ring + a vermilion halo, visible on cream paper in both themes */
+.stamp:focus-visible {
+    outline: 3px solid #121214;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px var(--color-accent);
+    rotate: 0deg;
+    translate: 0 -0.4rem;
+    scale: 1.08;
+}
+
+.stamp:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.stamp.is-disabled {
+    opacity: 0.45;
+    filter: grayscale(1);
+    pointer-events: none;
+}
+
+/* the postscript doubles as the name caption while a stamp is hovered */
+.ct-letter__ps {
+    max-width: none;
+    min-height: 2.5em;
+    margin-top: calc(var(--env-w) * 0.03);
+    font-family: 'Caveat', 'Segoe Print', cursive;
+    font-size: max(1.12rem, calc(var(--env-w) * 0.045));
+    font-weight: 500;
+    line-height: 1.2;
+    color: color-mix(in srgb, var(--letter-ink) 80%, transparent);
+}
+
+.ct-letter__ps.is-name {
+    font-weight: 700;
+    color: var(--color-accent-text);
+}
+
+:root[data-theme='dark'] .ct-letter__ps.is-name {
+    color: #b93a14;
+}
+
+/* ----- copy-email link under the envelope ----- */
+.ct-copy {
+    margin-top: var(--space-5);
+    padding: 0.5rem 0.25rem;
+    font-family: 'Caveat', 'Segoe Print', cursive;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.ct-copy:hover {
+    color: var(--color-accent-text);
+}
+
+/* The page edge below replaces the footer's top hairline */
+main:has(.contact-scene) + .site-footer {
+    border-top-color: transparent;
+}
+
+/* ==========================================================================
+   Tablet and phone
+   ========================================================================== */
+
+@media (max-width: 63.99em) {
+    .contact-scene {
+        --env-w: clamp(19rem, 56vw, 30rem);
+    }
+}
+
+@media (max-width: 47.99em) {
+    .contact-scene {
+        --env-w: min(21rem, 86vw);
+        --letter-top: calc(var(--env-w) * -0.7);
+        --reserve: calc(var(--env-w) * 0.74);
+    }
+
+    .ct-lead {
+        margin-top: var(--space-4);
+    }
+
+    /* four stamps in one row, each still a comfortable touch target (about 49 x 61 px) */
+    .ct-stamps {
+        flex-wrap: nowrap;
+        gap: 0.45rem;
+    }
+
+    .stamp {
+        --stamp-w: 3.05rem;
+    }
+}
+
+/* ==========================================================================
+   Reduced motion: the finished scene, no movement
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .stamp,
+    .stamp::after,
+    .ct-copy {
+        transition: none;
+    }
+
+    .stamp:hover,
+    .stamp:focus-visible {
+        translate: 0 0;
+        scale: 1;
+    }
+}
