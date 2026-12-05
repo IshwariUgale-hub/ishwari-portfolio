@@ -328,40 +328,6 @@ export function initAnimations() {
                     );
                 }
             });
-
-            // Contact lead & rows
-            const contactLead = document.querySelector('.contact__lead');
-            if (contactLead) {
-                gsap.from(contactLead, {
-                    y: 18,
-                    opacity: 0,
-                    duration: 0.7,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: contactLead,
-                        start: 'top 86%',
-                        once: true,
-                    },
-                });
-            }
-
-            const contactRows = document.querySelectorAll('.contact-row');
-            if (contactRows.length) {
-                gsap.from(contactRows, {
-                    y: 16,
-                    opacity: 0,
-                    duration: 0.6,
-                    stagger: 0.07,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: '.contact-list',
-                        start: 'top 86%',
-                        once: true,
-                    },
-                });
-            }
         });
 
         ScrollTrigger.refresh();
