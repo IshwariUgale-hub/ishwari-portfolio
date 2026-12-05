@@ -539,3 +539,8 @@
         display: none !important;
     }
 }
+
+/* Shift the left-side hero words slightly right */
+.hero__line--shift {
+    transform: translateX(45px);
+}
