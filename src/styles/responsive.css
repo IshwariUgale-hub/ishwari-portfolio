@@ -92,15 +92,6 @@ body {
         font-size: clamp(1.65rem, 7vw, 2.5rem);
     }
 
-    .contact__lead {
-        margin-bottom: var(--space-5);
-    }
-
-    .contact-row {
-        padding: var(--space-3) var(--space-2);
-        margin-inline: calc(var(--space-2) * -1);
-    }
-
     .site-footer__inner {
         padding-bottom: calc(var(--space-7) + var(--space-2) + env(safe-area-inset-bottom, 0px));
     }
