@@ -918,62 +918,6 @@
 }
 
 /* ==========================================================================
-   Contact
-   ========================================================================== */
-
-.contact__lead {
-    margin-bottom: var(--space-7);
-}
-
-.contact-list {
-    width: 100%;
-    max-width: 60rem;
-    margin-left: auto;
-    border-top: var(--hairline) solid var(--color-hairline);
-}
-
-.contact-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-        'label label'
-        'value action';
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    padding: var(--space-4) var(--space-3);
-    margin-inline: calc(var(--space-3) * -1);
-    border-bottom: var(--hairline) solid var(--color-hairline);
-    border-radius: 8px;
-    transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-.contact-row:hover {
-    background-color: var(--color-ink-soft);
-}
-
-.contact-row__label {
-    grid-area: label;
-}
-
-.contact-row__value {
-    grid-area: value;
-    font-size: clamp(1.05rem, 2vw, 1.5rem);
-    font-weight: var(--fw-light);
-    overflow-wrap: anywhere;
-}
-
-.contact-row>.pill {
-    grid-area: action;
-}
-
-@media (min-width: 48em) {
-    .contact-row {
-        grid-template-columns: 8rem 1fr auto;
-        grid-template-areas: 'label value action';
-    }
-}
-
-/* ==========================================================================
    Footer
    ========================================================================== */
 
