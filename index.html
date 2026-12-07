@@ -728,7 +728,7 @@
     </section>
 
     <!-- ===================== WORK ===================== -->
-    <!-- Everything inside the list (rows, tabs, counts, reserved slots) is drawn by projects.js from
+    <!-- Everything inside the stage (project panels, the project bar, the counter) is drawn by projects.js from
          src/js/projects-data.js. To add a project, edit that file, not this one. -->
     <section class="section work" id="work" data-work data-nav-section="work" aria-labelledby="work-title">
         <div class="wrap">
@@ -741,25 +741,26 @@
                 <p class="label work__eyebrow muted">Selected work</p>
                 <p class="lead work__intro muted">Selected experiments, products and ideas I’ve been building.</p>
             </div>
-
-            <!-- Category tabs + the project in view + scroll line. Sticks under the header while the list scrolls. -->
-            <div class="work-bar" data-work-bar>
-                <div class="work-bar__inner">
-                    <div class="work-tabs" role="tablist" aria-label="Project categories" data-work-tabs></div>
-                    <p class="work-bar__now label" aria-hidden="true">
-                        <span data-work-now-num>01</span><span class="work-bar__slash">/</span><span data-work-now-total>02</span>
-                        <span class="work-bar__title" data-work-now-title></span>
-                    </p>
-                </div>
-                <span class="work-bar__line" aria-hidden="true"></span>
-            </div>
-
-            <div class="work-panel" id="work-panel" role="tabpanel" aria-labelledby="work-tab-all">
-                <ol class="work-list" id="work-list" role="list"></ol>
-            </div>
-
-            <p class="visually-hidden" role="status" aria-live="polite" data-work-status></p>
         </div>
+
+        <!-- On wide screens this stage is pinned while the projects slide sideways (work-scene.js).
+             The project bar is a sibling of the track, so it never moves with the projects. -->
+        <div class="work-stage" data-work-stage>
+            <div class="work-hud label" aria-hidden="true">
+                <span class="work-hud__line"></span>
+                <span class="work-hud__title">Selected work</span>
+                <span class="work-hud__count"><span data-work-now-num>01</span> / <span data-work-total>01</span></span>
+                <span class="work-hud__now" data-work-now-title></span>
+            </div>
+
+            <div class="work-viewport" data-work-viewport>
+                <ol class="work-track" id="work-list" role="list"></ol>
+            </div>
+
+            <nav class="work-nav" aria-label="Projects" data-work-nav></nav>
+        </div>
+
+        <p class="visually-hidden" role="status" aria-live="polite" data-work-status></p>
     </section>
 
     <!-- ===================== CONTACT ===================== -->
