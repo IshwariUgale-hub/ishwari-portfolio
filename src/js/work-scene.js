@@ -1,232 +1,372 @@
-/* work-scene.js — the motion of the Work section. projects.js draws the rows; this file animates them.
+/* work-scene.js — the motion of the Work section. projects.js draws the panels; this file moves them.
 
-   - Heading, intro and the category bar come in as the section is reached.
-   - Each project row: the number and category slide in from their side, the title rises out of a mask, the
-     text and tags follow, and the preview is revealed by a wipe with a slow settle. Odd and even rows use
-     opposite directions, matching the alternating layout.
-   - The sticky bar shows "01 / 02" and the project in view, and a thin line fills as you move through the list.
-   - Switching category: the rows fade out, are replaced, and come back in.
+   TWO MODES (chosen by a media query, and rebuilt if the window crosses it):
 
-   Everything is time-based and tied to ScrollTrigger with "play, then reverse when scrolling back up".
-   Nothing is pinned and the scroll is never locked.
+   HORIZONTAL   wide screens (64em+, 34em+ tall) with normal motion, and more than one project.
+                The stage is pinned and vertical scrolling drives a sideways track: the current project
+                slides left, the next one slides in from the right. The distance is measured from the real
+                track (number of projects × viewport width), so adding a project needs no change here.
+                The project bar lives OUTSIDE the track and is never transformed, so it cannot drift or
+                overlap. When the last project has been reached the pin releases and the page scrolls on.
+                Nothing is added after the last project: no blank slide, no placeholder, no extra scroll.
 
-   The CSS (work.css) already describes the FINAL state, so with prefers-reduced-motion (or no JavaScript) the
-   section simply appears as it is. Only the scroll indicator (counter and line) still follows the scroll,
-   because it is information, not decoration.
+   STACKED      phones, tablets, short windows and "reduce motion": ordinary vertical scrolling, one project
+                after another. The bar becomes a row of buttons that scroll to a project; the highlighted
+                one follows what is in view.
 
-   Lifecycle: the heading and the rows each live in their own gsap.context(). The rows' context is rebuilt after
-   every render and everything is reverted by destroy(), so initWorkScene() can run again without leaving
-   duplicate ScrollTriggers behind. */
+   Lifecycle: every ScrollTrigger and tween of a mode is created inside one gsap.context(), which is
+   reverted when the mode ends or when initWorkScene() runs again, so nothing is duplicated or leaked.
+
+   The rest of the app talks to this file through getWorkScene():
+     getIndex()  scrollYFor(i)  jumpTo(i)  goTo(i)  getStageRect(i) */
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-let active = null;
-const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const HORIZONTAL_QUERY = '(min-width: 64em) and (min-height: 34em) and (prefers-reduced-motion: no-preference)';
+const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
+const HEADER_OFFSET = 88; // px of fixed site header to keep clear when a project is scrolled into view
 
-/* Staggered reveal of several elements inside one timeline.
-   Each element gets its own fromTo(), offset in time. A single-target fromTo() applies its start state straight
-   away (so nothing flashes at its final position before the trigger) and reverses correctly when scrolling back
-   up. A stagger on a multi-target tween does neither: only the first target gets its start state in time. */
-function reveal(tl, targets, from, to, position) {
-    if (!targets || !targets.length) return;
-    const { stagger = 0, ...vars } = to;
-    Array.from(targets).forEach((target, i) => {
-        tl.fromTo(target, from, vars, position + i * stagger);
-    });
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const pad = (n) => String(n).padStart(2, '0');
+
+let active = null;
+
+export function getWorkScene() {
+    return active;
 }
 
 export function initWorkScene() {
     if (active) active.destroy();
 
     const root = document.querySelector('[data-work]');
-    const list = document.getElementById('work-list');
-    if (!root || !list) return null;
+    const track = document.getElementById('work-list');
+    const stage = root?.querySelector('[data-work-stage]');
+    const viewport = root?.querySelector('[data-work-viewport]');
+    const nav = root?.querySelector('[data-work-nav]');
+    if (!root || root.hidden || !track || !stage || !viewport) return null;
 
-    const bar = root.querySelector('[data-work-bar]');
-    const nowNum = root.querySelector('[data-work-now-num]');
-    const nowTitle = root.querySelector('[data-work-now-title]');
+    const panels = [...track.querySelectorAll('.panel')];
+    const count = panels.length;
+    if (!count) return null;
 
+    const navList = nav?.querySelector('.work-nav__list');
+    const buttons = [...(nav?.querySelectorAll('.work-nav__item') || [])];
+    const status = root.querySelector('[data-work-status]');
+    const nums = root.querySelectorAll('[data-work-now-num]');
+    const titles = root.querySelectorAll('[data-work-now-title]');
+    const ease3 = gsap.parseEase('power3.out');
+
+    const titleOf = (i) => panels[i].querySelector('.project__title-inner')?.textContent || '';
+
+    let current = -1;
+    let mode = null; // { kind, destroy, scrollYFor, jumpTo, paint }
     let headContext = null;
-    let rowsContext = null;
-    let spyContext = null;
+    let announceTimer = 0;
 
-    /* ----- section heading, intro, category bar ----- */
+    /* ----- the project bar: names, counter and the sliding line ----- */
+
+    function moveInk() {
+        const button = buttons[current];
+        if (!button || !navList) return;
+        const cell = button.parentElement;
+        navList.style.setProperty('--ink-x', `${cell.offsetLeft}px`);
+        navList.style.setProperty('--ink-w', `${cell.offsetWidth}px`);
+    }
+
+    function setActive(index) {
+        if (index === current || index < 0 || index >= count) return;
+        current = index;
+
+        buttons.forEach((button, i) => {
+            if (i === index) button.setAttribute('aria-current', 'true');
+            else button.removeAttribute('aria-current');
+        });
+        nums.forEach((node) => (node.textContent = pad(index + 1)));
+        titles.forEach((node) => (node.textContent = titleOf(index)));
+        moveInk();
+
+        // keep the active name visible when the bar scrolls sideways (many projects, small screens)
+        if (nav && nav.scrollWidth > nav.clientWidth + 1) {
+            const cell = buttons[index].parentElement;
+            nav.scrollTo({ left: cell.offsetLeft - (nav.clientWidth - cell.offsetWidth) / 2, behavior: 'smooth' });
+        }
+
+        window.clearTimeout(announceTimer);
+        announceTimer = window.setTimeout(() => {
+            if (status) status.textContent = `Project ${index + 1} of ${count}: ${titleOf(index)}.`;
+        }, 500);
+    }
+
+    function goTo(index) {
+        const i = clamp(index, 0, count - 1);
+        const y = mode ? mode.scrollYFor(i) : null;
+        if (y !== null) window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    buttons.forEach((button) => button.addEventListener('click', () => goTo(Number(button.dataset.index))));
+
+    const inkObserver = typeof ResizeObserver === 'function' && navList ? new ResizeObserver(moveInk) : null;
+    inkObserver?.observe(navList);
+
+    /* ----- heading and intro come in once ----- */
+
     function buildHead() {
         headContext?.revert();
         headContext = null;
-        if (!motionQuery.matches) return;
+        if (!window.matchMedia(MOTION_QUERY).matches) return;
 
         headContext = gsap.context(() => {
             const titleInner = root.querySelector('.work__title-inner');
             const intro = root.querySelectorAll('.work__eyebrow, .work__intro');
-            const tabs = root.querySelectorAll('.work-tab');
-
             const tl = gsap.timeline({
                 defaults: { ease: 'power3.out' },
                 scrollTrigger: { trigger: root.querySelector('.work__head'), start: 'top 85%', toggleActions: 'play none none reverse' },
             });
-
             if (titleInner) tl.fromTo(titleInner, { yPercent: 108 }, { yPercent: 0, duration: 1 }, 0);
-            reveal(tl, intro, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 }, 0.2);
-            reveal(tl, tabs, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, 0.45);
-            if (bar) tl.fromTo(bar, { '--bar-line': 0 }, { '--bar-line': 1, duration: 0.9, ease: 'power2.inOut' }, 0.5);
+            intro.forEach((node, i) => tl.fromTo(node, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7 }, 0.2 + i * 0.12));
         }, root);
     }
 
-    /* ----- one timeline per row ----- */
-    function buildRows() {
-        rowsContext?.revert();
-        rowsContext = null;
-        if (!motionQuery.matches) return;
+    /* ======================================================================
+       HORIZONTAL MODE
+       ====================================================================== */
 
-        rowsContext = gsap.context(() => {
-            const rows = list.querySelectorAll('.work-list__item');
+    function enterHorizontal() {
+        root.classList.add('work--horizontal');
 
-            rows.forEach((row, index) => {
-                const fromLeft = index % 2 === 0; // text sits on the left in even positions (first row = 0)
-                const side = fromLeft ? -1 : 1;
-                const q = (selector) => row.querySelectorAll(selector);
+        const parts = panels.map((panel) => ({
+            text: panel.querySelector('[data-part="text"]'),
+            title: panel.querySelector('[data-part="title"]'),
+            rv: [...panel.querySelectorAll('[data-rv]')],
+            media: panel.querySelector('[data-part="media"]'),
+            stage: panel.querySelector('[data-part="stage"]'),
+            art: panel.querySelector('.stage__art'),
+            glow: panel.querySelector('.stage__glow'),
+        }));
 
-                const tl = gsap.timeline({
-                    defaults: { ease: 'power3.out' },
-                    scrollTrigger: { trigger: row, start: 'top 80%', toggleActions: 'play none none reverse' },
+        let holdSnap = false; // true for a moment after jumpTo(), so the snap cannot pull the restored page elsewhere
+        const intro = { v: 0 }; // the first project introduces itself when the stage arrives
+        let trigger = null;
+        let tween = null;
+        let io = null;
+        const cleanups = [];
+
+        const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+        /* The whole sequence is driven by one number: pos = how many panels the track has travelled.
+           Everything else (fade, stagger, parallax, clip reveal) is a pure function of pos, so it plays
+           forwards and backwards and can never get out of step. */
+        function paint() {
+            const w = viewport.clientWidth || 1;
+            const pos = -Number(gsap.getProperty(track, 'x')) / w;
+
+            parts.forEach((part, i) => {
+                const o = i - pos; // > 0: still to come from the right.  < 0: already leaving to the left
+                if (Math.abs(o) > 1.6) return;
+
+                let arrive = o > 0 ? clamp(1 - o * 1.15) : 1;
+                if (i === 0) arrive = Math.min(arrive, intro.v);
+                const leave = o < 0 ? clamp(1 + o * 1.25) : 1;
+
+                part.rv.forEach((node, k) => {
+                    const a = clamp(arrive * 1.6 - k * 0.08);
+                    gsap.set(node, { opacity: a * leave, y: (1 - a) * 28 });
                 });
+                if (part.title) gsap.set(part.title, { yPercent: (1 - ease3(clamp(arrive * 1.5))) * 108 });
+                if (part.text) gsap.set(part.text, { x: -o * 60, opacity: leave });
 
-                reveal(tl, q('[data-rv="meta"]'), { opacity: 0, x: side * 18 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.08 }, 0);
-                reveal(tl, q('[data-rv="title"]'), { yPercent: 108 }, { yPercent: 0, duration: 0.95 }, 0.08);
-                reveal(tl, q('[data-rv="body"]'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, 0.3);
-                reveal(tl, q('[data-rv="tag"]'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04 }, 0.42);
-                reveal(tl, q('[data-rv="fact"]'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07 }, 0.5);
-                reveal(tl, q('[data-rv="action"]'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, 0.62);
-
-                // The preview is revealed by a wipe that starts on the text's side, while the picture settles inward
-                const media = q('[data-rv="media"]');
-                const stage = row.querySelector('.stage, .slot-frame');
-                const art = row.querySelector('[data-rv="art"]');
-                const wipe = fromLeft ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)';
-                if (stage) {
-                    tl.fromTo(stage, { clipPath: wipe }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.15, ease: 'power3.inOut' }, 0.05);
-                } else if (media.length) {
-                    reveal(tl, media, { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.1);
-                }
-                if (art) tl.fromTo(art, { scale: 1.14 }, { scale: 1, duration: 1.5, ease: 'power3.out' }, 0.05);
-                const tapes = q('.tape');
-                reveal(tl, tapes, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.12, ease: 'back.out(2)' }, 0.9);
+                const m = ease3(clamp(arrive * 1.25));
+                if (part.media) gsap.set(part.media, { x: o * 90, opacity: leave });
+                if (part.stage) gsap.set(part.stage, { clipPath: `inset(0% 0% 0% ${((1 - m) * 60).toFixed(2)}%)` });
+                if (part.art) gsap.set(part.art, { scale: 1 + (1 - m) * 0.12 });
             });
-        }, list);
-    }
 
-    /* ----- scroll indicator: which project is in view, and how far through the list ----- */
-    function buildSpy() {
-        spyContext?.revert();
-        spyContext = null;
+            setActive(clamp(Math.round(pos), 0, count - 1));
+        }
 
-        const projects = [...list.querySelectorAll('.project:not(.project--slot)')];
-        if (!projects.length || !bar) return;
+        const ctx = gsap.context(() => {
+            tween = gsap.to(track, { x: () => -distance(), ease: 'none', onUpdate: paint });
 
-        const pad = (n) => String(n).padStart(2, '0');
-        const setNow = (index) => {
-            if (nowNum) nowNum.textContent = pad(index + 1);
-            if (nowTitle) nowTitle.textContent = projects[index].dataset.title || '';
+            trigger = ScrollTrigger.create({
+                trigger: stage,
+                start: 'top top',
+                end: () => `+=${distance()}`,
+                pin: true,
+                pinSpacing: true,
+                anticipatePin: 1,
+                scrub: 0.6,
+                animation: tween,
+                invalidateOnRefresh: true,
+                snap: { snapTo: (value) => (holdSnap ? value : Math.round(value * (count - 1)) / (count - 1)), duration: { min: 0.2, max: 0.6 }, delay: 0.12, ease: 'power2.inOut' },
+                onRefresh: paint,
+            });
+
+            // first project: reveal once, when the stage first comes into view (also right after a refresh mid-page)
+            io = new IntersectionObserver(
+                (entries) => {
+                    if (!entries.some((entry) => entry.isIntersecting)) return;
+                    io.disconnect();
+                    gsap.to(intro, { v: 1, duration: 1.3, ease: 'none', onUpdate: paint });
+                },
+                { rootMargin: '0px 0px -15% 0px' }
+            );
+            io.observe(stage);
+        }, root);
+
+        /* the picture answers the cursor a little (mouse only) */
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            parts.forEach((part) => {
+                if (!part.stage || !part.art) return;
+                const link = part.stage.parentElement;
+                const artX = gsap.quickTo(part.art, 'x', { duration: 0.7, ease: 'power3.out' });
+                const artY = gsap.quickTo(part.art, 'y', { duration: 0.7, ease: 'power3.out' });
+                const glowX = part.glow ? gsap.quickTo(part.glow, 'x', { duration: 1.1, ease: 'power3.out' }) : null;
+                const glowY = part.glow ? gsap.quickTo(part.glow, 'y', { duration: 1.1, ease: 'power3.out' }) : null;
+                const move = (event) => {
+                    const r = link.getBoundingClientRect();
+                    const dx = (event.clientX - r.left) / r.width - 0.5;
+                    const dy = (event.clientY - r.top) / r.height - 0.5;
+                    artX(dx * -16);
+                    artY(dy * -12);
+                    glowX?.(dx * 40);
+                    glowY?.(dy * 30);
+                };
+                const rest = () => {
+                    artX(0);
+                    artY(0);
+                    glowX?.(0);
+                    glowY?.(0);
+                };
+                link.addEventListener('pointermove', move);
+                link.addEventListener('pointerleave', rest);
+                cleanups.push(() => {
+                    link.removeEventListener('pointermove', move);
+                    link.removeEventListener('pointerleave', rest);
+                });
+            });
+        }
+
+        paint();
+        current = -1;
+        setActive(0);
+
+        const scrollYFor = (i) => trigger.start + (i / (count - 1)) * (trigger.end - trigger.start);
+
+        return {
+            kind: 'horizontal',
+            scrollYFor,
+            jumpTo(i) {
+                holdSnap = true;
+                window.setTimeout(() => (holdSnap = false), 900);
+                window.scrollTo({ top: scrollYFor(i), behavior: 'instant' });
+                intro.v = 1;
+                tween.progress(i / (count - 1));
+                trigger.update();
+                paint();
+                setActive(i);
+            },
+            destroy() {
+                io?.disconnect();
+                cleanups.forEach((fn) => fn());
+                ctx.revert();
+                const all = [track, ...parts.flatMap((p) => [p.text, p.title, p.media, p.stage, p.art, p.glow, ...p.rv])].filter(Boolean);
+                gsap.set(all, { clearProps: 'all' });
+                root.classList.remove('work--horizontal');
+            },
         };
+    }
 
-        // The project "in view" is the last one whose top has passed 58% of the screen. Working it out from the
-        // scroll position (not from enter/leave events) keeps it right even after a jump with the scrollbar or a link.
-        let shown = -1;
-        const update = () => {
-            const line = window.innerHeight * 0.58;
-            let index = 0;
-            projects.forEach((project, i) => {
-                if (project.getBoundingClientRect().top <= line) index = i;
-            });
-            if (index !== shown) {
-                shown = index;
-                setNow(index);
-            }
+    /* ======================================================================
+       STACKED MODE
+       ====================================================================== */
+
+    function enterStacked() {
+        root.classList.remove('work--horizontal');
+        let io = null;
+
+        if (typeof IntersectionObserver === 'function') {
+            io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) setActive(panels.indexOf(entry.target));
+                    });
+                },
+                { rootMargin: '-40% 0px -50% 0px' }
+            );
+            panels.forEach((panel) => io.observe(panel));
+        }
+
+        current = -1;
+        setActive(0);
+
+        const scrollYFor = (i) => panels[i].getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+
+        return {
+            kind: 'stacked',
+            scrollYFor,
+            jumpTo(i) {
+                window.scrollTo({ top: scrollYFor(i), behavior: 'instant' });
+                setActive(i);
+            },
+            destroy() {
+                io?.disconnect();
+            },
         };
-
-        spyContext = gsap.context(() => {
-            ScrollTrigger.create({
-                trigger: list,
-                start: 'top bottom',
-                end: 'bottom top',
-                onUpdate: update,
-                onRefresh: update,
-            });
-
-            const progress = (self) => bar.style.setProperty('--progress', self.progress.toFixed(4));
-            ScrollTrigger.create({
-                trigger: list,
-                start: 'top 65%',
-                end: 'bottom 55%',
-                onUpdate: progress,
-                onRefresh: progress,
-            });
-        }, list);
     }
 
-    /* ----- category switch: rows leave, projects.js swaps them, 'work:rendered' brings the new ones in ----- */
-    function onLeave(event) {
-        if (!motionQuery.matches) return; // projects.js proceeds straight away
-        const rows = list.querySelectorAll('.work-list__item');
-        if (!rows.length) return;
+    /* ----- choose the mode, and choose again when the window changes ----- */
 
-        event.preventDefault();
-        rowsContext?.revert(); // stop the old scroll animations before the rows are removed
-        rowsContext = null;
-        gsap.to(rows, {
-            opacity: 0,
-            y: -14,
-            duration: 0.32,
-            stagger: 0.06,
-            ease: 'power2.in',
-            overwrite: true,
-            onComplete: event.detail.proceed,
-        });
-    }
+    const query = window.matchMedia(HORIZONTAL_QUERY);
 
-    function onRendered() {
-        buildRows();
-        buildSpy();
+    function build() {
+        mode?.destroy();
+        mode = count > 1 && query.matches ? enterHorizontal() : enterStacked();
         ScrollTrigger.refresh();
     }
 
-    root.addEventListener('work:leave', onLeave);
-    root.addEventListener('work:rendered', onRendered);
+    const onQueryChange = () => build();
+    query.addEventListener('change', onQueryChange);
 
-    const onMotionChange = () => {
-        buildHead();
-        buildRows();
-        ScrollTrigger.refresh();
-    };
-    motionQuery.addEventListener('change', onMotionChange);
+    const motion = window.matchMedia(MOTION_QUERY);
+    const onMotionChange = () => buildHead();
+    motion.addEventListener('change', onMotionChange);
 
-    // Web fonts change the text sizes once they arrive, so every position is measured again
-    const onFontsReady = () => {
+    // Web fonts change text sizes when they arrive, so every position is measured again
+    document.fonts?.ready.then(() => {
         if (active === handle) ScrollTrigger.refresh();
-    };
-    document.fonts?.ready.then(onFontsReady);
+    });
 
-    // First paint: the rows are already in the page (projects.js ran first)
     buildHead();
-    buildRows();
-    buildSpy();
+    build();
 
-    function destroy() {
-        root.removeEventListener('work:leave', onLeave);
-        root.removeEventListener('work:rendered', onRendered);
-        motionQuery.removeEventListener('change', onMotionChange);
-        headContext?.revert();
-        rowsContext?.revert();
-        spyContext?.revert();
-        gsap.killTweensOf(list.querySelectorAll('.work-list__item'));
-        active = null;
-    }
+    const handle = {
+        isHorizontal: () => mode?.kind === 'horizontal',
+        getIndex: () => Math.max(0, current),
+        scrollYFor: (i) => mode.scrollYFor(clamp(i, 0, count - 1)),
+        jumpTo: (i) => mode.jumpTo(clamp(i, 0, count - 1)),
+        goTo,
+        /* where the project's picture is on screen right now (for the page transition), or null */
+        getStageRect(i) {
+            const node = panels[i]?.querySelector('[data-part="stage"]');
+            if (!node) return null;
+            const r = node.getBoundingClientRect();
+            const visible = r.width > 40 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+            return visible ? r : null;
+        },
+        destroy() {
+            query.removeEventListener('change', onQueryChange);
+            motion.removeEventListener('change', onMotionChange);
+            inkObserver?.disconnect();
+            window.clearTimeout(announceTimer);
+            mode?.destroy();
+            headContext?.revert();
+            active = null;
+        },
+    };
 
-    const handle = { destroy };
     active = handle;
     return handle;
 }
