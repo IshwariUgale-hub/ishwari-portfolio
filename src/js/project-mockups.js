@@ -91,7 +91,54 @@ function civicpulse() {
     return root;
 }
 
-export const MOCKUPS = { civicpulse };
+/* ----- CropCare-AI: page names and the detection flow come from the repository README. No numbers or
+   disease names are shown, because the illustration is not real output. ----- */
+
+const CC_NAV = ['Dashboard', 'Disease Detection', 'History', 'Crop Statistics', 'Weather', 'Profile', 'Settings'];
+
+function cropcare() {
+    const root = document.createElement('div');
+    root.className = 'mc mc--cc';
+    root.setAttribute('aria-hidden', 'true');
+
+    const nav = CC_NAV.map((label, i) => `<li class="mc-nav__item${i === 1 ? ' is-on' : ''}"><i></i>${label}</li>`).join('');
+    const rows = [0, 1, 2].map(() => '<li class="cc-row"><i></i><span></span><b></b></li>').join('');
+
+    root.innerHTML = `
+        <div class="mc-win cc-win">
+            <aside class="mc-side">
+                <p class="mc-brand"><i></i>CropCare-AI</p>
+                <ul class="mc-nav">${nav}</ul>
+            </aside>
+            <div class="mc-main">
+                <header class="mc-top">
+                    <p>Disease Detection</p>
+                    <span class="mc-chip cc-chip">Upload a leaf</span>
+                </header>
+                <div class="mc-grid">
+                    <section class="mc-card cc-leafcard">
+                        <h4>Leaf image</h4>
+                        <div class="cc-leaf"><span class="cc-leaf__blade"></span><span class="cc-leaf__vein"></span><span class="cc-leaf__heat"></span></div>
+                    </section>
+                    <section class="mc-card cc-result">
+                        <h4>Prediction</h4>
+                        <p class="cc-line cc-line--l"></p>
+                        <p class="cc-line cc-line--m"></p>
+                        <div class="cc-conf"><span>Confidence</span><b><i></i></b></div>
+                        <p class="cc-tag">Grad-CAM overlay</p>
+                    </section>
+                </div>
+                <section class="mc-card cc-history">
+                    <h4>Detection history</h4>
+                    <ul>${rows}</ul>
+                </section>
+            </div>
+        </div>`;
+
+    return root;
+}
+
+export const MOCKUPS = { civicpulse, cropcare };
 
 export function buildMockup(name) {
     const make = MOCKUPS[name];
