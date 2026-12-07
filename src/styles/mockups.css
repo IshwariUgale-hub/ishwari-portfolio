@@ -1,0 +1,408 @@
+/* ==========================================================================
+   CivicPulse interface illustration (built by project-mockups.js).
+   Sizes use container units (cqw) of the stage, so the whole drawing scales with the frame.
+   ========================================================================== */
+
+.mc {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 1.22cqw;
+    line-height: 1.25;
+    color: #1d2a2a;
+}
+
+.mc-win {
+    display: grid;
+    grid-template-columns: 17% 1fr;
+    overflow: hidden;
+    border-radius: 1.2em;
+    background: #f5f0e4;
+    box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.1),
+            0 3em 5em -2em rgb(0 0 0 / 0.7);
+}
+
+.mc-side {
+    padding: 1.6em 1.2em;
+    background: #ebe4d3;
+}
+
+.mc-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-bottom: 1.6em;
+    font-size: 1.15em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.mc-brand i {
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 0.45em;
+    background: linear-gradient(135deg, #1a6b9a, #2dc9a0);
+}
+
+.mc-nav {
+    display: grid;
+    gap: 0.25em;
+    list-style: none;
+}
+
+.mc-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.55em 0.7em;
+    border-radius: 0.6em;
+    font-size: 0.95em;
+    color: #55605e;
+}
+
+.mc-nav__item i {
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 0.25em;
+    background: currentColor;
+    opacity: 0.35;
+}
+
+.mc-nav__item.is-on {
+    background: #fff;
+    color: #1d2a2a;
+    box-shadow: 0 0.1em 0.5em rgb(0 0 0 / 0.08);
+}
+
+.mc-nav__item.is-on i {
+    background: #1a6b9a;
+    opacity: 1;
+}
+
+.mc-main {
+    display: grid;
+    gap: 1.1em;
+    align-content: start;
+    padding: 1.6em 1.7em;
+}
+
+.mc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.15em;
+    font-weight: 600;
+}
+
+.mc-chip {
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+    background: rgb(192 57 43 / 0.12);
+    color: #c0392b;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mc-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 1.1em;
+}
+
+.mc-card {
+    padding: 1.1em 1.2em;
+    border-radius: 0.9em;
+    background: #fff;
+    box-shadow: 0 0.1em 0.7em rgb(0 0 0 / 0.06);
+}
+
+.mc-card h4 {
+    margin-bottom: 0.8em;
+    font-size: 0.9em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #4b5755;
+}
+
+.mc-map__plot {
+    position: relative;
+    height: 13em;
+    overflow: hidden;
+    border-radius: 0.7em;
+    background:
+            radial-gradient(60% 90% at 8% 50%, #cfe3ee 0 60%, transparent 61%),
+            linear-gradient(rgb(29 42 42 / 0.05) 1px, transparent 1px) 0 0 / 100% 2.2em,
+            linear-gradient(90deg, rgb(29 42 42 / 0.05) 1px, transparent 1px) 0 0 / 2.2em 100%,
+            #e4ede6;
+}
+
+.mc-dot {
+    position: absolute;
+    width: calc(var(--s, 1) * 1.7em);
+    height: calc(var(--s, 1) * 1.7em);
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 calc(var(--s, 1) * 0.55em) color-mix(in srgb, var(--c) 22%, transparent);
+}
+
+.mc-dot--hi {
+    --c: #c0392b;
+}
+
+.mc-dot--mid {
+    --c: #d99a22;
+}
+
+.mc-dot--lo {
+    --c: #1a8a7a;
+}
+
+.mc-who {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin-bottom: 0.9em;
+}
+
+.mc-who i {
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a6b9a, #2dc9a0);
+}
+
+.mc-who span {
+    flex: 1;
+    height: 0.8em;
+    border-radius: 999px;
+    background: #d9e0dd;
+}
+
+.mc-factors {
+    display: grid;
+    gap: 0.62em;
+    list-style: none;
+}
+
+.mc-factor {
+    display: grid;
+    grid-template-columns: 5.6em 1fr;
+    align-items: center;
+    gap: 0.6em;
+    font-size: 0.82em;
+    color: #55605e;
+}
+
+.mc-factor b {
+    display: block;
+    height: 0.55em;
+    border-radius: 999px;
+    background: #e3e8e5;
+}
+
+.mc-factor i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #1a6b9a, #2dc9a0);
+}
+
+.mc-stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9em;
+}
+
+.mc-stage {
+    --c: #c0392b;
+    display: grid;
+    gap: 0.5em;
+    align-content: start;
+    padding: 0.7em;
+    border-radius: 0.7em;
+    background: color-mix(in srgb, var(--c) 7%, #fff);
+}
+
+.mc-stage--amber {
+    --c: #d99a22;
+}
+
+.mc-stage--blue {
+    --c: #1a6b9a;
+}
+
+.mc-stage--green {
+    --c: #1a6b4a;
+}
+
+.mc-stage p {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--c);
+}
+
+.mc-stage p::before {
+    content: '';
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--c);
+}
+
+.mc-stage span {
+    display: block;
+    height: 2.1em;
+    border-radius: 0.5em;
+    background: #fff;
+    box-shadow: 0 0.05em 0.4em rgb(0 0 0 / 0.07);
+}
+
+/* ==========================================================================
+   CropCare-AI interface illustration (built by project-mockups.js). Reuses the .mc-* window pieces above.
+   ========================================================================== */
+
+.mc--cc .mc-brand i {
+    background: linear-gradient(135deg, #2f7d4f, #9ccf62);
+}
+
+.mc--cc .mc-nav__item.is-on i {
+    background: #2f7d4f;
+}
+
+.mc--cc .mc-win {
+    background: #f3f1e6;
+}
+
+.mc--cc .mc-side {
+    background: #e7e5d4;
+}
+
+.cc-chip {
+    background: rgb(47 125 79 / 0.14);
+    color: #2a6b44;
+}
+
+.cc-leaf {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.7em;
+    background:
+            radial-gradient(60% 80% at 30% 20%, #d9e5c5, transparent 70%),
+            linear-gradient(160deg, #cfdcb6, #a9c08c);
+}
+
+.cc-leaf__blade {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 14%;
+    bottom: 12%;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #3f8f55, #2a6b44);
+    rotate: -8deg;
+}
+
+.cc-leaf__vein {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 49%;
+    height: 0.18em;
+    border-radius: 1em;
+    background: rgb(255 255 255 / 0.5);
+    rotate: -8deg;
+}
+
+/* the warm patch stands for the Grad-CAM highlight */
+.cc-leaf__heat {
+    position: absolute;
+    left: 46%;
+    top: 30%;
+    width: 34%;
+    height: 48%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(235 80 40 / 0.75), rgb(250 190 60 / 0.35) 55%, transparent 72%);
+    filter: blur(0.15em);
+}
+
+.cc-line {
+    height: 0.8em;
+    margin-bottom: 0.6em;
+    border-radius: 1em;
+    background: #e3e7de;
+}
+
+.cc-line--l {
+    width: 88%;
+}
+
+.cc-line--m {
+    width: 58%;
+}
+
+.cc-conf {
+    display: grid;
+    gap: 0.4em;
+    margin-top: 0.9em;
+    font-size: 0.8em;
+    color: #55605e;
+}
+
+.cc-conf b {
+    display: block;
+    height: 0.5em;
+    border-radius: 1em;
+    background: #e3e7de;
+}
+
+.cc-conf i {
+    display: block;
+    width: 72%;
+    height: 100%;
+    border-radius: inherit;
+    background: #2f7d4f;
+}
+
+.cc-tag {
+    display: inline-block;
+    margin-top: 1em;
+    padding: 0.3em 0.8em;
+    border-radius: 999px;
+    background: rgb(235 120 50 / 0.14);
+    color: #b0501e;
+    font-size: 0.78em;
+    font-weight: 600;
+}
+
+.cc-history ul {
+    display: grid;
+    gap: 0.55em;
+    list-style: none;
+}
+
+.cc-row {
+    display: grid;
+    grid-template-columns: 2.6em 1fr 5em;
+    align-items: center;
+    gap: 0.9em;
+}
+
+.cc-row i {
+    height: 2.6em;
+    border-radius: 0.5em;
+    background: linear-gradient(135deg, #8fb87a, #4f9468);
+}
+
+.cc-row span,
+.cc-row b {
+    height: 0.8em;
+    border-radius: 1em;
+    background: #e3e7de;
+}
