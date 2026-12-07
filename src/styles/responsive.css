@@ -83,15 +83,6 @@ body {
         text-align: right;
     }
 
-    .project {
-        padding-block: var(--space-5);
-        gap: var(--space-4);
-    }
-
-    .project__title {
-        font-size: clamp(1.65rem, 7vw, 2.5rem);
-    }
-
     .site-footer__inner {
         padding-bottom: calc(var(--space-7) + var(--space-2) + env(safe-area-inset-bottom, 0px));
     }

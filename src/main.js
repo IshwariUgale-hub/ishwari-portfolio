@@ -10,6 +10,7 @@ import './styles/tear.css';
 import './styles/desk.css';
 import './styles/journey.css';
 import './styles/skills.css';
+import './styles/work.css';
 import './styles/contact.css';
 import './styles/responsive.css';
 
@@ -26,6 +27,7 @@ import { initCursor } from './js/cursor.js';
 import { initDesk } from './js/desk.js';
 import { initInkJourney } from './js/ink-journey.js';
 import { initSkills } from './js/skills.js';
+import { initWorkScene } from './js/work-scene.js';
 import { initContactScene } from './js/contact-scene.js';
 
 initNavigation();
@@ -39,5 +41,6 @@ initAnimations();
 initDesk();
 initInkJourney();
 initSkills();
+initWorkScene();
 initContactScene();
 initCursor();

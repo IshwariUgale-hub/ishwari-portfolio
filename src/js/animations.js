@@ -273,61 +273,6 @@ export function initAnimations() {
                     });
                 }
             }
-
-            // Work intro + individual project cards
-            const workIntro = document.querySelector('.work__intro');
-            if (workIntro) {
-                gsap.from(workIntro, {
-                    y: 16,
-                    opacity: 0,
-                    duration: 0.65,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: workIntro,
-                        start: 'top 88%',
-                        once: true,
-                    },
-                });
-            }
-
-            gsap.utils.toArray('.work-list__item').forEach((item) => {
-                const text = item.querySelector('.project__text');
-                const media = item.querySelector('.project__media');
-
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: item,
-                        start: 'top 84%',
-                        once: true,
-                    },
-                });
-
-                if (text) {
-                    tl.from(text, {
-                        y: 24,
-                        opacity: 0,
-                        duration: 0.75,
-                        ease: 'power3.out',
-                        clearProps: 'transform,opacity',
-                    });
-                }
-
-                if (media) {
-                    tl.from(
-                        media,
-                        {
-                            y: 24,
-                            scale: 0.975,
-                            opacity: 0,
-                            duration: 0.85,
-                            ease: 'power3.out',
-                            clearProps: 'transform,opacity',
-                        },
-                        text ? '-=0.55' : 0
-                    );
-                }
-            });
         });
 
         ScrollTrigger.refresh();
