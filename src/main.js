@@ -11,6 +11,8 @@ import './styles/desk.css';
 import './styles/journey.css';
 import './styles/skills.css';
 import './styles/work.css';
+import './styles/mockups.css';
+import './styles/case-study.css';
 import './styles/contact.css';
 import './styles/responsive.css';
 
@@ -29,6 +31,7 @@ import { initInkJourney } from './js/ink-journey.js';
 import { initSkills } from './js/skills.js';
 import { initWorkScene } from './js/work-scene.js';
 import { initContactScene } from './js/contact-scene.js';
+import { initProjectPages } from './js/project-pages.js';
 
 initNavigation();
 initProjects();
@@ -42,5 +45,6 @@ initDesk();
 initInkJourney();
 initSkills();
 initWorkScene();
+initProjectPages();
 initContactScene();
 initCursor();
