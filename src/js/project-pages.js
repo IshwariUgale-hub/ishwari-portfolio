@@ -176,17 +176,29 @@ function hideCase({ animate = true } = {}) {
 
 function switchCase(project) {
     if (!open) return;
+
     settle();
     const from = open;
+
     const swap = () => {
         from.cleanup?.();
+
         const root = buildCase(project);
         host.replaceChild(root, from.root);
         host.scrollTop = 0;
+
         const cleanup = initCaseBehaviour(root, host);
-        open = { id: project.id, root, cleanup, trigger: from.trigger };
+
+        open = {
+            id: project.id,
+            root,
+            cleanup,
+            trigger: from.trigger
+        };
+
         document.title = `${project.title} — Ishwari Ugale`;
         root.querySelector('#case-title')?.focus({ preventScroll: true });
+
         return root;
     };
 
@@ -197,19 +209,36 @@ function switchCase(project) {
 
     gsap.fromTo(
         veil,
-        { clipPath: 'inset(100% 0% 0% 0%)' },
+        {
+            clipPath: 'inset(0% 100% 0% 0%)'
+        },
         {
             clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 0.6,
+            duration: 0.7,
             ease: 'power3.inOut',
+
             onComplete: () => {
                 const root = swap();
-                gsap.to(veil, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.7, ease: 'power3.inOut', delay: 0.1, onComplete: () => gsap.set(veil, { clearProps: 'clipPath' }) });
+
+                gsap.to(veil, {
+                    clipPath: 'inset(0% 0% 0% 100%)',
+                    duration: 0.75,
+                    ease: 'power3.inOut',
+                    delay: 0.08,
+
+                    onComplete: () => {
+                        gsap.set(veil, {
+                            clearProps: 'clipPath'
+                        });
+                    }
+                });
+
                 playCaseIntro(root)?.delay(0.45);
-            },
+            }
         }
     );
 }
+
 
 /* ----- keeping the page in step with the address bar ----- */
 

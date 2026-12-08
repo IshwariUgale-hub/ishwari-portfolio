@@ -90,7 +90,7 @@
 /* ----- Dark theme ----- */
 :root[data-theme='dark'] {
     --color-surface: #0b0c10;       /* obsidian */
-    --color-ink: #edebe6;           /* 16.8:1 on surface */
+    --color-ink: rgb(255 255 255 / 0.87);           /* 16.8:1 on surface */
     --color-muted: #a3a29c;         /* 7.7:1 on surface */
     --color-accent-text: #f0714b;   /* 6.8:1 on surface */
     --color-hairline: rgb(237 235 230 / 0.16);

@@ -677,26 +677,26 @@ html.case-open {
 }
 
 /* ==========================================================================
-   Next project
+   Minimal next project navigation
    ========================================================================== */
 
 .case-next {
-    margin-top: clamp(2rem, 5vw, 4rem);
+    margin-top: 2rem;
     border-top: var(--hairline) solid var(--color-hairline);
-    background: var(--color-ink);
-    color: var(--color-surface);
+    background: var(--color-surface);
+    color: var(--color-ink);
 }
 
 .case-next__link {
     position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    gap: 0.65rem 1rem;
     width: 100%;
     max-width: var(--content-max);
     margin-inline: auto;
-    padding: clamp(3rem, 9vw, 8rem) var(--case-pad);
+    padding: 1.5rem var(--case-pad) 2rem;
     text-align: left;
     color: inherit;
     overflow: hidden;
@@ -704,38 +704,39 @@ html.case-open {
 
 .case-next__label {
     grid-column: 1 / -1;
-    color: color-mix(in srgb, var(--color-surface) 62%, transparent);
+    color: var(--color-muted);
 }
 
 .case-next__title {
-    font-size: clamp(2.6rem, 10vw, 9rem);
+    font-size: clamp(1.4rem, 3vw, 2.5rem);
     font-weight: var(--fw-light);
-    line-height: 0.92;
-    letter-spacing: var(--tracking-display);
-    text-transform: uppercase;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-transform: none;
     overflow-wrap: anywhere;
     transition: transform var(--dur-slow) var(--ease-out);
 }
 
 .case-next__arrow {
-    font-size: clamp(2rem, 6vw, 5rem);
+    font-size: 1.8rem;
     line-height: 1;
     color: var(--color-accent);
     transition: transform var(--dur-slow) var(--ease-out);
 }
 
 .case-next__link:hover .case-next__title {
-    transform: translateX(0.6rem);
+    transform: translateX(0.3rem);
 }
 
 .case-next__link:hover .case-next__arrow {
-    transform: translateX(1.2rem);
+    transform: translateX(0.5rem);
 }
 
 .case-next__link:focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: -6px;
+    outline-offset: -4px;
 }
+
 
 /* ==========================================================================
    Reveal on scroll
