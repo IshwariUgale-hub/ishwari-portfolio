@@ -304,6 +304,9 @@
     display: inline-block;
     will-change: transform, opacity;
 }
+.hero__line:first-child .hero__line-inner {
+    padding-left: 30px;
+}
 
 .hero__foot {
     display: grid;
