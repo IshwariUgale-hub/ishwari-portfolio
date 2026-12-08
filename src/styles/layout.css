@@ -19,8 +19,10 @@
     z-index: 1;
     overflow-x: clip;
     padding-block: var(--space-section);
-    border-top: var(--hairline) solid var(--color-hairline);
+    border-top: none;
+
 }
+
 
 /* A 12-column grid helper used by several sections on wider screens */
 .section-head {
@@ -159,6 +161,14 @@
     visibility: hidden;
     transform: translateY(-0.5rem);
     pointer-events: none;
+}
+
+/* Hide brand wordmark after leaving the Hero section */
+.site-header.is-after-hero .wordmark {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
 }
 
 @media (min-width: 56.25em) {

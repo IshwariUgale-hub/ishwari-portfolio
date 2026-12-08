@@ -96,13 +96,30 @@ function initMenu() {
 
 /* ---------- 3) Header state on scroll ---------- */
 
+
 function initScrollState() {
     const header = document.getElementById('site-header');
-    if (!header) return;
+    const hero = document.getElementById('home');
+
+    if (!header || !hero) return;
 
     let waiting = false;
+
     function update() {
-        header.classList.toggle('is-condensed', window.scrollY > 80);
+        // Existing navigation behavior
+        header.classList.toggle(
+            'is-condensed',
+            window.scrollY > 80
+        );
+
+        // Hide only the wordmark after Hero ends
+        const heroBottom = hero.getBoundingClientRect().bottom;
+
+        header.classList.toggle(
+            'is-after-hero',
+            heroBottom <= 0
+        );
+
         waiting = false;
     }
 
@@ -116,8 +133,12 @@ function initScrollState() {
         },
         { passive: true }
     );
+
+    window.addEventListener('resize', update);
+
     update();
 }
+
 
 /* ---------- 4) Current section highlight ---------- */
 
