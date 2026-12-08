@@ -329,9 +329,20 @@
     padding-bottom: clamp(7rem, 13vw, 12rem);
 }
 
+/*.recog__bg {*/
+/*    position: absolute;*/
+/*    inset: -30px 0;*/
+/*    z-index: 0;*/
+/*    clip-path: var(--tear-recog);*/
+/*    background-color: var(--recog-blue);*/
+/*    background-image: url('/images/desk/paper.jpg');*/
+/*    background-size: 640px;*/
+/*    background-blend-mode: multiply;*/
+/*}*/
+
 .recog__bg {
     position: absolute;
-    inset: -30px 0;
+    inset: -30px -2rem -30px 0;
     z-index: 0;
     clip-path: var(--tear-recog);
     background-color: var(--recog-blue);
@@ -339,6 +350,9 @@
     background-size: 640px;
     background-blend-mode: multiply;
 }
+
+
+
 
 .recog .wrap {
     position: relative;
