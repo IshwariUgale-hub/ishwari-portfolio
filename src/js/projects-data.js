@@ -217,77 +217,178 @@ export const projects = [
     },
 
     /* ------------------------------------------------------------------ CropCare-AI */
+
     {
         id: 'cropcare-ai',
         title: 'CropCare-AI',
         category: 'ai',
         tagline: 'Healthier crops, caught early.',
         description:
-            'A smart-farming application designed to help farmers identify crop diseases from leaf photos, with confidence scores, Grad-CAM explanations and a dashboard for detection history.',
+            'An AI-powered smart farming platform that detects crop diseases from leaf images, provides prediction confidence and Grad-CAM visual explanations, and helps farmers monitor crop health through an integrated dashboard.',
         overview:
-            'A farmer uploads a photo of a crop leaf and gets an AI-based disease prediction, with a dashboard to keep track of past detections.',
-        technologies: ['React', 'Vite', 'Tailwind CSS', 'Python', 'TensorFlow'],
-        highlights: [
-            'Disease classification from a leaf photo',
-            'Grad-CAM to show what the model looked at',
-            'Detection history organised by crop',
-            'Crop statistics and weather in one dashboard',
+            'CropCare-AI combines deep learning, image processing and a connected web application to help farmers identify crop diseases. Farmers can upload leaf images, receive AI-powered predictions, understand model explanations and manage their detection records from one dashboard.',
+
+        technologies: [
+            'React',
+            'Vite',
+            'Tailwind CSS',
+            'JavaScript',
+            'Python',
+            'FastAPI',
+            'MySQL',
+            'TensorFlow',
+            'Keras',
+            'MobileNetV2',
+            'NumPy',
+            'Pillow',
+            'Grad-CAM',
         ],
-        note: 'In progress. Live predictions, Grad-CAM, the FastAPI backend and MySQL storage are listed as upcoming work in the repository README.',
-        status: 'in-progress',
+
+        highlights: [
+            'AI-powered crop disease classification from leaf images',
+            'Grad-CAM visual explanations for model predictions',
+            'Connected detection history and crop statistics',
+            'Integrated weather information and farmer dashboard',
+        ],
+
+        status: 'complete',
         tone: 'leaf',
+
         preview: {
             mockup: 'cropcare',
-            caption: 'Illustration of the planned screens, not a screenshot.',
+            caption: 'A visual overview of the CropCare-AI application.',
         },
+
         problem: {
-            who: 'Farmers, especially those without easy access to an expert.',
+            who: 'Farmers, especially those without easy access to agricultural experts.',
             summary:
-                'Crop diseases can significantly reduce productivity and quality, and catching them early is what makes prevention possible.',
+                'Crop diseases can significantly affect agricultural productivity and crop quality. Identifying symptoms early and understanding possible diseases can help farmers make timely decisions.',
             points: [
-                'Identifying a disease often depends on manual observation.',
-                'Expert consultation is not always easily accessible to farmers.',
+                'Identifying crop diseases manually can be difficult and time-consuming.',
+                'Access to expert agricultural consultation is not always convenient.',
+                'Managing crop health and previous disease detections can become difficult without a centralised system.',
             ],
-            why: 'The earlier a disease is identified, the earlier a farmer can take preventive measures to protect the crop.',
+            why:
+                'Early disease identification helps farmers understand crop health conditions and take appropriate preventive or corrective measures.',
         },
+
         solution: {
             summary:
-                'CropCare-AI lets a farmer upload a leaf image and receive an AI-based disease prediction with a confidence score, then keeps every detection in a centralised dashboard.',
+                'CropCare-AI provides an integrated platform where farmers can upload crop leaf images, receive AI-based disease predictions, view confidence scores and Grad-CAM explanations, and manage detection records through a connected dashboard.',
             points: [
-                'Upload a leaf photo from a simple, responsive web interface.',
-                'A TensorFlow image classifier predicts the disease.',
-                'Grad-CAM is designed to highlight the image regions that influenced the prediction.',
-                'Past detections, crop statistics and weather information live in the same dashboard.',
+                'Upload crop leaf images through a responsive web interface.',
+                'Process images through an integrated Python FastAPI backend.',
+                'Use a trained TensorFlow image classification model for disease prediction.',
+                'Visualise model attention through Grad-CAM explanations.',
+                'Store and retrieve detection records using MySQL.',
+                'Monitor crop statistics, weather information and detection history from the dashboard.',
             ],
         },
+
         features: [
-            { title: 'Landing, login and signup', text: 'An introduction to the application with login and signup interfaces.' },
-            { title: 'Dashboard', text: 'Crop scanning statistics, recent detections and a crop health overview.' },
-            { title: 'AI disease detection', text: 'Upload a crop leaf image and receive a disease classification with a confidence score.' },
-            { title: 'Grad-CAM visualisation', text: 'Highlights the image regions that influenced the model’s prediction. Real Grad-CAM output is still on the roadmap.' },
-            { title: 'Detection history', text: 'Previous detection records, organised by crop.' },
-            { title: 'Crop statistics', text: 'Crop-related statistics and insights.' },
-            { title: 'Weather information', text: 'Weather-related information for farming activities.' },
-            { title: 'Profile and settings', text: 'Personal and farm information, plus application preferences and detection settings.' },
+            {
+                title: 'Landing, login and signup',
+                text: 'Application introduction and user authentication interfaces.',
+            },
+            {
+                title: 'Dashboard',
+                text: 'A centralised dashboard displaying crop scanning statistics, recent detections, crop health information and weather updates.',
+            },
+            {
+                title: 'AI disease detection',
+                text: 'Upload a crop leaf image and receive an AI-powered disease classification with a prediction confidence score.',
+            },
+            {
+                title: 'Grad-CAM visualisation',
+                text: 'Generates visual heatmaps highlighting the image regions that influence the model prediction.',
+            },
+            {
+                title: 'Detection history',
+                text: 'Stores and displays previous detection records, allowing farmers to review their crop disease analysis.',
+            },
+            {
+                title: 'Crop statistics',
+                text: 'Provides crop-related statistics and insights through the application dashboard.',
+            },
+            {
+                title: 'Weather information',
+                text: 'Displays weather-related information to help farmers stay informed about environmental conditions.',
+            },
+            {
+                title: 'Profile and settings',
+                text: 'Manage personal and farm information, application preferences, language, notifications and detection settings.',
+            },
         ],
+
         flow: {
-            title: 'From a leaf photo to a record',
-            intro: 'The intended workflow. Dashed steps are planned and not yet connected.',
+            title: 'From a leaf photo to an intelligent prediction',
+            intro:
+                'An integrated end-to-end workflow connecting image upload, backend processing, AI inference, visual explanation and database storage.',
             steps: [
-                { label: 'Upload', text: 'The farmer signs in, opens the dashboard and uploads a photo of a crop leaf.' },
-                { label: 'Backend API', text: 'A Python FastAPI backend receives the image and handles authentication.', planned: true },
-                { label: 'Preprocess', text: 'The image is loaded and resized for the model. The training script uses 224 × 224 images.' },
-                { label: 'Classify', text: 'A trained TensorFlow CNN classifies the disease. The training script uses a MobileNetV2 base.' },
-                { label: 'Explain', text: 'Grad-CAM highlights the regions that influenced the prediction, shown with the confidence score.', planned: true },
-                { label: 'Store', text: 'The detection record is saved to MySQL so it appears in the farmer’s history.', planned: true },
+                {
+                    label: 'Upload',
+                    text: 'The farmer signs in, opens the dashboard and uploads a crop leaf image.',
+                },
+                {
+                    label: 'Backend API',
+                    text: 'The FastAPI backend receives the image and handles the application request.',
+                },
+                {
+                    label: 'Preprocess',
+                    text: 'The image is loaded, processed and resized to the required 224 × 224 input dimensions.',
+                },
+                {
+                    label: 'Classify',
+                    text: 'The trained TensorFlow/Keras CNN model, using a MobileNetV2 base, predicts the crop disease.',
+                },
+                {
+                    label: 'Explain',
+                    text: 'Grad-CAM generates a visual explanation highlighting the image regions that influenced the prediction.',
+                },
+                {
+                    label: 'Store',
+                    text: 'The prediction details and detection record are saved in MySQL and made available through detection history.',
+                },
             ],
         },
+
         stack: [
-            { group: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS', 'Lucide React', 'JavaScript'] },
-            { group: 'Backend', items: [{ name: 'Python', planned: true }, { name: 'FastAPI', planned: true }] },
-            { group: 'Database', items: [{ name: 'MySQL', planned: true }] },
-            { group: 'Machine learning / image processing', items: ['TensorFlow / Keras', 'CNN (MobileNetV2 base)', 'NumPy', 'Pillow', { name: 'Grad-CAM', planned: true }] },
+            {
+                group: 'Frontend',
+                items: [
+                    'React',
+                    'Vite',
+                    'Tailwind CSS',
+                    'Lucide React',
+                    'JavaScript',
+                ],
+            },
+            {
+                group: 'Backend',
+                items: [
+                    'Python',
+                    'FastAPI',
+                ],
+            },
+            {
+                group: 'Database',
+                items: [
+                    'MySQL',
+                ],
+            },
+            {
+                group: 'Machine learning / image processing',
+                items: [
+                    'TensorFlow / Keras',
+                    'CNN (MobileNetV2 base)',
+                    'NumPy',
+                    'Pillow',
+                    'Grad-CAM',
+                ],
+            },
         ],
+
         githubUrl: 'https://github.com/IshwariUgale-hub/CropCare-AI',
     },
+
 ];
