@@ -52,6 +52,7 @@
         <span class="wordmark__mark" aria-hidden="true"></span>
     </a>
 
+
     <nav class="site-nav" aria-label="Primary">
         <ul class="site-nav__list" role="list">
             <li><a class="site-nav__link label" href="#home">Home</a></li>
@@ -59,10 +60,18 @@
             <li><a class="site-nav__link label" href="#work">Work</a></li>
             <li><a class="site-nav__link label" href="#achievements">Achievements</a></li>
             <li><a class="site-nav__link label" href="#contact">Contact</a></li>
+            <li>
+                <button class="music-toggle label" type="button"
+                        data-music-toggle aria-pressed="false">
+                    <span aria-hidden="true">♫</span>
+                    <span data-music-label>Sound Off</span>
+                </button>
+            </li>
         </ul>
     </nav>
 
-    <button class="menu-button label" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-pill">
+    <button class="menu-button label" id="menu-button" type="button"
+            aria-expanded="false" aria-controls="nav-pill">
         <span class="menu-button__text">Menu</span>
         <span class="menu-button__icon" aria-hidden="true"></span>
     </button>
@@ -75,12 +84,22 @@
                 <li><a class="nav-pill__link" href="#work">Work</a></li>
                 <li><a class="nav-pill__link" href="#achievements">Achievements</a></li>
                 <li><a class="nav-pill__link" href="#contact">Contact</a></li>
+                <li>
+                    <button class="music-toggle music-toggle--compact"
+                            type="button" data-music-toggle aria-pressed="false">
+                        <span aria-hidden="true">♫</span>
+                        <span data-music-label>Sound Off</span>
+                    </button>
+                </li>
             </ul>
         </nav>
-        <button class="nav-pill__close" id="menu-close" type="button" aria-label="Close navigation menu">
+
+        <button class="nav-pill__close" id="menu-close" type="button"
+                aria-label="Close navigation menu">
             <span class="nav-pill__close-icon" aria-hidden="true"></span>
         </button>
     </div>
+
 </header>
 
 <main id="main">

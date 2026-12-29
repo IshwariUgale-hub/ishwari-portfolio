@@ -18,6 +18,7 @@ import './styles/responsive.css';
 import './styles/scrapbook.css';
 import './styles/playful-details.css';
 import './js/magic-atmosphere.js';
+import './js/magic-atmosphere.js';
 
 
 // 2) Behaviour
@@ -38,6 +39,9 @@ import { initSkills } from './js/skills.js';
 import { initWorkScene } from './js/work-scene.js';
 import { initContactScene } from './js/contact-scene.js';
 import { initProjectPages } from './js/project-pages.js';
+import { initAmbientMusic } from './js/ambient-music.js';
+
+
 
 initNavigation();
 initProjects();
@@ -56,3 +60,4 @@ initProjectPages();
 initContactScene();
 initCursor();
 initCollage();
+initAmbientMusic();

@@ -544,3 +544,74 @@
 .hero__line--shift {
     transform: translateX(45px);
 }
+
+
+
+
+/* =========================================
+   SOFT BACKGROUND MUSIC NAVIGATION BUTTON
+   ========================================= */
+
+.music-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid rgb(35 45 65 / 18%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 45%);
+    color: var(--color-ink, #25334b);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+            background 250ms ease,
+            color 250ms ease,
+            border-color 250ms ease,
+            transform 250ms ease;
+}
+
+.music-toggle:hover {
+    transform: translateY(-2px);
+    background: rgb(255 255 255 / 80%);
+}
+
+.music-toggle > span:first-child {
+    font-size: 1rem;
+}
+
+.music-toggle.is-playing {
+    border-color: #d78d83;
+    background: rgb(242 190 181 / 25%);
+    color: #b65e58;
+}
+
+.music-toggle--compact {
+    margin: 0.3rem;
+    color: #edebe6;
+    border-color: rgb(255 255 255 / 20%);
+    background: rgb(255 255 255 / 8%);
+}
+
+.music-toggle--compact:hover {
+    background: rgb(255 255 255 / 16%);
+}
+
+.music-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (max-width: 56.24em) {
+    .site-nav__list {
+        gap: 0.65rem;
+    }
+
+    .music-toggle {
+        padding: 0.4rem 0.55rem;
+        font-size: 0.62rem;
+    }
+}
