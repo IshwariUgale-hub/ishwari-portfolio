@@ -16,6 +16,9 @@ import './styles/case-study.css';
 import './styles/contact.css';
 import './styles/responsive.css';
 import './styles/scrapbook.css';
+import './styles/playful-details.css';
+import './js/magic-atmosphere.js';
+
 
 // 2) Behaviour
 import { initCollage } from './js/collage.js';

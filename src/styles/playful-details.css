@@ -1,0 +1,382 @@
+
+/* ==========================================================
+   PLAYFUL DETAILS — ISHWARI PORTFOLIO
+   Scrapbook decorations, floating motion and hover effects.
+   Works with the existing light and dark themes.
+   ========================================================== */
+
+:root {
+    --play-blue: #42658f;
+    --play-pink: #e7b7c5;
+    --play-yellow: #f5d889;
+    --play-orange: #e4572e;
+    --play-paper: #fffdf7;
+}
+
+/* ==========================================================
+   1. ABOUT PORTRAIT — FLOATING SCRAPBOOK DETAILS
+   ========================================================== */
+
+.about-stage {
+    isolation: isolate;
+}
+
+.about-stage__portrait-wrap {
+    position: relative;
+    transition:
+            transform 700ms cubic-bezier(.2,.8,.2,1),
+            filter 500ms ease;
+}
+
+/* Soft paper shadow around the portrait */
+.about-stage__portrait-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    z-index: -1;
+    background: var(--play-blue);
+    clip-path: polygon(
+            3% 5%, 95% 0, 100% 95%,
+            5% 100%, 0 45%
+    );
+    opacity: .14;
+    transform: rotate(-4deg);
+    transition: transform .6s ease, opacity .4s ease;
+}
+
+/* Pink floating heart */
+.about-stage::after {
+    content: "♥";
+    position: absolute;
+    top: 13%;
+    right: 15%;
+    z-index: 4;
+    color: var(--play-pink);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    animation: play-float 4s ease-in-out infinite;
+    filter: drop-shadow(0 8px 10px rgb(23 43 69 / .12));
+    pointer-events: none;
+}
+
+/* Blue star decoration */
+.about-stage::before {
+    content: "✦";
+    position: absolute;
+    left: 17%;
+    bottom: 17%;
+    z-index: 4;
+    color: var(--play-blue);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    animation: play-twinkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Portrait hover */
+.about-stage__portrait-wrap:hover {
+    transform: rotate(-1deg) translateY(-5px);
+    filter: drop-shadow(0 18px 22px rgb(23 43 69 / .16));
+}
+
+.about-stage__portrait-wrap:hover::before {
+    transform: rotate(2deg) scale(1.03);
+    opacity: .28;
+}
+
+/* ==========================================================
+   2. INTRODUCTION — CUTE PAPER DETAILS
+   ========================================================== */
+
+.about-col {
+    position: relative;
+    isolation: isolate;
+    transition:
+            transform .6s cubic-bezier(.2,.8,.2,1),
+            box-shadow .5s ease;
+}
+
+.about-col--story:hover {
+    transform: translateY(-5px) rotate(-.4deg);
+    box-shadow: 0 22px 45px rgb(23 43 69 / .12);
+}
+
+.about-col--craft:hover {
+    transform: translateY(-5px) rotate(.4deg);
+    box-shadow: 0 22px 45px rgb(23 43 69 / .12);
+}
+
+/* Small handwritten corner annotation */
+.about-col--story::after {
+    content: "a little about me ✿";
+    position: absolute;
+    right: 20px;
+    bottom: 15px;
+    color: var(--play-blue);
+    font-family: Caveat, cursive;
+    font-size: 1.1rem;
+    opacity: .7;
+    transform: rotate(-5deg);
+    pointer-events: none;
+}
+
+/* Small sparkle on the network paper */
+.about-col--craft::after {
+    content: "✧";
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: var(--play-orange);
+    font-size: 1.8rem;
+    animation: play-twinkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* ==========================================================
+   3. PROFILE CARDS — INTERACTIVE STICKY NOTES
+   ========================================================== */
+
+.about-profile__cell {
+    position: relative;
+    overflow: hidden;
+    transform-origin: center;
+    transition:
+            transform .45s cubic-bezier(.2,.8,.2,1),
+            box-shadow .45s ease,
+            filter .4s ease;
+    cursor: default;
+}
+
+/* Paper shine */
+.about-profile__cell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+            110deg,
+            transparent,
+            rgb(255 255 255 / .35),
+            transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .7s ease;
+    pointer-events: none;
+}
+
+.about-profile__cell:hover {
+    transform: translateY(-9px) rotate(0deg) scale(1.025);
+    box-shadow: 0 18px 30px rgb(23 43 69 / .18);
+    filter: saturate(1.08);
+}
+
+.about-profile__cell:hover::after {
+    left: 140%;
+}
+
+/* Little star in each card */
+.about-profile__cell::before {
+    content: "✦";
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    color: rgb(23 43 69 / .35);
+    font-size: 14px;
+    transition: transform .4s ease;
+}
+
+.about-profile__cell:hover::before {
+    transform: rotate(45deg) scale(1.4);
+}
+
+/* ==========================================================
+   4. WORK SECTION — PROJECT SHOWCASE
+   ========================================================== */
+
+.work {
+    position: relative;
+}
+
+/* Decorative heading underline */
+.work .section-head__title {
+    position: relative;
+}
+
+.work .section-head__title::after {
+    content: "✳";
+    display: inline-block;
+    margin-left: .12em;
+    color: var(--play-orange);
+    font-size: .42em;
+    vertical-align: top;
+    animation: play-twinkle 3s ease-in-out infinite alternate;
+}
+
+/* Project cards */
+.work-list .panel {
+    position: relative;
+    transition:
+            transform .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.work-list .panel:hover {
+    transform: translateY(-4px);
+}
+
+/* Project preview frame */
+.work-list .stage-shell {
+    transition:
+            transform .6s cubic-bezier(.2,.8,.2,1),
+            filter .5s ease;
+}
+
+.work-list .panel:hover .stage-shell {
+    transform: translateY(-7px) rotate(-.5deg);
+    filter: drop-shadow(0 18px 25px rgb(23 43 69 / .2));
+}
+
+/* Gentle moving glow inside previews */
+.work-list .stage__glow {
+    animation: play-glow 7s ease-in-out infinite alternate;
+}
+
+.work-list .panel:nth-child(even) .stage__glow {
+    animation-delay: -3s;
+}
+
+/* Project title movement */
+.work-list .project__title-inner {
+    transition:
+            color .35s ease,
+            letter-spacing .4s ease;
+}
+
+.work-list .panel:hover .project__title-inner {
+    letter-spacing: -.015em;
+}
+
+/* Project number accent */
+.work-list .project__num {
+    transition: transform .3s ease;
+}
+
+.work-list .panel:hover .project__num {
+    transform: translateX(5px);
+}
+
+/* Project CTA arrow */
+.work-list .case-cta__arrow {
+    transition:
+            transform .4s ease,
+            background .4s ease;
+}
+
+.work-list .case-cta:hover .case-cta__arrow {
+    transform: translateX(6px) rotate(-35deg);
+}
+
+/* ==========================================================
+   5. LITTLE FLOATING MOTION
+   ========================================================== */
+
+@keyframes play-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-13px) rotate(8deg);
+    }
+}
+
+@keyframes play-twinkle {
+    from {
+        transform: rotate(-12deg) scale(.9);
+        opacity: .65;
+    }
+    to {
+        transform: rotate(12deg) scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes play-glow {
+    from {
+        transform: translate(-2%, -1%) scale(1);
+    }
+    to {
+        transform: translate(2%, 1%) scale(1.08);
+    }
+}
+
+/* ==========================================================
+   6. DARK THEME SUPPORT
+   ========================================================== */
+
+:root[data-theme="dark"] .about-col {
+    box-shadow: 0 18px 40px rgb(0 0 0 / .25);
+}
+
+:root[data-theme="dark"] .about-profile__cell {
+    box-shadow: 0 10px 25px rgb(0 0 0 / .2);
+}
+
+:root[data-theme="dark"] .about-stage::before {
+    color: #8eb5df;
+}
+
+:root[data-theme="dark"] .about-stage::after {
+    color: #e7b7c5;
+}
+
+/* ==========================================================
+   7. MOBILE RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 767px) {
+    .about-stage::before {
+        left: 5%;
+        bottom: 12%;
+        font-size: 2rem;
+    }
+
+    .about-stage::after {
+        right: 5%;
+        top: 12%;
+        font-size: 2rem;
+    }
+
+    .about-col--story::after {
+        font-size: .9rem;
+    }
+
+    .about-col:hover,
+    .about-profile__cell:hover,
+    .work-list .panel:hover {
+        transform: none;
+    }
+
+    .work-list .panel:hover .stage-shell {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   8. ACCESSIBILITY — REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-stage::before,
+    .about-stage::after,
+    .about-col--craft::after,
+    .work .section-head__title::after,
+    .work-list .stage__glow {
+        animation: none !important;
+    }
+
+    .about-col,
+    .about-stage__portrait-wrap,
+    .about-profile__cell,
+    .work-list .stage-shell {
+        transition: none !important;
+    }
+}
