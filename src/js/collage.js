@@ -18,7 +18,7 @@ export function initCollage() {
         enter('.frame .bit', '.about-stage', { scale: 0, rotation: -60, ease: 'back.out(1.6)' });
         enter('.about-col--story', '.about-grid', { xPercent: -8, rotation: -3, opacity: 0 });
         enter('.about-col--craft', '.about-grid', { xPercent: 8, rotation: 3, opacity: 0 });
-        enter('.about-profile__cell', '.about-profile', { y: 60, rotationX: -80, opacity: 0, transformOrigin: 'top' });
+        // enter('.about-profile__cell', '.about-profile', { y: 60, rotationX: -80, opacity: 0, transformOrigin: 'top' });
         return () => removeEventListener('pointermove', move);
     });
 }

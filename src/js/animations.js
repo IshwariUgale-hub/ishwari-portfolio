@@ -256,28 +256,54 @@ export function initAnimations() {
                     });
                 });
 
+        //         const profileCells = aboutBody.querySelectorAll('.about-profile__cell');
+        //         if (profileCells.length) {
+        //             gsap.from(profileCells, {
+        //                 y: 14,
+        //                 opacity: 0,
+        //                 duration: 0.6,
+        //                 stagger: 0.07,
+        //                 ease: 'power3.out',
+        //                 clearProps: 'transform,opacity',
+        //                 scrollTrigger: {
+        //                     trigger: '.about-profile__grid',
+        //                     start: 'top 90%',
+        //                     once: true,
+        //                 },
+        //             });
+        //         }
+        //     }
+        // });
                 const profileCells = aboutBody.querySelectorAll('.about-profile__cell');
+
                 if (profileCells.length) {
-                    gsap.from(profileCells, {
-                        y: 14,
-                        opacity: 0,
-                        duration: 0.6,
-                        stagger: 0.07,
-                        ease: 'power3.out',
-                        clearProps: 'transform,opacity',
-                        scrollTrigger: {
-                            trigger: '.about-profile__grid',
-                            start: 'top 90%',
-                            once: true,
+                    gsap.fromTo(
+                        profileCells,
+                        {
+                            y: 30,
+                            autoAlpha: 0,
                         },
-                    });
+                        {
+                            y: 0,
+                            autoAlpha: 1,
+                            duration: 0.9,
+                            stagger: 0.14,
+                            ease: 'power3.out',
+                            clearProps: 'transform,opacity,visibility',
+                            scrollTrigger: {
+                                trigger: '.about-profile__grid',
+                                start: 'top 88%',
+                                once: true,
+                            },
+                        }
+                    );
                 }
-            }
-        });
+            } // Closes aboutBody
+
+        }); // Closes gsap.context
 
         ScrollTrigger.refresh();
-    }
-
+    } // Closes setup
     // Web fonts change text sizes after load, so trigger positions are measured again once they arrive
     document.fonts?.ready.then(() => {
         if (activeAnimations) ScrollTrigger.refresh();

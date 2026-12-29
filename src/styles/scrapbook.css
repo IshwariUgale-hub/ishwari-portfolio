@@ -1,5 +1,5 @@
 /* scrapbook.css: blue and off-white collage for loader, hero, introduction and about. */
-:root { --denim: #42658f; --navy: #172b45; --sky: #b8d1e9; --cream: #f7f3ea; --blush: #e7b7c5;
+:root { --denim: #42658f; --navy: #3e5877; --sky: #b8d1e9; --cream: #f7f3ea; --blush: #e7b7c5;
     --ging: repeating-linear-gradient(0deg, rgb(66 101 143 / .3) 0 16px, transparent 16px 32px), repeating-linear-gradient(90deg, rgb(66 101 143 / .3) 0 16px, transparent 16px 32px), #f7f3ea;
     --jean: repeating-linear-gradient(45deg, rgb(255 255 255 / .09) 0 1px, transparent 1px 4px), #42658f;
     --torn: polygon(0 3%, 8% 0, 19% 3%, 31% 1%, 45% 4%, 58% 0, 71% 3%, 86% 1%, 100% 4%, 98% 30%, 100% 55%, 97% 78%, 100% 97%, 84% 100%, 70% 97%, 52% 100%, 36% 96%, 20% 99%, 0 96%, 2% 70%, 0 45%, 2% 22%); }
@@ -23,6 +23,11 @@
 .hero { overflow: clip; }
 .hero__inner { position: relative; z-index: 2; }
 .hero__line--right .hero__line-inner { font: italic 700 1.1em Caveat, cursive; color: var(--color-accent-text); }
+/* Keep the main hero words readable on the cream scrapbook paper
+   in both light and dark themes. */
+.hero__line:not(.hero__line--right) .hero__line-inner {
+    color: var(--navy);
+}
 .collage, .frame { position: absolute; inset: 0; pointer-events: none; }
 .bit { position: absolute; margin: 0; filter: drop-shadow(0 8px 12px rgb(23 43 69 / .18)); }
 .bit svg { display: block; width: 100%; }
@@ -52,7 +57,7 @@
 .h2 { right: 24%; top: 20%; }
 .c2 { left: 14%; top: 68%; }
 
-.about-col { padding: clamp(1.2rem, 3vw, 2.5rem); background: #fffdf7; color: var(--navy); box-shadow: 0 16px 40px rgb(23 43 69 / .13); --color-ink: #172b45; --color-muted: #48607d; }
+.about-col { padding: clamp(1.2rem, 3vw, 2.5rem); background: #fffdf7; color: var(--navy); box-shadow: 0 16px 40px rgb(23 43 69 / .13); --color-ink: #172b45; --color-muted: #48607d; --color-mark: #e4572e; }
 .about-col * { border-color: transparent; }
 .about-col--story { rotate: -1deg; }
 .about-col--craft { rotate: 1.2deg; margin-top: 3rem; background: linear-gradient(rgb(66 101 143 / .1) 1px, transparent 1px) 0 0 / 100% 24px, #fffdf7; }

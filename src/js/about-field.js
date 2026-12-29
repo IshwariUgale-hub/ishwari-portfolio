@@ -158,12 +158,17 @@ export function initAboutField() {
     const pointerYTo = gsap.quickTo(pointer, 'y', { duration: 0.5, ease: 'power3.out' });
 
     function readColors() {
-        const styles = getComputedStyle(root);
-        colors = CLUSTERS.map((c) => styles.getPropertyValue(c.tone).trim() || '#888');
-        ink = styles.getPropertyValue('--color-ink').trim() || '#fff';
-        mark = styles.getPropertyValue('--color-mark').trim() || '#fff';
-    }
+        // Read colors from the scrapbook paper card, not the global theme.
+        const paper = stage.closest('.about-col') || root;
+        const styles = getComputedStyle(paper);
 
+        colors = CLUSTERS.map(
+            (cluster) => styles.getPropertyValue(cluster.tone).trim() || '#48607d'
+        );
+
+        ink = styles.getPropertyValue('--color-ink').trim() || '#172b45';
+        mark = styles.getPropertyValue('--color-mark').trim() || '#e4572e';
+    }
     function resize() {
         if (destroyed) return;
         const rect = stage.getBoundingClientRect();
