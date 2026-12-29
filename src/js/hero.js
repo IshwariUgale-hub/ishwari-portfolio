@@ -42,6 +42,7 @@ export function initHero() {
     /* ----- WebGL fluid scene ----- */
 
     function buildScene() {
+        return; // ink background switched off: the hero is now paper (scrapbook.css)
         const isMobile = mobileQuery.matches;
         try {
             scene = createScene(visual, {
