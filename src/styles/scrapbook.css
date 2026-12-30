@@ -538,3 +538,18 @@
     }
 
 }
+
+/* Fix mobile hero heading position */
+@media screen and (max-width: 767px) {
+
+    .hero .hero__title {
+        position: relative;
+        margin-top: 55px !important;
+        z-index: 5;
+    }
+
+    .hero__showcase {
+        gap: 20px;
+    }
+
+}
