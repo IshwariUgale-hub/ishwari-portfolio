@@ -373,3 +373,168 @@
     position: relative;
     left: clamp(80px, 9vw, 160px);
 }
+
+
+/* ==========================================
+   MOBILE RESPONSIVE HERO — ISHWARI PORTFOLIO
+   Desktop layout remains unchanged
+   ========================================== */
+
+@media screen and (max-width: 767px) {
+
+    /* Main hero layout */
+    .hero__inner {
+        width: 100%;
+        min-height: 100svh;
+        padding: 100px 20px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 35px;
+    }
+
+    /* Stack text and portrait vertically */
+    .hero__showcase {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 35px;
+        position: relative;
+    }
+
+    /* Handwritten note */
+    .hero__showcase::before {
+        top: -38px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-3deg);
+        width: max-content;
+        max-width: 95%;
+        font-size: clamp(14px, 4vw, 18px);
+        text-align: center;
+        white-space: normal;
+    }
+
+    /* Remove the sticker from the portrait area */
+    .hero__showcase::after {
+        display: none;
+    }
+
+    /* Animated heading */
+    .hero .hero__title {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 10px 0;
+        text-align: center;
+        font-size: clamp(30px, 8vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.055em;
+        overflow: visible;
+    }
+
+    /* Reset desktop horizontal shifting */
+    .hero .hero__phrases {
+        position: relative;
+        left: 0 !important;
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+    }
+
+    .hero .hero__phrase {
+        width: 100%;
+        align-items: center;
+        overflow: visible;
+    }
+
+    .hero .hero__line {
+        width: 100%;
+        text-align: center;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+    }
+
+    .hero .hero__line--right {
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: center;
+    }
+
+    .hero .hero__line-inner {
+        display: inline-block;
+        max-width: 100%;
+        white-space: nowrap;
+    }
+
+    /* Intro video card */
+    .hero-intro-card {
+        width: min(58vw, 220px);
+        max-width: 220px;
+        margin: 0 auto;
+        justify-self: center;
+        transform: rotate(1.5deg);
+    }
+
+    .hero-intro-card__video {
+        width: 100%;
+        height: auto;
+        max-height: 35svh;
+        aspect-ratio: 9 / 16;
+        object-fit: cover;
+    }
+
+    /* Bottom buttons */
+    .hero__foot {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        margin-top: auto;
+    }
+
+    .hero__actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .hero__cue {
+        margin: 0;
+        text-align: center;
+    }
+
+    /* Prevent oversized decorative elements */
+    .hero-intro-card__label {
+        font-size: 9px;
+    }
+
+    .hero-intro-card__caption {
+        font-size: 17px;
+    }
+
+}
+
+/* Extra-small mobile screens */
+@media screen and (max-width: 380px) {
+
+    .hero__inner {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .hero .hero__title {
+        font-size: clamp(27px, 7.8vw, 34px);
+    }
+
+    .hero-intro-card {
+        width: min(55vw, 185px);
+    }
+
+}
