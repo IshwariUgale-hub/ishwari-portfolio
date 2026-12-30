@@ -225,3 +225,151 @@
         transition: none;
     }
 }
+
+
+
+/* ============================================
+   HERO — CREATIVE SCRAPBOOK COMPOSITION
+   ============================================ */
+
+.hero__showcase {
+    position: relative;
+    grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+    column-gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* Bring the animated words closer */
+
+.hero .hero__title {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(3rem, 6.2vw, 7rem);
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+}
+
+.hero .hero__line--right {
+    align-self: flex-start;
+    text-align: left;
+    transform: none;
+    margin-left: clamp(2.5rem, 7vw, 7rem);
+    margin-top: 0.08em;
+}
+
+/* Little handwritten creative note */
+
+.hero__showcase::before {
+    content: "dreaming, designing & building ✦";
+    position: absolute;
+    left: 2%;
+    top: 12%;
+    z-index: 4;
+    color: #dc694e;
+    font-family: Caveat, cursive;
+    font-size: clamp(1rem, 1.7vw, 1.6rem);
+    font-weight: 700;
+    transform: rotate(-5deg);
+    pointer-events: none;
+}
+
+/* Small identity sticker */
+
+.hero__showcase::after {
+    content: "CREATIVE MIND  /  TECH HEART";
+    position: absolute;
+    left: 4%;
+    bottom: 5%;
+    z-index: 4;
+    padding: 9px 13px;
+    color: #344d70;
+    background: #f4d5d4;
+    border: 1px dashed #344d70;
+    font-family: var(--font-mono);
+    font-size: clamp(0.48rem, 0.7vw, 0.65rem);
+    letter-spacing: 0.1em;
+    transform: rotate(-4deg);
+    box-shadow: 3px 4px 0 rgb(35 45 65 / 12%);
+    pointer-events: none;
+}
+
+/* Decorative sparkle beside the heading */
+
+.hero__title::after {
+    content: "✳";
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    color: #e56a4d;
+    font-size: 0.24em;
+    font-weight: 400;
+    animation: hero-sparkle 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes hero-sparkle {
+    0%, 100% {
+        transform: rotate(0deg) scale(0.8);
+        opacity: 0.55;
+    }
+    50% {
+        transform: rotate(100deg) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* Give the intro card a little more presence */
+
+.hero-intro-card {
+    transform: rotate(2deg);
+    transition:
+            transform 450ms cubic-bezier(.2,.8,.2,1),
+            box-shadow 450ms ease;
+}
+
+.hero-intro-card:hover {
+    transform: translateY(-9px) rotate(-2deg) scale(1.025);
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 767px) {
+
+    .hero__showcase {
+        grid-template-columns: 1fr;
+        row-gap: 1.5rem;
+    }
+
+    .hero .hero__title {
+        font-size: clamp(2.4rem, 9vw, 4.2rem);
+    }
+
+    .hero .hero__line--right {
+        margin-left: clamp(1rem, 8vw, 3rem);
+    }
+
+    .hero__showcase::before {
+        top: -1%;
+        left: 2%;
+        font-size: 1rem;
+    }
+
+    .hero__showcase::after {
+        bottom: 43%;
+        left: 2%;
+        font-size: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__title::after {
+        animation: none;
+    }
+}
+
+
+
+/* Move hero animated text towards the right */
+.hero .hero__phrases {
+    position: relative;
+    left: clamp(80px, 9vw, 160px);
+}
